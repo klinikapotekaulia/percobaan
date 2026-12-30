@@ -283,6 +283,18 @@ window.AppApotekPembelian = {
                     return item;
                 });
 
+                var stockSnapshots = obatIds.map(function(obatId) {
+                    var data = snapMap[obatId].data();
+                    var stokSebelum = parseFloat(data.stok) || 0;
+                    var hppSebelum = parseFloat(data.hpp) || 0;
+                    var itemRows = itemsFinal.filter(function(item) { return item.obatId === obatId; });
+                    var qtyTambah = itemRows.reduce(function(sum, item) { return sum + (parseFloat(item.qty) || 0); }, 0);
+                    var nilaiTambah = itemRows.reduce(function(sum, item) { return sum + (parseFloat(item.nilaiPersediaanNet) || 0); }, 0);
+                    var stokSesudah = stokSebelum + qtyTambah;
+                    var hppSesudah = stokSesudah > 0 ? ((stokSebelum * hppSebelum) + nilaiTambah) / stokSesudah : hppSebelum;
+                    return { obatId: obatId, stokSebelum: stokSebelum, stokSesudah: stokSesudah, hppSebelum: hppSebelum, hppSesudah: Math.round(hppSesudah * 100) / 100 };
+                });
+
                 tx.set(pRef, {
                     noFaktur: noFaktur,
                     tanggal: tgl,
@@ -291,7 +303,7 @@ window.AppApotekPembelian = {
                     jatuhTempo: metode === 'kredit' ? jatuhTempo : null,
                     statusPelunasan: metode === 'kredit' ? 'belum_lunas' : 'lunas',
                     items: itemsFinal,
-                    stockSnapshots: itemsFinal._stockSnapshots || [],
+                    stockSnapshots: stockSnapshots,
                     totalHarga: totalHarga,
                     totalPPN: totalPPN,
                     nilaiBersih: totalHarga - totalPPN,
@@ -308,16 +320,6 @@ window.AppApotekPembelian = {
                     var stokBaru = stokLama + qtyTambah;
                     var hppLama = parseFloat(data.hpp) || 0;
                     var hppBaru = stokBaru > 0 ? (nilaiLama + nilaiTambah) / stokBaru : hppLama;
-
-                    // Snapshot per obat agar pembatalan pembelian dapat memvalidasi stok/HPP.
-                    if (!itemsFinal._stockSnapshots) itemsFinal._stockSnapshots = [];
-                    itemsFinal._stockSnapshots.push({
-                        obatId: obatId,
-                        stokSebelum: stokLama,
-                        stokSesudah: stokBaru,
-                        hppSebelum: hppLama,
-                        hppSesudah: Math.round(hppBaru * 100) / 100
-                    });
 
                     tx.update(db.collection('obat').doc(obatId), {
                         stok: stokBaru,

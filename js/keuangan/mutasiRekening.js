@@ -19,15 +19,18 @@ window.AppKeuanganMutasiRekening = {
     filterBulan: '',
     searchQuery: '',
     cashBase: 0,
+    qrisBase: 0,
+    transferBelumDialokasikan: 0,
+    _transferIn: 0,
     cashBreakdown: null,
 
     render: function () {
         var role = window.currentRole || '';
-        if (role !== 'psa' && role !== 'keuangan') {
+        if (role !== 'keuangan') {
             return '<div class="p-8 text-center text-rose-600 font-semibold bg-white dark:bg-slate-800 rounded-xl border border-rose-200 max-w-2xl mx-auto my-12">' +
                 '<i data-lucide="shield-alert" class="w-12 h-12 mx-auto mb-3"></i>' +
                 '<h3 class="text-lg font-bold">Akses Ditolak</h3>' +
-                '<p class="text-sm text-slate-500 mt-1">Mutasi Saldo hanya dapat diakses oleh akun PSA dan Keuangan.</p></div>';
+                '<p class="text-sm text-slate-500 mt-1">Mutasi Saldo hanya dapat diakses oleh akun Keuangan.</p></div>';
         }
         var now = new Date();
         if (!this.filterBulan) this.filterBulan = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
@@ -80,6 +83,7 @@ window.AppKeuanganMutasiRekening = {
             self.accounts.sort(function (a, b) { return String(a.nama || '').localeCompare(String(b.nama || ''), 'id'); });
             self.renderAccounts();
             self.renderMutations();
+            self._recalculateCash();
         }, function (err) {
             console.error('Listener rekeningSaldo:', err);
             if (window.Utils && Utils.toast) Utils.toast('Gagal memuat rekening: ' + err.message, 'error');
@@ -108,36 +112,24 @@ window.AppKeuanganMutasiRekening = {
             db.collection('transaksi').get(),
             db.collection('kasKeluar').where('status', '==', 'approved').get(),
             db.collection('pendapatanLain').get().catch(function () { return []; }),
-            db.collection('saldoAwal').get().catch(function () { return []; })
+            db.collection('saldoAwal').get().catch(function () { return []; }),
+            db.collection('pembelian').get().catch(function () { return []; })
         ]).then(function (r) {
-            var cashIn = 0, cashOut = 0, cashOpening = 0;
-            r[0].forEach(function (doc) {
-                var t = doc.data() || {};
-                if ((t.metodeBayar || 'cash') === 'cash') cashIn += Number(t.totalAkhir) || 0;
-            });
-            r[1].forEach(function (doc) {
-                var k = doc.data() || {};
-                var sumber = String(k.sumberDana || k.metodeBayar || k.metode || k.akunKredit || '').toLowerCase();
-                if (!sumber || sumber === 'cash' || sumber === 'kas' || sumber.indexOf('tunai') >= 0 || sumber === '1-1100') cashOut += Number(k.jumlah) || 0;
-            });
-            r[2].forEach(function (doc) {
-                var p = doc.data() || {};
-                var metode = String(p.metodeBayar || p.metodePembayaran || p.sumberDana || '').toLowerCase();
-                if (metode === 'cash' || metode === 'kas' || metode.indexOf('tunai') >= 0) cashIn += Number(p.jumlah) || 0;
-            });
-            r[3].forEach(function (doc) {
-                var s = doc.data() || {};
-                var akun = String(s.kodeAkun || s.akun || s.accountCode || '').toLowerCase();
-                var nama = String(s.namaAkun || s.nama || '').toLowerCase();
-                if (akun === '1-1100' || nama === 'kas') cashOpening += Number(s.saldo) || Number(s.nilai) || Number(s.jumlah) || 0;
-            });
-            self.cashBase = cashOpening + cashIn - cashOut;
-            self.cashBreakdown = { opening: cashOpening, in: cashIn, out: cashOut };
+            var cashIn=0,cashOut=0,qrisIn=0,transferIn=0,cashOpening=0;
+            var banks=self.accounts.filter(function(a){return a.aktif!==false&&a.tipe!=='qris';});
+            r[0].forEach(function(doc){var t=doc.data()||{},v=Number(t.totalAkhir)||0,method=String(t.metodeBayar||'cash').toLowerCase();if(method==='transfer')transferIn+=v;else if(method==='qris')qrisIn+=v;else cashIn+=v;});
+            r[1].forEach(function(doc){cashOut+=Number((doc.data()||{}).jumlah)||0;});
+            r[2].forEach(function(doc){var p=doc.data()||{},v=Number(p.jumlah)||0,method=String(p.metodeBayar||p.metodePembayaran||p.sumberDana||'cash').toLowerCase();if(method==='transfer')transferIn+=v;else if(method==='qris')qrisIn+=v;else cashIn+=v;});
+            r[3].forEach(function(doc){var s=doc.data()||{},code=String(s.kodeAkun||s.akun||s.accountCode||'').toLowerCase(),name=String(s.namaAkun||s.nama||'').toLowerCase();if(code==='1-1100'||name==='kas')cashOpening+=Number(s.saldo)||Number(s.nilai)||Number(s.jumlah)||0;});
+            // Pembelian tunai tidak membuat kasKeluar; kredit baru dihitung saat pelunasan disetujui.
+            r[4].forEach(function(doc){var p=doc.data()||{};if(String(p.metodePembayaran||'').toLowerCase()==='tunai'&&p.statusPelunasan!=='ditolak')cashOut+=Number(p.totalHarga||p.nominal)||0;});
+            self.cashBase=cashOpening+cashIn-cashOut;
+            self.qrisBase=qrisIn;
+            self.transferBelumDialokasikan=banks.length?0:transferIn;
+            self._transferIn=banks.length?transferIn:0;
+            self.cashBreakdown={opening:cashOpening,in:cashIn,out:cashOut,qrisIn:qrisIn,transferIn:transferIn};
             self.renderAccounts();
-        }).catch(function (err) {
-            console.warn('Gagal menghitung saldo Kas aktual:', err);
-            self.cashBase = 0;
-        });
+        }).catch(function(err){console.warn('Gagal menghitung saldo aktual:',err);self.cashBase=0;self.qrisBase=0;});
     },
 
     _time: function (value) {
@@ -159,6 +151,11 @@ window.AppKeuanganMutasiRekening = {
         }, 0);
     },
 
+    _qrisBalance: function () {
+        var net=this.mutations.reduce(function(sum,m){var n=Math.abs(Number(m.nominal)||0);if(m.keId==='qris')sum+=n;if(m.dariId==='qris')sum-=n;return sum;},0);
+        return this.qrisBase+net;
+    },
+
     _kasBalance: function () {
         var net = this.mutations.reduce(function (sum, m) {
             var nominal = Math.abs(Number(m.nominal) || 0);
@@ -172,26 +169,23 @@ window.AppKeuanganMutasiRekening = {
     _bankBalance: function (a) {
         var opening = Number(a.saldoAwal);
         if (!isFinite(opening)) opening = Number(a.saldo) || 0;
-        return opening + this._netMutation(a.id);
+        var primary=this.accounts.filter(function(x){return x.aktif!==false&&x.tipe!=='qris';})[0]||null;
+        return opening+(primary&&a.id===primary.id?(this._transferIn||0):0)+this._netMutation(a.id);
     },
 
     renderAccounts: function () {
-        var el = document.getElementById('mutasi-saldo-cards');
-        if (!el) return;
-        var self = this;
-        var kasSaldo = this._kasBalance();
-        var bankAccounts = this.accounts.filter(function (a) { return a.aktif !== false; });
-        var total = kasSaldo + bankAccounts.reduce(function (sum, a) { return sum + self._bankBalance(a); }, 0);
-        var html = '';
-        html += '<div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-emerald-200 dark:border-emerald-900/40 shadow-sm"><div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2"><i data-lucide="wallet" class="w-4 h-4 text-emerald-500"></i> Kas</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Aktual</span></div><div class="mt-3 text-2xl font-black text-emerald-600">' + Utils.formatRupiah(kasSaldo) + '</div><div class="text-[11px] text-slate-400 mt-1">Dihitung dari seluruh arus kas aplikasi sampai saat ini</div></div>';
-        bankAccounts.forEach(function (a) {
-            var saldo = self._bankBalance(a);
-            html += '<div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm"><div class="flex items-center justify-between gap-2"><span class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2"><i data-lucide="building-2" class="w-4 h-4 text-blue-500"></i> ' + Utils.escapeHtml(a.nama) + '</span><span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">' + Utils.escapeHtml(a.bank || 'Bank') + '</span></div><div class="mt-3 text-2xl font-black text-slate-800 dark:text-white">' + Utils.formatRupiah(saldo) + '</div><div class="text-[11px] text-slate-400 mt-1">' + Utils.escapeHtml(a.nomorRekening || 'Nomor rekening tidak diisi') + '</div></div>';
-        });
-        html += '<div class="bg-slate-900 text-white p-5 rounded-2xl shadow-md border border-slate-700"><div class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2"><i data-lucide="coins" class="w-4 h-4 text-amber-400"></i> Total Seluruh Saldo</div><div class="mt-3 text-2xl font-black text-emerald-400">' + Utils.formatRupiah(total) + '</div><div class="text-[11px] text-slate-400 mt-1">Kas aktual + seluruh rekening aktif</div></div>';
-        if (!bankAccounts.length) html += '<div class="md:col-span-2 xl:col-span-3 p-5 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-sm text-slate-400 text-center">Belum ada rekening bank. Gunakan <b>+ Tambah Rekening</b> untuk menambahkan BCA, Mandiri, BRI, atau bank lainnya.</div>';
-        el.innerHTML = html;
-        if (window.lucide) lucide.createIcons();
+        var el=document.getElementById('mutasi-saldo-cards');if(!el)return;
+        var self=this,kas=this._kasBalance(),qris=this._qrisBalance();
+        var banks=this.accounts.filter(function(a){return a.aktif!==false&&a.tipe!=='qris';});
+        var bankTotal=banks.reduce(function(sum,a){return sum+self._bankBalance(a);},0);
+        var total=kas+qris+bankTotal+(this.transferBelumDialokasikan||0),html='';
+        html+='<div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-emerald-200 shadow-sm"><div class="text-xs font-bold text-slate-400 uppercase"><i data-lucide="wallet" class="w-4 h-4 inline text-emerald-500"></i> Tunai</div><div class="mt-3 text-2xl font-black text-emerald-600">'+Utils.formatRupiah(kas)+'</div><div class="text-[11px] text-slate-400 mt-1">Saldo dari seluruh riwayat</div></div>';
+        html+='<div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-violet-200 shadow-sm"><div class="text-xs font-bold text-slate-400 uppercase"><i data-lucide="qr-code" class="w-4 h-4 inline text-violet-500"></i> QRIS</div><div class="mt-3 text-2xl font-black text-violet-600">'+Utils.formatRupiah(qris)+'</div><div class="text-[11px] text-slate-400 mt-1">Penerimaan QRIS + mutasi</div></div>';
+        banks.forEach(function(a){html+='<div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="text-xs font-bold text-slate-400 uppercase"><i data-lucide="building-2" class="w-4 h-4 inline text-blue-500"></i> '+Utils.escapeHtml(a.nama)+'</div><div class="mt-3 text-2xl font-black text-slate-800 dark:text-white">'+Utils.formatRupiah(self._bankBalance(a))+'</div><div class="text-[11px] text-slate-400 mt-1">'+Utils.escapeHtml(a.bank||'Bank')+' • '+Utils.escapeHtml(a.nomorRekening||'Nomor rekening tidak diisi')+'</div></div>';});
+        html+='<div class="bg-slate-900 text-white p-5 rounded-2xl shadow-md"><div class="text-xs font-bold text-slate-300 uppercase"><i data-lucide="coins" class="w-4 h-4 inline text-amber-400"></i> Total Seluruh Saldo</div><div class="mt-3 text-2xl font-black text-emerald-400">'+Utils.formatRupiah(total)+'</div><div class="text-[11px] text-slate-400 mt-1">Tunai + QRIS + seluruh rekening</div></div>';
+        if(this.transferBelumDialokasikan)html+='<div class="col-span-full text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3">Penerimaan transfer '+Utils.formatRupiah(this.transferBelumDialokasikan)+' belum dialokasikan ke rekening karena belum ada rekening aktif. Nilai tetap masuk total.</div>';
+        if(!banks.length)html+='<div class="md:col-span-2 xl:col-span-3 p-5 rounded-xl border border-dashed text-sm text-slate-400 text-center">Belum ada rekening bank. Tambahkan rekening agar penerimaan transfer tercatat pada rekening.</div>';
+        el.innerHTML=html;if(window.lucide)lucide.createIcons();
     },
 
     ubahFilter: function () {
@@ -241,7 +235,7 @@ window.AppKeuanganMutasiRekening = {
     bukaModalMutasi: function () {
         if ((window.currentRole || '') !== 'keuangan') return Utils.toast('Hanya Keuangan yang dapat membuat mutasi saldo.', 'error');
         var self = this;
-        var opts = '<option value="kas">Kas (saldo aktual: ' + Utils.formatRupiah(this._kasBalance()) + ')</option>';
+        var opts = '<option value="kas">Tunai (saldo: ' + Utils.formatRupiah(this._kasBalance()) + ')</option><option value="qris">QRIS (saldo: ' + Utils.formatRupiah(this._qrisBalance()) + ')</option>';
         this.accounts.filter(function (a) { return a.aktif !== false; }).forEach(function (a) { opts += '<option value="' + Utils.escapeHtml(a.id) + '">' + Utils.escapeHtml(a.nama) + ' (' + Utils.formatRupiah(self._bankBalance(a)) + ')</option>'; });
         var body = '<div class="space-y-4"><div><label class="text-xs font-semibold">Dari</label><select id="ms-dari" class="w-full mt-1 p-2.5 rounded-xl border">' + opts + '</select></div><div><label class="text-xs font-semibold">Ke</label><select id="ms-ke" class="w-full mt-1 p-2.5 rounded-xl border">' + opts + '</select></div><div><label class="text-xs font-semibold">Nominal</label><input id="ms-nominal" type="number" min="1" class="w-full mt-1 p-2.5 rounded-xl border"></div><div><label class="text-xs font-semibold">Tanggal</label><input id="ms-tanggal" type="date" value="' + Utils.today() + '" class="w-full mt-1 p-2.5 rounded-xl border"></div><div><label class="text-xs font-semibold">Keterangan</label><textarea id="ms-keterangan" class="w-full mt-1 p-2.5 rounded-xl border" rows="2" placeholder="Contoh: Setoran kas ke BCA"></textarea></div></div>';
         this._showModal('Tambah Mutasi Saldo', body, 'Simpan Mutasi', function () {
@@ -252,10 +246,10 @@ window.AppKeuanganMutasiRekening = {
             var keterangan = document.getElementById('ms-keterangan').value.trim();
             if (dariId === keId) return Utils.toast('Sumber dan tujuan tidak boleh sama.', 'error');
             if (!nominal) return Utils.toast('Nominal harus lebih dari 0.', 'error');
-            var dariSaldo = dariId === 'kas' ? self._kasBalance() : self._bankBalance(self._account(dariId));
+            var dariSaldo = dariId === 'kas' ? self._kasBalance() : (dariId === 'qris' ? self._qrisBalance() : self._bankBalance(self._account(dariId)));
             if (nominal > dariSaldo) return Utils.toast('Saldo sumber tidak mencukupi.', 'error');
-            var dariNama = dariId === 'kas' ? 'Kas' : (self._account(dariId) || {}).nama || '-';
-            var keNama = keId === 'kas' ? 'Kas' : (self._account(keId) || {}).nama || '-';
+            var dariNama = dariId === 'kas' ? 'Tunai' : (dariId === 'qris' ? 'QRIS' : (self._account(dariId) || {}).nama || '-');
+            var keNama = keId === 'kas' ? 'Tunai' : (keId === 'qris' ? 'QRIS' : (self._account(keId) || {}).nama || '-');
             return db.collection('mutasiSaldo').add({ dariId: dariId, dariNama: dariNama, keId: keId, keNama: keNama, nominal: nominal, tanggal: tanggal, keterangan: keterangan || ('Mutasi ' + dariNama + ' ke ' + keNama), dibuatOlehUid: window.currentUid || '', dibuatOlehNama: window.currentUserName || 'Keuangan', dibuatPada: firebase.firestore.FieldValue.serverTimestamp(), tipe: 'transfer_internal' }).then(function () { Utils.toast('Mutasi saldo berhasil dicatat.', 'success'); });
         });
     },

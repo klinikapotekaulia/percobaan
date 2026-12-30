@@ -1,41 +1,20 @@
-# AULIA Apotek & Klinik
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-Aplikasi manajemen Apotek dan Klinik AULIA.
+# Run and deploy your AI Studio app
 
-## Fitur utama
+This contains everything you need to run your app locally.
 
-- Manajemen apotek dan stok obat
-- Transaksi penjualan dan pembelian
-- Antrian dan rekam medis klinik
-- Resep dan tindakan klinik
-- Keuangan, laporan, dan payroll
-- Manajemen pengguna dan role
-- Absensi karyawan
-- Integrasi SatuSehat
-- PWA / service worker
+View your app in AI Studio: https://ai.studio/apps/253d8626-cd20-481a-a650-fd63fe7b92c9
 
-## Menjalankan secara lokal
+## Run Locally
 
-Prasyarat: Node.js
+**Prerequisites:**  Node.js
 
-Install dependensi:
 
-    npm install
-
-Build CSS:
-
-    npm run build:css
-
-Jalankan aplikasi:
-
-    npm start
-
-Development:
-
-    npm run dev
-
-## Konfigurasi
-
-Gunakan environment variable Firebase sesuai file .env.example.
-
-Aplikasi tidak bergantung pada Google AI Studio atau Gemini API.
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`

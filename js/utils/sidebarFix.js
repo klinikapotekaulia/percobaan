@@ -111,45 +111,13 @@
         document.querySelectorAll('#sidebar-menu .nav-btn, #mobile-sidebar-menu .nav-btn').forEach(wireButton);
     }
 
-    // Payroll display-only fix: every payroll body row contains a Total Bayar
-    // value immediately after Gaji Pokok. The source table omitted that heading,
-    // so JM and every following heading appeared one column to the left.
-    // Insert the missing heading by semantic position, without changing any
-    // payroll value, calculation, formula, or data.
-    function fixPayrollTableHeader() {
-        var tables = document.querySelectorAll('#payroll-content table');
-        tables.forEach(function (table) {
-            var headRow = table.querySelector('thead tr');
-            var bodyRow = table.querySelector('tbody tr');
-            if (!headRow || !bodyRow) return;
-
-            var alreadyFixed = headRow.querySelector('[data-payroll-total-header="1"]');
-            if (alreadyFixed) return;
-
-            var target = Array.prototype.find.call(headRow.querySelectorAll('th'), function (th) {
-                return (th.textContent || '').trim().toLowerCase() === 'gaji pokok';
-            });
-            if (!target) return;
-
-            // The body contains Total Bayar immediately after Gaji Pokok.
-            // Insert exactly one heading immediately after Gaji Pokok.
-            var th = document.createElement('th');
-            th.className = 'px-2 py-3 text-right';
-            th.textContent = 'Total Bayar';
-            th.setAttribute('data-payroll-total-header', '1');
-            target.parentNode.insertBefore(th, target.nextSibling);
-        });
-    }
-
     function install() {
         installStableSidebarStyle();
         wireAll();
-        fixPayrollTableHeader();
 
         if (!window[OBSERVER_ID]) {
             var observer = new MutationObserver(function () {
                 wireAll();
-                fixPayrollTableHeader();
             });
             observer.observe(document.body, { childList: true, subtree: true });
             window[OBSERVER_ID] = observer;

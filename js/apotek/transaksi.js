@@ -10,6 +10,8 @@ window.AppApotekTransaksi = {
 
     // ========== STATE ==========
     tipe: 'obat_bebas',
+    // Pembulatan aktif secara default untuk menjaga perilaku transaksi sebelumnya.
+    pakaiPembulatan: true,
     masterObat: [],
     masterTindakan: [], 
     pengaturan: null,
@@ -573,6 +575,8 @@ window.AppApotekTransaksi = {
 
     // ========== RENDER FORM UTAMA ==========
     renderForm: function() {
+        // Setiap form transaksi baru dimulai dengan pembulatan aktif.
+        this.pakaiPembulatan = true;
         var html = '';
 
         // Tombol pilih tipe
@@ -624,6 +628,13 @@ window.AppApotekTransaksi = {
         html += '          <option value="cash">Cash</option><option value="transfer">Transfer</option><option value="qris">QRIS</option>';
         html += '        </select>';
         html += '      </div>';
+        html += '      <div id="trx-pembulatan-toggle-wrap" class="' + (this.tipe === 'obat_bebas' ? '' : 'hidden') + ' flex items-center justify-between gap-3 rounded-lg border border-slate-200 dark:border-slate-600 px-3 py-2">';
+        html += '        <div><p class="text-xs font-semibold text-gray-700 dark:text-gray-200">Pembulatan total</p><p class="text-[10px] text-slate-500">Naik ke kelipatan Rp 1.000</p></div>';
+        html += '        <label class="relative inline-flex items-center cursor-pointer">';
+        html += '          <input id="trx-pakai-pembulatan" type="checkbox" class="sr-only peer" ' + (this.pakaiPembulatan ? 'checked' : '') + ' onchange="AppApotekTransaksi.setPembulatan(this.checked)">';
+        html += '          <span class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-slate-600 peer-checked:bg-primary-600 after:content-[\'\'] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></span>';
+        html += '        </label>';
+        html += '      </div>';
         html += '      <button onclick="AppApotekTransaksi.simpan()" class="bg-primary-600 hover:bg-primary-700 text-white font-bold px-8 py-3 rounded-xl shadow-lg transition-all text-sm flex items-center gap-2 justify-center">';
         html += '        <i data-lucide="check-circle" class="w-5 h-5"></i> Proses & Simpan';
         html += '      </button>';
@@ -650,6 +661,12 @@ window.AppApotekTransaksi = {
 
     setTipe: function(tipe) {
         this.tipe = tipe;
+        // Setiap transaksi baru kembali ke pembulatan aktif; khusus Obat Bebas toggle dapat diubah.
+        this.pakaiPembulatan = true;
+        var toggleWrap = document.getElementById('trx-pembulatan-toggle-wrap');
+        var toggleInput = document.getElementById('trx-pakai-pembulatan');
+        if (toggleWrap) toggleWrap.classList.toggle('hidden', tipe !== 'obat_bebas');
+        if (toggleInput) toggleInput.checked = true;
         var tipes = ['obat_bebas', 'resep_klinik', 'resep_luar'];
         tipes.forEach(function(t) {
             var btn = document.getElementById('btn-' + t);
@@ -669,6 +686,11 @@ window.AppApotekTransaksi = {
         document.getElementById('trx-cart-container').innerHTML = '<p class="text-sm text-slate-400 italic p-2">Tambahkan obat ke keranjang.</p>';
         this._cartRowSeq = 0;
         this.renderTindakanArea();
+        this.hitungTotal();
+    },
+
+    setPembulatan: function(aktif) {
+        this.pakaiPembulatan = this.tipe === 'obat_bebas' ? !!aktif : true;
         this.hitungTotal();
     },
 
@@ -1118,7 +1140,8 @@ window.AppApotekTransaksi = {
         }
 
         var totalRaw = totalObat + totalRacik + totalTindakan + jasaResep;
-        var totalRounded = Math.ceil(totalRaw / 1000) * 1000;
+        var pakaiPembulatan = this.tipe !== 'obat_bebas' || this.pakaiPembulatan;
+        var totalRounded = pakaiPembulatan ? Math.ceil(totalRaw / 1000) * 1000 : totalRaw;
         var pembulatan = totalRounded - totalRaw;
 
         document.getElementById('trx-total-obat').textContent = Utils.formatRupiah(totalObat);
@@ -1260,7 +1283,8 @@ window.AppApotekTransaksi = {
         }
 
         var totalRaw = totalObat + totalRacik + totalTindakan + jasaResepFinal;
-        var totalRounded = Math.ceil(totalRaw / 1000) * 1000;
+        var pakaiPembulatan = this.tipe !== 'obat_bebas' || this.pakaiPembulatan;
+        var totalRounded = pakaiPembulatan ? Math.ceil(totalRaw / 1000) * 1000 : totalRaw;
         var pembulatan = totalRounded - totalRaw;
         var metodeBayar = document.getElementById('trx-metode-bayar').value;
 
@@ -1287,6 +1311,7 @@ window.AppApotekTransaksi = {
             totalTindakan: totalTindakan,
             jasaResep: jasaResepFinal,
             pembulatan: pembulatan,
+            pakaiPembulatan: pakaiPembulatan,
             totalAkhir: totalRounded,
             metodeBayar: metodeBayar,
             totalPPN: totalPPNKeluaran,

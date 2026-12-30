@@ -4,8 +4,8 @@
  *
  * Catatan:
  * - Menghapus dokumen Firestore di koleksi yang dipilih (bukan hanya cache UI).
- * - Tidak menyentuh master data, stok obat, saldo awal, rekening aktif, audit log,
- *   payroll, piutang karyawan, THR, atau riwayat stok.
+ * - Hanya koleksi yang dipilih pengguna yang diproses.
+ * - Hak akses Firestore tetap berlaku; beberapa koleksi mungkin tidak dapat dihapus oleh role Keuangan.
  * - Dokumen pada subkoleksi tidak dihapus oleh penghapusan dokumen induk.
  */
 window.AppKeuanganResetData = {
@@ -63,7 +63,7 @@ window.AppKeuanganResetData = {
         html += '<div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><p id="reset-data-status" class="text-xs text-slate-500">Pilih data, lalu periksa jumlah dokumen sebelum menghapus.</p><div class="flex gap-2"><button onclick="AppKeuanganResetData.preview()" class="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-sm font-semibold">Periksa jumlah</button><button onclick="AppKeuanganResetData.confirm()" id="reset-data-btn" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">Hapus data terpilih</button></div></div>';
         html += '</div>';
 
-        html += '<div class="bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-slate-700 p-5"><h3 class="font-bold text-sm text-slate-800 dark:text-white mb-2">Data yang tetap dipertahankan</h3><p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">Tidak ada koleksi yang dihapus otomatis. Hanya koleksi yang Anda centang yang akan diproses. Koleksi obat berisi data obat dan stok; users berisi akun dan hak akses; pasien dan rekamMedis berisi data pasien. Jangan centang koleksi-koleksi tersebut kecuali memang ingin menghapus datanya.</p><p class="text-xs leading-relaxed text-amber-700 dark:text-amber-400 mt-3">Penting: daftar ini mencakup 28 koleksi yang Anda sebutkan. Penghapusan dokumen induk tidak otomatis menghapus subkoleksi di dalamnya. Hak akses Firestore juga dapat menolak penghapusan koleksi tertentu; jika terjadi, proses akan berhenti dan menampilkan pesan kesalahan.</p></div>';
+        html += '<div class="bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-slate-700 p-5"><h3 class="font-bold text-sm text-slate-800 dark:text-white mb-2">Data yang tetap dipertahankan</h3><p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">Tidak ada koleksi yang dihapus otomatis. Hanya koleksi yang Anda centang yang akan diproses. Koleksi obat berisi data obat dan stok; users berisi akun dan hak akses; pasien dan rekamMedis berisi data pasien. Jangan centang koleksi-koleksi tersebut kecuali memang ingin menghapus datanya.</p><p class="text-xs leading-relaxed text-amber-700 dark:text-amber-400 mt-3">Penting: daftar ini mencakup 28 koleksi yang Anda sebutkan. Aturan keamanan Firebase tetap berlaku, sehingga beberapa koleksi (misalnya absensi, auditLog, stockOpnameHistory, dan konfigurasi yang hanya boleh diubah admin) mungkin ditolak untuk role Keuangan. Penghapusan dokumen induk tidak otomatis menghapus subkoleksi di dalamnya.</p></div>';
         html += '</div>';
         return html;
     },

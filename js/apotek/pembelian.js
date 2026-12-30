@@ -443,7 +443,7 @@ window.AppApotekPembelian = {
                 html += '<td class="px-3 py-2">' + statusBadge + '</td>';
                 html += '<td class="px-3 py-2 text-right font-semibold text-primary-600">' + Utils.formatRupiah(r.totalHarga) + '</td>';
                 if (window.currentRole === 'keuangan') {
-                    html += '<td class="px-3 py-2 text-right"><button onclick="AppApotekPembelian.hapusTransaksi(\\'' + r.id + '\\')" class="text-rose-600 hover:text-white hover:bg-rose-600 border border-rose-200 px-2.5 py-1 rounded-lg font-semibold transition">Hapus</button></td>';
+                    html += '<td class="px-3 py-2 text-right"><button onclick="AppApotekPembelian.hapusTransaksi(\'' + r.id + '\')" class="text-rose-600 hover:text-white hover:bg-rose-600 border border-rose-200 px-2.5 py-1 rounded-lg font-semibold transition">Hapus</button></td>';
                 }
                 html += '</tr>';
             });

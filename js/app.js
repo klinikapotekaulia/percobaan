@@ -811,7 +811,7 @@ var menuStructure = {
 var roleAccess = {
     klinik:   ['utama', 'klinik', 'manajemen.absensi'],
     // Role khusus Dokter: Akses sama dengan klinik minus laporan.hutang
-    dokter:   ['utama', 'klinik', 'manajemen.absensi'],
+    dokter:   ['utama', 'klinik', 'apotek.obat', 'manajemen.absensi'],
     apotek:   ['utama', 'apotek', 'laporan.hutang', 'laporan.pengeluaran', 'laporan.pendapatan-lain', 'laporan.penjualanHarian', 'manajemen.absensi'],
     // Admin: Tidak termasuk laporan.auditTrail, keuangan.payroll, keuangan.laporan-keuangan, dan keuangan.akuntansi
     admin:    [

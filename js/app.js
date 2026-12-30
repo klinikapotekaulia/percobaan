@@ -792,7 +792,8 @@ var menuStructure = {
         { id: 'mutasi-rekening',   label: 'Mutasi Rekening',     icon: 'arrow-left-right', module: 'keuangan/mutasiRekening' },
         { id: 'laporan-keuangan',  label: 'Lap. Keuangan',       icon: 'bar-chart-3',    module: 'keuangan/laporanKeuangan'  },
         { id: 'rangkuman-bulanan', label: 'Rangkuman Aktivitas', icon: 'calendar-range', module: 'keuangan/rangkumanBulanan' },
-        { id: 'akuntansi',         label: 'Akuntansi',           icon: 'book-open',      module: 'keuangan/akuntansi'        }
+        { id: 'akuntansi',         label: 'Akuntansi',           icon: 'book-open',      module: 'keuangan/akuntansi'        },
+        { id: 'reset-data',        label: 'Reset Data',          icon: 'database-zap',   module: 'keuangan/resetData'        }
     ],
     pengaturan: [
         { id: 'profil',    label: 'Profil Instansi',  icon: 'building-2',  module: 'pengaturan/profil'    },

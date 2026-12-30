@@ -135,6 +135,7 @@ window.AppLaporanPendapatanLain = {
         });
         html += '</select></div>';
 
+        html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Sumber Penerimaan *</label><select id="pl-metode" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm"><option value="cash">Tunai</option><option value="qris">QRIS</option><option value="transfer">Transfer rekening</option></select></div>';
         html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Tanggal *</label><input type="date" id="pl-tanggal" required value="' + Utils.today() + '" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm"></div>';
         html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Keterangan *</label><input type="text" id="pl-ket" required class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm" placeholder="Contoh: Sewa ruang tunggu untuk bazar"></div>';
         html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Jumlah (Rp) *</label><input type="number" id="pl-jumlah" required min="0" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm" placeholder="500000"></div>';
@@ -161,6 +162,7 @@ window.AppLaporanPendapatanLain = {
 
         var obj = {
             tanggal: document.getElementById('pl-tanggal').value || Utils.today(),
+            metodeBayar: document.getElementById('pl-metode').value || 'cash',
             kategori: document.getElementById('pl-kategori').value,
             keterangan: document.getElementById('pl-ket').value.trim(),
             jumlah: parseFloat(document.getElementById('pl-jumlah').value) || 0,
@@ -203,6 +205,7 @@ window.AppLaporanPendapatanLain = {
         });
         html += '</select></div>';
 
+        html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Sumber Penerimaan *</label><select id="pl-edit-metode" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm"><option value="cash"' + ((item.metodeBayar || 'cash') === 'cash' ? ' selected' : '') + '>Tunai</option><option value="qris"' + (item.metodeBayar === 'qris' ? ' selected' : '') + '>QRIS</option><option value="transfer"' + (item.metodeBayar === 'transfer' ? ' selected' : '') + '>Transfer rekening</option></select></div>';
         html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Tanggal *</label><input type="date" id="pl-edit-tanggal" required value="' + (item.tanggal || Utils.today()) + '" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm"></div>';
         html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Keterangan *</label><input type="text" id="pl-edit-ket" required value="' + Utils.escapeHtml(item.keterangan || '') + '" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm"></div>';
         html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Jumlah (Rp) *</label><input type="number" id="pl-edit-jumlah" required min="0" value="' + (item.jumlah || 0) + '" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm"></div>';
@@ -233,6 +236,7 @@ window.AppLaporanPendapatanLain = {
 
         var update = {
             tanggal: document.getElementById('pl-edit-tanggal').value || Utils.today(),
+            metodeBayar: document.getElementById('pl-edit-metode').value || 'cash',
             kategori: document.getElementById('pl-edit-kategori').value,
             keterangan: ketBaru,
             jumlah: jumlahBaru,

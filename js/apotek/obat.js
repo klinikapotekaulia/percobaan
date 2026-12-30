@@ -10,6 +10,16 @@ window.AppApotekObat = {
 
     render: function() {
         var html = '<div class="page-enter max-w-5xl">';
+        if (window.currentRole === 'dokter') {
+            var htmlDokter = '<div class="page-enter max-w-5xl">';
+            htmlDokter += '<div class="mb-6"><h2 class="text-xl font-bold text-gray-800 dark:text-white">Stok & Obat</h2>';
+            htmlDokter += '<p class="text-sm text-slate-500 dark:text-slate-400">Daftar nama obat dan jumlah stok tersedia</p></div>';
+            htmlDokter += '<div class="mb-4 relative"><i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>';
+            htmlDokter += '<input type="text" id="search-obat" placeholder="Cari nama obat..." class="w-full pl-10 pr-4 py-2.5 border border-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg text-sm focus:ring-2 focus:ring-primary-500 outline-none" oninput="AppApotekObat.onSearch(this.value)"></div>';
+            htmlDokter += '<div id="obat-list"><div class="flex justify-center py-10"><div class="spinner"></div></div></div></div>';
+            return htmlDokter;
+        }
+
         html += '<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">';
         html += '  <div>';
         html += '    <h2 class="text-xl font-bold text-gray-800 dark:text-white">Obat & Stock</h2>';
@@ -62,6 +72,24 @@ window.AppApotekObat = {
 
         if (list.length === 0) {
             container.innerHTML = '<div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-8 text-center"><p class="text-slate-400">Tidak ada data obat ditemukan.</p></div>';
+            return;
+        }
+
+        if (window.currentRole === 'dokter') {
+            var htmlDokter = '<div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden"><div class="overflow-x-auto">';
+            htmlDokter += '<table class="w-full text-sm"><thead><tr class="bg-slate-50 dark:bg-slate-900 text-xs text-slate-500 uppercase tracking-wider">';
+            htmlDokter += '<th class="px-4 py-3 text-left">Nama Obat</th><th class="px-4 py-3 text-center">Stok</th>';
+            htmlDokter += '</tr></thead><tbody>';
+            list.forEach(function(o) {
+                var stokClass = (o.stok <= (o.stokMinimum || 0)) ? 'text-red-600 font-bold' : 'text-slate-800 dark:text-white font-medium';
+                htmlDokter += '<tr class="border-t border-slate-100 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50">';
+                htmlDokter += '<td class="px-4 py-3 font-medium text-gray-800 dark:text-white">' + Utils.escapeHtml(o.namaObat || '-') + '</td>';
+                htmlDokter += '<td class="px-4 py-3 text-center ' + stokClass + '">' + (o.stok || 0) + ' ' + Utils.escapeHtml(o.satuan || '') + '</td></tr>';
+            });
+            htmlDokter += '</tbody></table></div></div>';
+            htmlDokter += '<p class="text-xs text-slate-400 mt-2 text-right">Total: ' + list.length + ' item obat</p>';
+            container.innerHTML = htmlDokter;
+            if (window.lucide) lucide.createIcons();
             return;
         }
 

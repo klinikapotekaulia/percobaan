@@ -1,6 +1,6 @@
 /**
  * js/keuangan/resetData.js
- * Reset riwayat data keuangan. Hanya role Keuangan.
+ * Reset data koleksi Firebase yang dipilih. Hanya role Keuangan.
  *
  * Catatan:
  * - Menghapus dokumen Firestore di koleksi yang dipilih (bukan hanya cache UI).
@@ -11,14 +11,34 @@
 window.AppKeuanganResetData = {
     _busy: false,
     collections: [
-        { id: 'transaksi', label: 'Riwayat transaksi penjualan', detail: 'Menghapus transaksi penjualan yang tersimpan.', checked: true },
-        { id: 'kasKeluar', label: 'Riwayat pengeluaran kas', detail: 'Menghapus pengeluaran kas dan catatan biaya.', checked: true },
-        { id: 'pembelian', label: 'Riwayat pembelian obat', detail: 'Menghapus riwayat pembelian; laporan hutang pemasok yang bersumber dari data ini ikut berubah. Stok obat tidak dikurangi.', checked: false },
-        { id: 'pendapatanLain', label: 'Pendapatan lain', detail: 'Menghapus catatan pendapatan di luar penjualan.', checked: false },
-        { id: 'kasMasuk', label: 'Kas masuk', detail: 'Menghapus catatan kas masuk manual.', checked: false },
-        { id: 'retur', label: 'Riwayat retur', detail: 'Menghapus riwayat retur obat.', checked: false },
-        { id: 'etalasePenjualan', label: 'Penjualan etalase', detail: 'Menghapus catatan penjualan etalase.', checked: false },
-        { id: 'mutasiRekening', label: 'Mutasi rekening lama', detail: 'Menghapus ledger mutasi rekening versi lama.', checked: false }
+        { id: 'absensi', label: 'Absensi', detail: 'Riwayat kehadiran karyawan.', checked: false },
+        { id: 'antrian', label: 'Antrian', detail: 'Data antrian pasien.', checked: false },
+        { id: 'auditLog', label: 'Audit log', detail: 'Catatan aktivitas pengguna dan sistem.', checked: false },
+        { id: 'chatReadStatus', label: 'Status baca chat', detail: 'Status pesan yang sudah dibaca.', checked: false },
+        { id: 'etalaseProduk', label: 'Produk etalase', detail: 'Data produk etalase.', checked: false },
+        { id: 'groupChat', label: 'Grup chat', detail: 'Data dan riwayat percakapan grup.', checked: false },
+        { id: 'karyawan', label: 'Karyawan', detail: 'Data master karyawan.', checked: false },
+        { id: 'kasKeluar', label: 'Kas keluar', detail: 'Riwayat pengeluaran kas.', checked: false },
+        { id: 'masterTindakan', label: 'Master tindakan', detail: 'Data master tindakan klinik.', checked: false },
+        { id: 'obat', label: 'Obat', detail: 'Data obat termasuk stok saat ini.', checked: false },
+        { id: 'pasien', label: 'Pasien', detail: 'Data master pasien.', checked: false },
+        { id: 'payrollHistory', label: 'Riwayat payroll', detail: 'Riwayat pembayaran gaji.', checked: false },
+        { id: 'payrollPeriode', label: 'Periode payroll', detail: 'Data periode penggajian.', checked: false },
+        { id: 'pembelian', label: 'Pembelian', detail: 'Riwayat pembelian obat dan data hutang pemasok terkait.', checked: false },
+        { id: 'pengaturan', label: 'Pengaturan', detail: 'Konfigurasi aplikasi.', checked: false },
+        { id: 'pengaturanGaji', label: 'Pengaturan gaji', detail: 'Konfigurasi penggajian.', checked: false },
+        { id: 'pengaturanPembagian', label: 'Pengaturan pembagian', detail: 'Konfigurasi pembagian pendapatan.', checked: false },
+        { id: 'pengaturanPembagianHistory', label: 'Riwayat pengaturan pembagian', detail: 'Riwayat perubahan konfigurasi pembagian.', checked: false },
+        { id: 'persediaanSnapshot', label: 'Snapshot persediaan', detail: 'Snapshot data persediaan.', checked: false },
+        { id: 'piutangKaryawan', label: 'Piutang karyawan', detail: 'Catatan piutang karyawan.', checked: false },
+        { id: 'rekamMedis', label: 'Rekam medis', detail: 'Data rekam medis pasien.', checked: false },
+        { id: 'rekeningSaldo', label: 'Saldo rekening', detail: 'Saldo rekening yang tersimpan.', checked: false },
+        { id: 'saldoAwal', label: 'Saldo awal', detail: 'Saldo awal kas dan rekening.', checked: false },
+        { id: 'stockOpnameHistory', label: 'Riwayat stok opname', detail: 'Riwayat pemeriksaan stok.', checked: false },
+        { id: 'stockOpnameRequests', label: 'Permintaan stok opname', detail: 'Permintaan pemeriksaan stok.', checked: false },
+        { id: 'thrTabungan', label: 'Tabungan THR', detail: 'Data tabungan THR karyawan.', checked: false },
+        { id: 'transaksi', label: 'Transaksi', detail: 'Riwayat transaksi penjualan.', checked: false },
+        { id: 'users', label: 'Users / akun pengguna', detail: 'Akun login dan hak akses seluruh pengguna.', checked: false }
     ],
 
     render: function () {
@@ -32,7 +52,7 @@ window.AppKeuanganResetData = {
         html += '</div>';
 
         html += '<div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5">';
-        html += '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4"><div><h3 class="font-bold text-slate-800 dark:text-white">Pilih data yang akan dihapus</h3><p class="text-xs text-slate-500 mt-1">Pilihan awal hanya transaksi penjualan dan pengeluaran kas.</p></div><button onclick="AppKeuanganResetData.setDefault()" class="text-xs font-semibold text-primary-600 hover:underline">Kembalikan pilihan awal</button></div>';
+        html += '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4"><div><h3 class="font-bold text-slate-800 dark:text-white">Pilih data yang akan dihapus</h3><p class="text-xs text-slate-500 mt-1">Tidak ada koleksi yang dipilih secara otomatis. Pilih sendiri koleksi yang ingin dihapus.</p></div><button onclick="AppKeuanganResetData.setDefault()" class="text-xs font-semibold text-primary-600 hover:underline">Kembalikan pilihan awal</button></div>';
         html += '<div class="space-y-3">';
         this.collections.forEach(function (item) {
             html += '<label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/40 cursor-pointer">';
@@ -43,7 +63,7 @@ window.AppKeuanganResetData = {
         html += '<div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><p id="reset-data-status" class="text-xs text-slate-500">Pilih data, lalu periksa jumlah dokumen sebelum menghapus.</p><div class="flex gap-2"><button onclick="AppKeuanganResetData.preview()" class="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-sm font-semibold">Periksa jumlah</button><button onclick="AppKeuanganResetData.confirm()" id="reset-data-btn" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">Hapus data terpilih</button></div></div>';
         html += '</div>';
 
-        html += '<div class="bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-slate-700 p-5"><h3 class="font-bold text-sm text-slate-800 dark:text-white mb-2">Data yang tetap dipertahankan</h3><p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">Master obat dan stok saat ini, pasien, rekam medis, karyawan, pengguna, absensi, pengaturan, saldo awal, rekening dan saldo rekening, payroll, piutang karyawan, tabungan THR, persediaan, riwayat stok opname, serta audit log tidak disentuh.</p><p class="text-xs leading-relaxed text-amber-700 dark:text-amber-400 mt-3">Catatan teknis: mutasiSaldo bersifat terkunci oleh aturan database sehingga tidak dihapus oleh menu ini. Penghapusan dokumen induk juga tidak otomatis menghapus subkoleksi jika ada.</p></div>';
+        html += '<div class="bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-slate-700 p-5"><h3 class="font-bold text-sm text-slate-800 dark:text-white mb-2">Data yang tetap dipertahankan</h3><p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">Tidak ada koleksi yang dihapus otomatis. Hanya koleksi yang Anda centang yang akan diproses. Koleksi obat berisi data obat dan stok; users berisi akun dan hak akses; pasien dan rekamMedis berisi data pasien. Jangan centang koleksi-koleksi tersebut kecuali memang ingin menghapus datanya.</p><p class="text-xs leading-relaxed text-amber-700 dark:text-amber-400 mt-3">Penting: daftar ini mencakup 28 koleksi yang Anda sebutkan. Penghapusan dokumen induk tidak otomatis menghapus subkoleksi di dalamnya. Hak akses Firestore juga dapat menolak penghapusan koleksi tertentu; jika terjadi, proses akan berhenti dan menampilkan pesan kesalahan.</p></div>';
         html += '</div>';
         return html;
     },
@@ -63,10 +83,10 @@ window.AppKeuanganResetData = {
 
     setDefault: function () {
         document.querySelectorAll('.reset-data-check').forEach(function (el) {
-            el.checked = el.value === 'transaksi' || el.value === 'kasKeluar';
+            el.checked = false;
         });
         var status = document.getElementById('reset-data-status');
-        if (status) status.textContent = 'Pilihan awal: transaksi penjualan dan pengeluaran kas.';
+        if (status) status.textContent = 'Semua pilihan dikosongkan. Silakan pilih koleksi yang akan dihapus.';
     },
 
     _ensureReady: function () {

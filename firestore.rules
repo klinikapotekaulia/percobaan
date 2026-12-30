@@ -21,7 +21,7 @@ service cloud.firestore {
     }
     match /obat/{obatId} { allow read: if isSignedIn(); allow create, update: if isApotekStaff() && request.resource.data.stok is number && request.resource.data.stok >= 0; allow delete: if isAdminKeuanganPSA(); }
     match /transaksi/{trxId} { allow read: if isApotekStaff() || isKlinikStaff(); allow create: if isApotekStaff() || isDokter(); allow update, delete: if isAdminKeuanganPSA(); }
-    match /pembelian/{id} { allow read, create: if isApotekStaff(); allow update, delete: if isAdminKeuanganPSA(); }
+    match /pembelian/{id} { allow read, create: if isApotekStaff(); allow update: if isAdminKeuanganPSA(); allow delete: if hasRole(['keuangan']); }
     match /retur/{id} { allow read, create: if isApotekStaff(); allow update: if isAdminKeuanganPSA() || (isApotekStaff() && resource.data.status == 'pending' && request.resource.data.status == 'pending'); allow delete: if isAdminKeuanganPSA(); }
     match /stockOpnameRequests/{id} { allow read, create: if isApotekStaff(); allow update, delete: if isAdminKeuanganPSA(); }
     match /stockOpnameHistory/{id} { allow read: if isApotekStaff(); allow create: if isAdminKeuanganPSA(); allow update, delete: if false; }

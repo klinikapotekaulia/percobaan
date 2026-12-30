@@ -291,6 +291,7 @@ window.AppApotekPembelian = {
                     jatuhTempo: metode === 'kredit' ? jatuhTempo : null,
                     statusPelunasan: metode === 'kredit' ? 'belum_lunas' : 'lunas',
                     items: itemsFinal,
+                    stockSnapshots: itemsFinal._stockSnapshots || [],
                     totalHarga: totalHarga,
                     totalPPN: totalPPN,
                     nilaiBersih: totalHarga - totalPPN,
@@ -305,7 +306,18 @@ window.AppApotekPembelian = {
                     var qtyTambah = itemRows.reduce(function(sum, item) { return sum + (parseFloat(item.qty) || 0); }, 0);
                     var nilaiTambah = itemRows.reduce(function(sum, item) { return sum + (parseFloat(item.nilaiPersediaanNet) || 0); }, 0);
                     var stokBaru = stokLama + qtyTambah;
-                    var hppBaru = stokBaru > 0 ? (nilaiLama + nilaiTambah) / stokBaru : (parseFloat(data.hpp) || 0);
+                    var hppLama = parseFloat(data.hpp) || 0;
+                    var hppBaru = stokBaru > 0 ? (nilaiLama + nilaiTambah) / stokBaru : hppLama;
+
+                    // Snapshot per obat agar pembatalan pembelian dapat memvalidasi stok/HPP.
+                    if (!itemsFinal._stockSnapshots) itemsFinal._stockSnapshots = [];
+                    itemsFinal._stockSnapshots.push({
+                        obatId: obatId,
+                        stokSebelum: stokLama,
+                        stokSesudah: stokBaru,
+                        hppSebelum: hppLama,
+                        hppSesudah: Math.round(hppBaru * 100) / 100
+                    });
 
                     tx.update(db.collection('obat').doc(obatId), {
                         stok: stokBaru,
@@ -329,6 +341,71 @@ window.AppApotekPembelian = {
         });
     },
 
+    hapusTransaksi: function(id) {
+        if (window.currentRole !== 'keuangan') {
+            Utils.toast('Hanya akun Keuangan yang dapat menghapus transaksi pembelian.', 'error');
+            return;
+        }
+        var item = null;
+        if (!confirm('Hapus transaksi pembelian ini? Data pembelian dan jurnal otomatis terkait akan ikut dihapus. Stok hanya dapat dikoreksi jika belum berubah sejak pembelian.')) return;
+
+        var self = this;
+        var pRef = db.collection('pembelian').doc(id);
+        Utils.toast('Memeriksa keterkaitan transaksi dan stok...', 'info');
+
+        db.runTransaction(function(tx) {
+            return tx.get(pRef).then(function(pSnap) {
+                if (!pSnap.exists) throw new Error('Transaksi pembelian tidak ditemukan.');
+                var p = pSnap.data();
+                if (p.statusPelunasan === 'menunggu_approve' || p.statusPelunasan === 'lunas' && p.metodePembayaran === 'kredit') {
+                    throw new Error('Pembelian kredit yang sedang menunggu persetujuan atau sudah lunas tidak dapat dihapus. Selesaikan pembatalan pembayaran terlebih dahulu.');
+                }
+                if (!Array.isArray(p.stockSnapshots) || !p.stockSnapshots.length) {
+                    throw new Error('Transaksi lama tidak memiliki snapshot stok. Penghapusan otomatis diblokir agar stok tidak salah.');
+                }
+
+                var kasQuery = db.collection('kasKeluar').where('referenceId', '==', id);
+                return tx.get(kasQuery).then(function(kasSnap) {
+                    if (!kasSnap.empty) throw new Error('Transaksi sudah memiliki catatan kas keluar/pelunasan. Batalkan pembayaran melalui prosedur keuangan terlebih dahulu.');
+
+                    var obatRefs = p.stockSnapshots.map(function(x) { return db.collection('obat').doc(x.obatId); });
+                    return Promise.all(obatRefs.map(function(ref) { return tx.get(ref); })).then(function(obatSnaps) {
+                        p.stockSnapshots.forEach(function(x, i) {
+                            var snap = obatSnaps[i];
+                            if (!snap.exists) throw new Error('Data obat terkait tidak ditemukan (' + x.obatId + ').');
+                            var d = snap.data();
+                            var stokNow = Number(d.stok) || 0;
+                            var hppNow = Math.round((Number(d.hpp) || 0) * 100) / 100;
+                            if (Math.abs(stokNow - Number(x.stokSesudah)) > 0.000001 ||
+                                Math.abs(hppNow - Math.round(Number(x.hppSesudah) * 100) / 100) > 0.01) {
+                                throw new Error('Stok/HPP obat "' + (d.namaObat || x.obatId) + '" sudah berubah setelah pembelian. Penghapusan dibatalkan agar stok dan laporan tetap akurat.');
+                            }
+                        });
+
+                        p.stockSnapshots.forEach(function(x, i) {
+                            tx.update(obatRefs[i], {
+                                stok: Number(x.stokSebelum),
+                                hpp: Number(x.hppSebelum),
+                                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                            });
+                        });
+                        tx.delete(pRef);
+                    });
+                });
+            });
+        }).then(function() {
+            if (window.AuditLog) AuditLog.catat({
+                aksi: 'hapus', modul: 'Pembelian Stok', koleksi: 'pembelian', targetId: id,
+                deskripsi: 'Menghapus transaksi pembelian ' + ((item && item.noFaktur) || id) + '; stok dikembalikan berdasarkan snapshot.'
+            });
+            Utils.toast('Transaksi pembelian berhasil dihapus dan stok terkait dikembalikan.', 'success');
+            self.loadRiwayat();
+        }).catch(function(err) {
+            console.error('Gagal menghapus pembelian:', err);
+            Utils.toast('Tidak dapat menghapus: ' + err.message, 'error');
+        });
+    },
+
     loadRiwayat: function() {
         var container = document.getElementById('beli-riwayat');
         if(!container) return;
@@ -342,7 +419,7 @@ window.AppApotekPembelian = {
             var html = '<div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden mt-6">';
             html += '<div class="bg-slate-50 dark:bg-slate-900 px-4 py-2 border-b border-slate-200 dark:border-slate-700"><h4 class="text-sm font-semibold text-slate-600 dark:text-slate-400">Riwayat Pembelian Terakhir</h4></div>';
             html += '<table class="w-full text-xs">';
-            html += '<thead><tr class="text-slate-500 uppercase"><th class="px-3 py-2 text-left">Tanggal</th><th class="px-3 py-2 text-left">No. Faktur</th><th class="px-3 py-2 text-left">Metode</th><th class="px-3 py-2 text-left">Status</th><th class="px-3 py-2 text-right">Total</th></tr></thead><tbody>';
+            html += '<thead><tr class="text-slate-500 uppercase"><th class="px-3 py-2 text-left">Tanggal</th><th class="px-3 py-2 text-left">No. Faktur</th><th class="px-3 py-2 text-left">Metode</th><th class="px-3 py-2 text-left">Status</th><th class="px-3 py-2 text-right">Total</th>' + (window.currentRole === 'keuangan' ? '<th class="px-3 py-2 text-right">Aksi</th>' : '') + '</tr></thead><tbody>';
             
             riwayat.forEach(function(r) {
                 var tgl = r.tanggal ? new Date(r.tanggal).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-';
@@ -363,6 +440,9 @@ window.AppApotekPembelian = {
                 html += '<td class="px-3 py-2">' + metodeBadge + '</td>';
                 html += '<td class="px-3 py-2">' + statusBadge + '</td>';
                 html += '<td class="px-3 py-2 text-right font-semibold text-primary-600">' + Utils.formatRupiah(r.totalHarga) + '</td>';
+                if (window.currentRole === 'keuangan') {
+                    html += '<td class="px-3 py-2 text-right"><button onclick="AppApotekPembelian.hapusTransaksi(\\'' + r.id + '\\')" class="text-rose-600 hover:text-white hover:bg-rose-600 border border-rose-200 px-2.5 py-1 rounded-lg font-semibold transition">Hapus</button></td>';
+                }
                 html += '</tr>';
             });
 

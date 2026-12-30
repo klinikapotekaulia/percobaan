@@ -825,7 +825,7 @@ var roleAccess = {
     // Dashboard Keuangan (keuangan.dashboard-keuangan) dikhususkan untuk role Keuangan saja.
     psa:      [
         'utama', 'klinik', 'apotek', 'laporan', 'manajemen',
-        'keuangan.payroll', 'keuangan.mutasi-rekening', 'keuangan.laporan-keuangan', 'keuangan.rangkuman-bulanan',
+        'keuangan.payroll', 'keuangan.laporan-keuangan', 'keuangan.rangkuman-bulanan',
         'pengaturan.profil', 'pengaturan.tindakan', 'pengaturan.gaji', 'pengaturan.display-antrian', 'pengaturan.satusehat', 'pengaturan.landing'
     ],
     keuangan: ['utama', 'klinik', 'apotek', 'laporan', 'manajemen', 'keuangan', 'pengaturan']

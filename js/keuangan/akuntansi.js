@@ -1095,7 +1095,8 @@ window.AppKeuanganAkuntansi = {
         });
         var openingDate = opening ? MesinKeuangan.dateKey(opening.tanggalEfektif) : null;
         var monthEnd = this.currentMonth + '-31';
-        if (opening && openingDate && openingDate <= monthEnd) {
+        var openingApplies = !!(opening && openingDate && openingDate <= monthEnd);
+        if (openingApplies) {
             Object.keys(opening.coaBalances || {}).forEach(function(code) {
                 if (!saldos[code]) return;
                 var row = opening.coaBalances[code] || {};
@@ -1108,7 +1109,7 @@ window.AppKeuanganAkuntansi = {
         // 3. Tambahkan jurnal setelah tanggal efektif pembukaan buku agar tidak menghitung
         //    transaksi sebelum tanggal pembukaan dua kali.
         this.dataJurnal.forEach(function(j) {
-            if (openingDate && MesinKeuangan.dateKey(j.tanggal) && MesinKeuangan.dateKey(j.tanggal) < openingDate) return;
+            if (openingApplies && MesinKeuangan.dateKey(j.tanggal) && MesinKeuangan.dateKey(j.tanggal) < openingDate) return;
             if (j.akunDebit && saldos[j.akunDebit]) saldos[j.akunDebit].debit += (j.debit || 0);
             if (j.akunKredit && saldos[j.akunKredit]) saldos[j.akunKredit].kredit += (j.kredit || 0);
         });

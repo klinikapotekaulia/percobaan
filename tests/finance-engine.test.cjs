@@ -138,7 +138,7 @@ const accountLedger=engine.calculateLedgerBalances({
  endDate:'2026-12-04',sourcesComplete:true
 });
 assert.equal(accountLedger.verified,true);
-assert.deepEqual(accountLedger.balances,{cash:1000,qris:550,bca-01:4200,mandiri-02:1300});
+assert.deepEqual(accountLedger.balances,{cash:1000,qris:550,'bca-01':4200,'mandiri-02':1300});
 assert.equal(accountLedger.total,7050);
 const afterCutoff=engine.calculateLedgerBalances({
  opening:openingValid.record,

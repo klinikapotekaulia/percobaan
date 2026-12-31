@@ -1,0 +1,108 @@
+const assert = require('node:assert/strict');
+require('../js/keuangan/mesinKeuangan.js');
+const engine = globalThis.MesinKeuangan;
+const result = engine.calculate({
+ opening:{cash:1000,qris:200,bank:5000,effectiveDate:'2026-12-01'},
+ income:[
+ {tanggal:'2026-12-01',totalAkhir:300,metodeBayar:'tunai'},
+ {tanggal:'2026-12-02',jumlah:'400',metodePembayaran:'qris'},
+ {tanggal:'2026-12-03',jumlah:800,sumberDana:'transfer'},
+ {tanggal:'2026-12-04',jumlah:999,metodeBayar:'cash'}],
+ expenses:[
+ {tanggal:'2026-12-02',jumlah:100,status:'approved',akunDebit:'cash'},
+ {tanggal:'2026-12-03',jumlah:700,status:'approved',akunDebit:'bank'},
+ {tanggal:'2026-12-03',jumlah:300,status:'pending',akunDebit:'cash'}],
+ transfers:[{tanggal:'2026-12-03',nominal:500,dariId:'cash',keId:'bank'}],
+ startDate:'2026-12-01',endDate:'2026-12-03',sourcesComplete:true
+});
+assert.deepEqual(result.balances,{cash:700,qris:600,bank:5600});
+assert.equal(result.total,6900);
+assert.equal(result.verified,true);
+assert.equal(result.movementRows,6);
+const oldSale=engine.normalizeSale({tanggal:'2026-12-01',tipe:'resep_apotek',totalAkhir:222,items:[{jumlah:2,hargaJual:111,hargaBeli:55,isPPN:false}],tindakanItems:[]});
+assert.equal(oldSale.revenueGross,222);
+assert.equal(oldSale.hpp,110);
+assert.equal(oldSale.outputTax,0);
+assert.equal(oldSale.unit,'apotek');
+assert.equal(oldSale.rounding,0);
+assert.equal(engine.effectivePpnRate('2020-03-02'),0.10);
+assert.equal(engine.effectivePpnRate('2026-12-01'),0.11);
+assert.equal(engine.normalizeSale({tanggal:'2020-03-02',tipe:'obat_bebas',totalAkhir:110,items:[{qty:1,hargaJual:110,hargaBeli:55,isPPN:true}],tindakanItems:[]}).outputTax,10);
+assert.equal(engine.normalizeSale({tanggal:'2026-12-01',tipe:'obat_bebas',totalAkhir:230,pembulatan:8,items:[],tindakanItems:[]}).rounding,8);
+const newSale=engine.normalizeSale({tanggal:'2026-12-01',tipe:'resep_klinik',totalAkhir:1110,totalPPN:110,items:[{qty:1,hargaJual:1110,hargaBeli:555,isPPN:true}],tindakanItems:[{hargaJual:400,modal:100}]});
+assert.equal(newSale.revenueNet,1000);
+assert.equal(newSale.outputTax,110);
+assert.equal(newSale.hpp,500);
+assert.equal(newSale.actionCost,100);
+assert.equal(newSale.unit,'klinik');
+const returnNew=engine.normalizeReturn({tanggal:'2026-12-03',totalNilaiPersediaanKeluar:111,totalNilaiPersediaanMasuk:0,barangKeluar:[{qty:1,harga:111,isPPN:true}],barangMasuk:[]});
+assert.equal(returnNew.verified,true);
+assert.equal(returnNew.inventoryOut,111);
+assert.equal(returnNew.outputTax,11);
+const purchaseNew=engine.normalizePurchase({tanggal:'2026-12-02',totalHarga:1110,totalPPN:110,metodePembayaran:'tunai',statusPelunasan:'lunas',items:[{qty:1,hargaBeli:1110,isPPN:true}]});
+assert.equal(purchaseNew.inputTax,110);
+assert.equal(purchaseNew.taxableNet,1000);
+assert.equal(purchaseNew.paidFromCash,true);
+const purchaseOld=engine.normalizePurchase({tanggal:'2020-03-02',totalHarga:222,metodePembayaran:'kredit',items:[{jumlah:2,hargaBeli:111,isPPN:true}]});
+assert.equal(purchaseOld.inputTax,20);
+assert.equal(purchaseOld.paidFromCash,false);
+assert.equal(purchaseOld.paidAmount,0);
+assert.equal(purchaseOld.unpaidAmount,222);
+const paidBankPurchase=engine.normalizePurchase({tanggal:'2026-12-02',totalHarga:500,metodePembayaran:'transfer',statusPelunasan:'lunas'});
+assert.equal(paidBankPurchase.paidAmount,500);
+assert.equal(paidBankPurchase.paidAccount,'bank');
+const partialPurchase=engine.normalizePurchase({tanggal:'2026-12-02',totalHarga:500,metodePembayaran:'tunai',statusPelunasan:'sebagian'});
+assert.equal(partialPurchase.paidAmount,0);
+assert.match(partialPurchase.warnings.join(' '),/Nominal pembayaran sebagian/);
+assert.equal(engine.normalizePayroll({bulan:'2026-12',totalGaji:900,potKasbon:80,potWisata:20}).grossExpense,1000);
+assert.equal(engine.normalizePayroll({bulan:'2026-12',grossPayroll:1200,netPay:1000}).grossExpense,1200);
+const summary=engine.summarizeSales([{tanggal:'2026-12-01',tipe:'resep_apotek',totalAkhir:222,items:[{jumlah:2,hargaJual:111,hargaBeli:55,isPPN:false}],tindakanItems:[]}]);
+assert.equal(summary.grossProfit,112);
+assert.equal(summary.receipts.cash,0);
+const unknown=engine.calculate({sourcesComplete:false,reason:'missing sources'});
+assert.equal(unknown.verified,false);
+assert.equal(unknown.total,null);
+assert.deepEqual(unknown.balances,{cash:null,qris:null,bank:null});
+assert.equal(engine.calculate({opening:engine.openingFromActualSaldoAwal({kasUtama:10,rekeningBank:20}),sourcesComplete:true}).verified,false);
+assert.equal(engine.paymentAccount('QRIS'),'qris');
+assert.equal(engine.paymentAccount('not-mapped'),null);
+const classified=engine.summarizeFinancial({
+ sales:[{tanggal:'2026-12-10',tipe:'resep_klinik',totalAkhir:1110,totalPPN:110,metodeBayar:'qris',items:[{qty:1,hargaJual:1110,hargaBeli:555,isPPN:true}],tindakanItems:[{hargaJual:100,modal:20}]}],
+ expenses:[
+  {tanggal:'2026-12-10',jumlah:100,status:'approved',kategori:'Operasional',akunKas:'tunai'},
+  {tanggal:'2026-12-10',jumlah:60,status:'approved',kategori:'Hutang Usaha',akunKas:'bank'},
+  {tanggal:'2026-12-10',jumlah:200,status:'approved',tipeArusKas:'gaji_payroll',akunKas:'tunai'},
+  {tanggal:'2026-12-10',jumlah:50,status:'approved',tipeArusKas:'thr_payroll',akunKas:'tunai'},
+  {tanggal:'2026-12-10',jumlah:300,status:'approved',akunDebit:'1-2100',akunKas:'bank'}
+ ],
+ purchases:[{tanggal:'2026-12-10',totalHarga:1110,totalPPN:110,metodePembayaran:'tunai',statusPelunasan:'lunas',items:[{qty:1,hargaBeli:1110,isPPN:true}]}],
+ payroll:[{tanggalBayar:'2026-12-10',bulan:'2026-12',grossPayroll:200,netPay:200}],
+ otherIncome:[{tanggal:'2026-12-10',jumlah:500}],cashIncome:[
+  {tanggal:'2026-12-10',jumlah:30,jenisArusKas:'retur_supplier'},
+  {tanggal:'2026-12-10',jumlah:40,jenisArusKas:'pendapatan_lain'}
+ ],startDate:'2026-12-01',endDate:'2026-12-31'
+});
+assert.equal(classified.sales.revenueGross,1110);
+assert.equal(classified.sales.hpp,500);
+assert.equal(classified.sales.outputTax,110);
+assert.equal(classified.expenses.operating,100);
+assert.equal(classified.expenses.debtPayments,60);
+assert.equal(classified.expenses.assetPurchases,300);
+assert.equal(classified.purchases.cash,1110);
+assert.equal(classified.purchases.paid,1110);
+assert.equal(classified.purchases.unpaid,0);
+assert.equal(classified.netProfit,720);
+assert.equal(classified.cashIncome,70);
+assert.equal(classified.cashIncomeForProfit,40);
+assert.equal(classified.cashFlow,-140);
+const historical=engine.calculate({
+ opening:{cash:1000,qris:200,bank:5000,effectiveDate:'2026-12-01'},
+ income:[{tanggal:'2026-12-04',jumlah:100,metodeBayar:'tunai'},{tanggal:'2026-12-06',jumlah:999,metodeBayar:'tunai'}],
+ expenses:[{tanggal:'2026-12-05',jumlah:50,status:'approved',akunKas:'tunai'}],
+ transfers:[{tanggal:'2026-12-05',nominal:75,dariId:'cash',keId:'bank'}],
+ endDate:'2026-12-05',sourcesComplete:true
+});
+assert.deepEqual(historical.balances,{cash:975,qris:200,bank:5075});
+assert.equal(historical.asOf,'2026-12-05');
+console.log('finance engine: all synthetic assertions passed');
+

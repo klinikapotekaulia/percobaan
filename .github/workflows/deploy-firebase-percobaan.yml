@@ -1,4 +1,4 @@
-name: Deploy Firebase Hosting - Aulia Testing
+name: Validate Finance and Deploy Aulia Testing (Manual)
 
 on:
   push:
@@ -6,24 +6,21 @@ on:
       - main
   workflow_dispatch:
     inputs:
-      branch:
-        description: 'Branch to deploy to Aulia Testing'
+      deploy_testing:
+        description: 'Deploy the built app to Aulia Testing (Hosting only; never deploy Firestore Rules)'
         required: true
-        default: 'feat/absensi-role-monthly'
-        type: string
+        default: false
+        type: boolean
 
 permissions:
   contents: read
 
 jobs:
-  build-and-deploy:
+  validate:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout selected branch
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.branch || github.ref }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -37,16 +34,24 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Deploy Firestore Rules
-        env:
-          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-service-account.json
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: |
-          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"
-          npx firebase-tools deploy --only firestore:rules --project klinikapotekaulia-61641
-          rm -f "$GOOGLE_APPLICATION_CREDENTIALS"
+      - name: Finance engine tests
+        run: npm run test:finance
 
-      - name: Deploy to Firebase Hosting (Aulia Testing)
+      - name: Firestore Rules emulator tests
+        run: npm run test:rules
+
+      - name: Browser regression tests
+        run: npm run test:browser
+
+  deploy-testing:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_testing == true
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy to Firebase Hosting (Aulia Testing only)
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

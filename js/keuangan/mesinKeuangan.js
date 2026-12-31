@@ -427,11 +427,17 @@
       if (value === 'qris' || value === 'qr') return 'qris';
       if (Object.prototype.hasOwnProperty.call(balances, value)) return value;
       var row = accounts.find(function (account) { return account && account.id === value; });
-      if (!row) return null;
-      var type = String(row.tipe || '').toLowerCase();
-      if (type === 'kas') return 'cash';
-      if (type === 'qris') return 'qris';
-      if (type === 'bank' && Object.prototype.hasOwnProperty.call(balances, row.id)) return row.id;
+      if (row) {
+        var type = String(row.tipe || '').toLowerCase();
+        if (type === 'kas') return 'cash';
+        if (type === 'qris') return 'qris';
+        if (type === 'bank' && Object.prototype.hasOwnProperty.call(balances, row.id)) return row.id;
+      }
+      var category = paymentAccount(value);
+      if (category === 'bank') {
+        var activeBanks = accounts.filter(function (account) { return account && account.tipe === 'bank' && account.aktif !== false && Object.prototype.hasOwnProperty.call(balances, account.id); });
+        if (activeBanks.length === 1) return activeBanks[0].id;
+      }
       return null;
     }
     var movementRows = 0;
@@ -440,7 +446,7 @@
         var date = row.tanggal || row.date || row.createdAt;
         if (!inRange(date, effectiveDate, endDate)) return;
         var rawAccount = kind === 'income'
-          ? (row.akunTujuanId || row.rekeningId || row.metodeBayar || row.metodePembayaran || row.sumberDana)
+          ? (row.akunTujuanId || row.rekeningId || row.akunKas || row.metodeBayar || row.metodePembayaran || row.sumberDana)
           : (row.akunSumberId || row.accountId || row.akunKas || row.akunDebit || row.sumberDana);
         var key = resolve(rawAccount);
         if (!key) { warnings.push('Akun ' + kind + ' tidak dapat dipetakan: ' + String(rawAccount || 'kosong')); return; }

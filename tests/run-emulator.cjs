@@ -9,7 +9,7 @@ const targets = {
   browser: {
     services: 'auth,firestore',
     project: 'demo-apotek-aulia-browser',
-    command: 'playwright test'
+    command: 'npx playwright test'
   }
 };
 
@@ -19,7 +19,9 @@ if (!target) {
   process.exit(2);
 }
 
-const command = `firebase emulators:exec --only ${target.services} --project ${target.project} "${target.command}"`;
+// Firebase CLI is intentionally invoked via npx so CI does not depend on a
+// globally installed firebase-tools binary or a developer's local machine.
+const command = `npx --yes firebase-tools emulators:exec --only ${target.services} --project ${target.project} "${target.command}"`;
 const result = spawnSync(command, {
   env: { ...process.env, NO_UPDATE_NOTIFIER: '1' },
   encoding: 'utf8',
@@ -32,7 +34,7 @@ if (result.error) {
   console.error(result.error.message);
   process.exit(1);
 }
-if (result.status !== 0 && /Script exited successfully \(code 0\)/.test(result.stdout || '')) {
+if (result.status !== 0 && /Script exited successfully \\(code 0\\)/.test(result.stdout || '')) {
   console.error(`Firebase CLI exited ${result.status} after the emulator test process succeeded; treating the test result as successful.`);
   process.exit(0);
 }

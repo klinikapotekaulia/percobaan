@@ -975,6 +975,11 @@ window.AppKeuanganAkuntansi = {
     renderSaldoAwal: function() {
         var container = document.getElementById('akuntansi-content');
         var self = this;
+        if (window.currentRole !== 'keuangan') {
+            var saved = this.dataSaldoAwal.find(function(row) { return row && row.schemaVersion === 2 && row.jenis === 'pembukaan_buku'; });
+            container.innerHTML = '<div class="rounded-xl border p-5 max-w-3xl mx-auto"><h3 class="font-bold">Pembukaan Buku</h3><p class="text-sm text-slate-500 mt-2">' + (saved ? 'Pembukaan buku tercatat dengan tanggal efektif ' + Utils.escapeHtml(saved.tanggalEfektif || '-') + '.' : 'Belum ada pembukaan buku yang tercatat.') + '</p><p class="text-xs text-slate-500 mt-2">Akses input dan penyimpanan hanya tersedia untuk role Keuangan.</p></div>';
+            return;
+        }
         container.innerHTML = '<div class="p-6 text-sm text-slate-500">Memuat rekening untuk pembukaan buku...</div>';
         db.collection('rekeningSaldo').get().then(function(snapshot) {
             var accounts = snapshot.docs.map(function(doc) { return Object.assign({id:doc.id}, doc.data() || {}); })

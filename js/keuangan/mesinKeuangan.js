@@ -411,6 +411,7 @@
     var warnings = [];
     if (!effectiveDate) warnings.push('Tanggal efektif pembukaan buku tidak tersedia.');
     if (!endDate) warnings.push('Tanggal akhir perhitungan tidak tersedia.');
+    if (effectiveDate && endDate && endDate < effectiveDate) warnings.push('Tanggal akhir laporan mendahului tanggal efektif pembukaan buku.');
     var openingAccounts = opening.rekeningBank || opening.bankAccounts || {};
     balances.cash = Number(opening.kas !== undefined ? opening.kas : opening.cash);
     balances.qris = Number(opening.qris);

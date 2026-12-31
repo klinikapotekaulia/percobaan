@@ -14,6 +14,7 @@ const {
   serverTimestamp,
   setDoc,
   updateDoc,
+  deleteDoc,
   Timestamp
 } = require('firebase/firestore');
 
@@ -119,15 +120,34 @@ async function main() {
     };
     await assertSucceeds(getDoc(doc(finance, 'saldoAwal/saldo-legacy')));
     await assertSucceeds(setDoc(doc(finance, 'saldoAwal/pembukaan-buku-v2'), openingRecord));
+    await assertFails(updateDoc(doc(finance, 'saldoAwal/pembukaan-buku-v2'), { kas: 999 }));
+    await assertFails(deleteDoc(doc(finance, 'saldoAwal/pembukaan-buku-v2')));
     await expectPermissionDenied(() => setDoc(doc(finance, 'saldoAwal/pembukaan-duplikat'), openingRecord), 'duplicate opening book');
+    await assertFails(setDoc(doc(finance, 'saldoAwal/pembukaan-invalid-date'), {
+      ...openingRecord, tanggalEfektif: '2026-99-99'
+    }));
+    await assertFails(setDoc(doc(finance, 'saldoAwal/pembukaan-invalid-coa'), {
+      ...openingRecord, coaBalances: { ...openingRecord.coaBalances, '9-9999': { debit: 1, credit: 0 } }
+    }));
 
     await assertSucceeds(getDoc(doc(finance, 'rekeningSaldo/rekening-demo')));
     await assertSucceeds(getDoc(doc(finance, 'mutasiSaldo/mutasi-demo')));
-    await assertSucceeds(setDoc(doc(finance, 'mutasiSaldo/mutasi-created'), {
+    const mutationRecord = {
+      tipe: 'transfer_internal', dariId: 'kas', dariNama: 'Kas', keId: 'rekening-demo',
+      keNama: 'Rekening Sintetis', nominal: 10, tanggal: '2026-01-02',
+      keterangan: 'Transfer sintetis', dibuatOlehUid: 'finance',
+      dibuatOlehNama: 'Keuangan Sintetis', dibuatPada: now
+    };
+    await assertSucceeds(setDoc(doc(finance, 'mutasiSaldo/mutasi-created'), mutationRecord));
+    await assertFails(setDoc(doc(finance, 'mutasiSaldo/mutasi-metadata-missing'), {
       tipe: 'transfer_internal', dariId: 'kas', keId: 'rekening-demo', nominal: 10, tanggal: '2026-01-02'
+    }));
+    await assertFails(setDoc(doc(finance, 'mutasiSaldo/mutasi-spoofed'), {
+      ...mutationRecord, dibuatOlehUid: 'alice'
     }));
     await assertFails(updateDoc(doc(finance, 'mutasiSaldo/mutasi-demo'), { nominal: 50 }));
     await assertSucceeds(setDoc(doc(finance, 'rekeningSaldo/rekening-new'), { nama: 'Bank Sintetis', tipe: 'bank', saldoAwal: 0, aktif: true }));
+    await assertFails(updateDoc(doc(finance, 'rekeningSaldo/rekening-demo'), { saldoAwal: 9999 }));
     await assertFails(setDoc(doc(finance, 'rekeningSaldo/rekening-invalid'), { nama: 'Tidak valid', tipe: 'bank', saldoAwal: 'seribu', aktif: true }));
 
     const psa = env.authenticatedContext('psa').firestore();

@@ -104,5 +104,48 @@ const historical=engine.calculate({
 });
 assert.deepEqual(historical.balances,{cash:975,qris:200,bank:5075});
 assert.equal(historical.asOf,'2026-12-05');
+
+const openingValid = engine.createOpeningBook({
+ effectiveDate:'2026-12-01',cash:1000,qris:250,
+ bankAccounts:[{id:'bca-01',amount:4000},{id:'mandiri-02',amount:1500}],
+ coaBalances:{
+  '1-1100':{debit:1000,credit:0},
+  '1-1200':{debit:5750,credit:0},
+  '1-1400':{debit:2000,credit:0},
+  '2-1100':{debit:0,credit:1750},
+  '3-1000':{debit:0,credit:7000}
+ }
+});
+assert.equal(openingValid.valid,true);
+assert.equal(openingValid.record.rekeningBank['bca-01'],4000);
+assert.equal(openingValid.record.tanggalEfektif,'2026-12-01');
+assert.equal(engine.createOpeningBook({
+ effectiveDate:'2026-12-01',cash:1000,qris:250,
+ bankAccounts:[{id:'bca-01',amount:4000},{id:'bca-01',amount:1}],
+ coaBalances:{'1-1100':{debit:1000},'1-1200':{debit:5750},'3-1000':{credit:6750}}
+}).valid,false);
+assert.equal(engine.createOpeningBook({
+ effectiveDate:'2026-12-01',cash:999,qris:250,
+ bankAccounts:[{id:'bca-01',amount:4000}],
+ coaBalances:{'1-1100':{debit:1000},'1-1200':{debit:4250},'3-1000':{credit:5250}}
+}).valid,false);
+const accountLedger=engine.calculateLedgerBalances({
+ opening:openingValid.record,
+ accounts:[{id:'bca-01',tipe:'bank'},{id:'mandiri-02',tipe:'bank'}],
+ income:[{tanggal:'2026-12-02',jumlah:500,akunTujuanId:'bca-01'}],
+ expenses:[{tanggal:'2026-12-03',jumlah:200,status:'approved',akunSumberId:'mandiri-02'}],
+ transfers:[{tanggal:'2026-12-04',nominal:300,dariId:'bca-01',keId:'qris'}],
+ endDate:'2026-12-04',sourcesComplete:true
+});
+assert.equal(accountLedger.verified,true);
+assert.deepEqual(accountLedger.balances,{cash:1000,qris:550,bca-01:4200,mandiri-02:1300});
+assert.equal(accountLedger.total,7050);
+const afterCutoff=engine.calculateLedgerBalances({
+ opening:openingValid.record,
+ income:[{tanggal:'2026-12-05',jumlah:999,akunTujuanId:'bca-01'}],
+ endDate:'2026-12-04',sourcesComplete:true
+});
+assert.equal(afterCutoff.balances.bca-01,4000);
+
 console.log('finance engine: all synthetic assertions passed');
 

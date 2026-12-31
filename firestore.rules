@@ -24,6 +24,13 @@ service cloud.firestore {
     function isDokter() { return hasRole(['dokter', 'admin', 'keuangan', 'psa']); }
     function isAnyStaff() { return hasRole(['klinik', 'dokter', 'apotek', 'admin', 'keuangan', 'psa']); }
     function unchanged(field) { return request.resource.data[field] == resource.data[field]; }
+    function validCashAccount(data) {
+      return data.keys().hasAll(['nama', 'tipe', 'saldoAwal', 'aktif'])
+        && data.nama is string && data.nama.size() > 0 && data.nama.size() <= 100
+        && data.tipe in ['bank', 'kas', 'qris']
+        && data.saldoAwal is number && data.saldoAwal >= 0
+        && data.aktif is bool;
+    }
 
     match /users/{uid} {
       allow get: if isSignedIn() && (request.auth.uid == uid || isAdminKeuanganPSA());
@@ -36,7 +43,7 @@ service cloud.firestore {
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastActive']);
       allow delete: if hasRole(['admin']) && request.auth.uid != uid;
     }
-    match /obat/{obatId} { allow read: if isSignedIn(); allow create, update: if isApotekStaff() && request.resource.data.stok is number && request.resource.data.stok >= 0; allow delete: if isAdminKeuanganPSA(); }
+    match /obat/{obatId} { allow read: if isActive(); allow create, update: if isApotekStaff() && request.resource.data.stok is number && request.resource.data.stok >= 0; allow delete: if isAdminKeuanganPSA(); }
     match /transaksi/{trxId} { allow read: if isApotekStaff() || isKlinikStaff(); allow create: if isApotekStaff() || isDokter(); allow update, delete: if isAdminKeuanganPSA(); }
     match /pembelian/{id} { allow read, create: if isApotekStaff(); allow update: if isAdminKeuanganPSA(); allow delete: if hasRole(['keuangan']); }
     match /retur/{id} { allow read, create: if isApotekStaff(); allow update: if isAdminKeuanganPSA() || (isApotekStaff() && resource.data.status == 'pending' && request.resource.data.status == 'pending'); allow delete: if isAdminKeuanganPSA(); }
@@ -88,14 +95,17 @@ service cloud.firestore {
     match /mutasiRekening/{id} { allow read, write: if isAdminKeuanganPSA(); }
 
     // MUTASI SALDO: akun Kas/Rekening dan ledger perpindahan dana internal.
-    // Mutasi tidak boleh menjadi pendapatan/biaya; perubahan saldo dua akun
-    // dilakukan oleh aplikasi dalam satu Firestore transaction.
+    // Mutasi tidak boleh menjadi pendapatan/biaya. Satu dokumen ledger immutable
+    // menjadi sumber kalkulasi saldo akun asal dan tujuan.
     match /rekeningSaldo/{id} {
-      allow read, create, update: if hasRole(['keuangan']);
+      // PSA/pemilik dan Admin boleh melihat saldo; detail akun tetap dilindungi
+      // dari role operasional. Perubahan dan transfer tetap khusus Keuangan.
+      allow read: if hasRole(['admin', 'keuangan', 'psa']);
+      allow create, update: if hasRole(['keuangan']) && validCashAccount(request.resource.data);
       allow delete: if hasRole(['keuangan']) && id != 'kas';
     }
     match /mutasiSaldo/{id} {
-      allow read: if hasRole(['keuangan']);
+      allow read: if hasRole(['admin', 'keuangan', 'psa']);
       allow create: if hasRole(['keuangan'])
                     && request.resource.data.tipe == 'transfer_internal'
                     && request.resource.data.dariId is string

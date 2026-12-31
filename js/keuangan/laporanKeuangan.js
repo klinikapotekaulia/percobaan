@@ -346,70 +346,38 @@ window.AppKeuanganLaporanKeuangan = {
         var container = document.getElementById('laporan-content');
         var self = this;
 
-        // 1. KALKULASI PENDAPATAN (Dari Transaksi)
-        var totalOmzet = 0, totalPendapatanNet = 0, totalHPP = 0, totalLabaKotor = 0;
-        var totalTindakan = 0, totalRacik = 0, totalJasaResep = 0, totalPembulatan = 0;
-        var totalModalTindakan = 0;
-        var cashMasuk = 0, transferMasuk = 0, qrisMasuk = 0;
-        var totalPPNKeluaran = 0;
-
-        this.dataTransaksi.forEach(function(t) {
-            var sale = MesinKeuangan.normalizeSale(t);
-            totalOmzet += sale.revenueGross;
-            totalPendapatanNet += sale.revenueNet;
-            totalHPP += sale.hpp;
-            totalModalTindakan += sale.actionCost;
-            totalTindakan += t.totalTindakan || 0;
-            totalRacik += t.totalRacik || 0;
-            totalJasaResep += t.jasaResep || 0;
-            totalPembulatan += sale.rounding;
-            totalPPNKeluaran += sale.outputTax;
-            totalLabaKotor += sale.grossProfit;
-            if (sale.payment === 'cash') cashMasuk += sale.revenueGross;
-            else if (sale.payment === 'bank') transferMasuk += sale.revenueGross;
-            else if (sale.payment === 'qris') qrisMasuk += sale.revenueGross;
+        var finance = MesinKeuangan.summarizeFinancial({
+            sales: this.dataTransaksi,
+            expenses: this.dataPengeluaran,
+            purchases: this.dataPembelian,
+            payroll: this.dataPayroll,
+            otherIncome: this.dataPendapatanLain,
+            cashIncome: this.dataPemasukanLain,
+            startDate: this.endDate ? this.endDate.slice(0, 7) + '-01' : null,
+            endDate: this.endDate,
+            missingSources: ['kasMasuk dan retur terverifikasi', 'saldo awal bertanggal dan pemetaan rekening'],
+            sourcesComplete: false
         });
-
-        // 2. KALKULASI PENGELUARAN
-        // FIX (CACAT LOGIKA KEUANGAN - DOBEL HITUNG): dulu SEMUA dokumen kasKeluar approved
-        // (this.dataPengeluaran) langsung dijumlah rata sebagai "Biaya Operasional Lain", termasuk:
-        //  - Pelunasan Hutang Usaha -> ini perpindahan Kas->Hutang (neraca), biayanya SUDAH diakui
-        //    sbg HPP saat obat terjual. Kalau ikut dijumlah lagi di sini, terpotong DUA KALI.
-        //  - Pembayaran Gaji (kategori 'gaji') -> SUDAH dihitung terpisah sbg totalBebanPayroll dari
-        //    koleksi payrollHistory. Kalau ikut dijumlah lagi di sini, gaji terpotong DUA KALI.
-        //  - THR -> beban riil & TIDAK dobel hitung, tapi dipisah ke baris "Beban THR" sendiri
-        //    supaya tidak tersamar generik jadi "Biaya Operasional Lain".
-        // Sekarang masing-masing dipisah pakai field `tipeArusKas` (ditulis oleh hutang.js &
-        // payroll.js). Untuk data LAMA yang belum punya field ini, fallback ke `kategori` supaya
-        // tetap terklasifikasi benar tanpa perlu migrasi data.
-        var totalOperasional = 0, totalBeliTunai = 0, totalBeliKredit = 0;
-        var totalBayarHutang = 0, totalTHR = 0, totalTHRPembayaran = 0;
-        var totalPPNMasukan = 0;
-
-        this.dataPengeluaran.forEach(function(p) {
-            var tipe = p.tipeArusKas || (
-                p.kategori === 'Hutang Usaha' ? 'pelunasan_hutang' :
-                p.kategori === 'gaji' ? 'gaji_payroll' :
-                p.kategori === 'Tunjangan Hari Raya (THR)' ? 'thr_payroll' : 'operasional'
-            );
-            if (tipe === 'pelunasan_hutang') {
-                totalBayarHutang += p.jumlah || 0; // arus kas saja, BUKAN beban -> tidak masuk totalOperasional
-            } else if (tipe === 'gaji_payroll') {
-                // sengaja diabaikan sepenuhnya di sini -- sudah terhitung via totalBebanPayroll
-            } else if (tipe === 'thr_payroll') {
-                totalTHR += p.jumlah || 0; totalTHRPembayaran += p.jumlah || 0; // arus kas THR; beban ditentukan dari pembentukan THR
-            } else {
-                totalOperasional += p.jumlah || 0;
-            }
-        });
-
-        this.dataPembelian.forEach(function(b) {
-            var valBeli = b.totalHarga || 0;
-            if (b.metodePembayaran === 'tunai') totalBeliTunai += valBeli;
-            else totalBeliKredit += valBeli;
-
-            totalPPNMasukan += MesinKeuangan.normalizePurchase(b).inputTax;
-        });
+        var totalOmzet = finance.sales.revenueGross;
+        var totalPendapatanNet = finance.sales.revenueNet;
+        var totalHPP = finance.sales.hpp;
+        var totalLabaKotor = finance.grossProfit;
+        var totalTindakan = finance.sales.actionRevenue;
+        var totalRacik = this.dataTransaksi.reduce(function(sum, row) { return sum + (row.totalRacik || 0); }, 0);
+        var totalJasaResep = this.dataTransaksi.reduce(function(sum, row) { return sum + (row.jasaResep || 0); }, 0);
+        var totalPembulatan = finance.sales.rounding;
+        var totalModalTindakan = finance.sales.actionCost;
+        var cashMasuk = finance.sales.receipts.cash;
+        var transferMasuk = finance.sales.receipts.bank;
+        var qrisMasuk = finance.sales.receipts.qris;
+        var totalPPNKeluaran = finance.sales.outputTax;
+        var totalOperasional = finance.expenses.operating;
+        var totalBeliTunai = finance.purchases.cash;
+        var totalBeliKredit = finance.purchases.credit;
+        var totalBayarHutang = finance.expenses.debtPayments;
+        var totalTHR = finance.expenses.thrCash;
+        var totalTHRPembayaran = finance.expenses.thrCash;
+        var totalPPNMasukan = finance.purchases.inputTax;
 
         // FITUR BARU: Beban Payroll (Gaji + Tunjangan). Sebelumnya laporan ini SAMA SEKALI tidak
         // memasukkan beban gaji karyawan, sehingga Laba Bersih yang ditampilkan tidak realistis.
@@ -421,32 +389,25 @@ window.AppKeuanganLaporanKeuangan = {
             totalTunjanganJasa += Math.max(0, gross - gp);
             totalTHRTerbentuk += g.thrBulanIni || 0;
         });
-        var totalBebanPayroll = totalGajiPokok + totalTunjanganJasa;
+        var totalBebanPayroll = finance.payroll.expense;
 
         // FITUR BARU: Pemasukan Lain (Non-Penjualan) — mis. selisih retur tukar barang yang
         // DITERIMA dari supplier, otomatis tercatat di koleksi kasMasuk saat retur dikonfirmasi.
-        var totalPemasukanLain = 0;
-        this.dataPemasukanLain.forEach(function(m) {
-            // Pengembalian nilai barang dari supplier bukan pendapatan/laba baru.
-            // Tetap masuk arus kas, tetapi tidak boleh menaikkan laba bersih.
-            if (m.jenisArusKas === 'retur_supplier') return;
-            totalPemasukanLain += m.jumlah || 0;
-        });
+        var totalPemasukanLain = finance.cashIncome;
 
         // INTEGRASI: total pendapatan non-operasional (modul Pendapatan Lain - sewa, bunga bank,
         // komisi, dll). Berbeda dari totalPemasukanLain (selisih retur tukar barang dari kasMasuk),
         // tapi sama-sama menambah Laba Bersih & Total Kas Masuk agar nilai keuangan keseluruhan benar.
-        var totalPendapatanLain = 0;
-        this.dataPendapatanLain.forEach(function(p) { totalPendapatanLain += p.jumlah || 0; });
+        var totalPendapatanLain = finance.otherIncome;
 
         // FIX: totalKasKeluar sekarang menghitung SEMUA kas keluar riil tanpa dobel/kurang hitung --
         // totalBayarHutang ditambahkan eksplisit (dulu tersembunyi di totalOperasional), totalTHR
         // dipisah dari totalOperasional (jumlahnya tetap sama, cuma pindah baris).
-        var totalKasKeluar = totalOperasional + totalTHR + totalBeliTunai + totalBebanPayroll + totalBayarHutang;
+        var totalKasKeluar = finance.cashOutflow;
         // FIX: labaBersih TIDAK LAGI mengurangi totalBayarHutang (bukan beban -- lihat catatan di
         // atas). totalTHR tetap dikurangi (memang beban riil), hanya dipisah biar jelas sumbernya.
         var bebanTHR = totalTHRTerbentuk > 0 ? totalTHRTerbentuk : totalTHRPembayaran;
-        var labaBersih = totalLabaKotor - totalOperasional - bebanTHR - totalBebanPayroll + totalPemasukanLain + totalPendapatanLain;
+        var labaBersih = finance.netProfit;
 
         // FITUR BARU: perbandingan omzet dengan bulan sebelumnya (pertumbuhan)
         var omzetBulanLalu = 0;
@@ -479,7 +440,7 @@ window.AppKeuanganLaporanKeuangan = {
         daftarHutangJatuhTempo.forEach(function(h) { hutangJatuhTempoBulanIni += h.totalHarga || 0; });
 
         var bebanTHRBayanganLegacy = totalTHRTerbentuk > 0 ? 0 : totalTHRPembayaran;
-        var labaBersihBayangan = totalLabaKotor - totalOperasional - payrollRealtime.total - bebanTHRBayanganLegacy + totalPemasukanLain + totalPendapatanLain;
+        var labaBersihBayangan = totalLabaKotor - totalOperasional - payrollRealtime.total - bebanTHRBayanganLegacy + finance.cashIncomeForProfit + totalPendapatanLain;
         var selisihVsResmi = labaBersihBayangan - labaBersih; // kewajiban yg blm cair tapi sudah kehitung di sini
 
         // Simpan ringkasan supaya bisa dipakai fungsi export tanpa hitung ulang
@@ -499,7 +460,7 @@ window.AppKeuanganLaporanKeuangan = {
             totalPPNKeluaran: totalPPNKeluaran,
             totalPPNMasukan: totalPPNMasukan,
             nilaiBersihPenjualan: totalOmzet - totalPPNKeluaran,
-            nilaiBersihPembelian: (totalBeliTunai + totalBeliKredit) - totalPPNMasukan,
+            nilaiBersihPembelian: finance.purchases.total - totalPPNMasukan,
             netTaxToPay: totalPPNKeluaran - totalPPNMasukan,
             // FITUR BARU: Laporan Bayangan
             payrollRealtimeGajiPokok: payrollRealtime.totalGajiPokok,
@@ -604,7 +565,7 @@ window.AppKeuanganLaporanKeuangan = {
         html += '    </div>';
 
         // PPN Pembelian (Masukan)
-        var totalBeliGross = totalBeliTunai + totalBeliKredit;
+        var totalBeliGross = finance.purchases.total;
         html += '    <div class="bg-slate-50 dark:bg-slate-900/50 rounded-lg p-4 space-y-2">';
         html += '      <p class="font-semibold text-gray-800 dark:text-white border-b border-slate-200 dark:border-slate-700 pb-1">PPN Masukan (Pembelian)</p>';
         html += '      <div class="flex justify-between text-xs"><span class="text-slate-500">Total Pembelian (Gross)</span><span class="font-medium">' + Utils.formatRupiah(totalBeliGross) + '</span></div>';

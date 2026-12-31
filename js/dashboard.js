@@ -155,10 +155,10 @@ window.AppDashboard = {
         Promise.all([pTrx, pObat, pResep]).then(function(results) {
             var cash = 0, transfer = 0, qris = 0;
             results[0].forEach(function(doc) {
-                var t = doc.data();
-                if (t.metodeBayar === 'cash') cash += t.totalAkhir || 0;
-                else if (t.metodeBayar === 'transfer') transfer += t.totalAkhir || 0;
-                else if (t.metodeBayar === 'qris') qris += t.totalAkhir || 0;
+                var sale = MesinKeuangan.normalizeSale(doc.data());
+                if (sale.payment === 'cash') cash += sale.revenueGross;
+                else if (sale.payment === 'bank') transfer += sale.revenueGross;
+                else if (sale.payment === 'qris') qris += sale.revenueGross;
             });
 
             var stokMenipis = 0;
@@ -426,6 +426,7 @@ window.AppDashboard = {
             html += self.card('Piutang Karyawan', piutangAktif + ' Aktif', 'user-minus', 'purple', 'Piutang belum lunas');
             html += '</div>';
             html += '<div class="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">Estimasi sementara. ' + Utils.escapeHtml(finance.reason || finance.warnings.join(' ')) + '</div>';
+            html += '<div class="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800"><b>Saldo kas, QRIS, dan rekening:</b> belum terverifikasi. Baseline modal investasi tidak dipakai sebagai saldo aktual atau historis.</div>';
 
             // Chart Ringkasan Penjualan
             html += '<div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 mb-6 shadow-sm">';
@@ -439,8 +440,11 @@ window.AppDashboard = {
             var asetPeralatan = typeof psaConfigDoc.asetPeralatan === 'number' ? psaConfigDoc.asetPeralatan : null;
             var asetPerlengkapan = typeof psaConfigDoc.asetPerlengkapan === 'number' ? psaConfigDoc.asetPerlengkapan : null;
 
-            var estimasiKas = modalKasAwal === null ? null : modalKasAwal + netCashFlow;
-            var totalAset = estimasiKas === null || asetPeralatan === null || asetPerlengkapan === null ? null : estimasiKas + nilaiInventaris + asetPeralatan + asetPerlengkapan;
+            // Modal PSA adalah catatan baseline investasi, bukan saldo kas aktual.
+            // Tanpa saldo awal bertanggal dan pemetaan akun, jangan menambahkannya
+            // ke arus kas bulanan untuk membentuk saldo atau total aset.
+            var estimasiKas = null;
+            var totalAset = null;
             var showBaseline = function(value) { return value === null ? 'Belum diset' : Utils.formatRupiah(value); };
 
             // Set state untuk interaktivitas dividen dan modal setting
@@ -476,9 +480,9 @@ window.AppDashboard = {
                     modalHtml += '    <h3 class="text-base font-bold text-slate-800 dark:text-white flex items-center gap-2"><i data-lucide="settings-2" class="w-5 h-5 text-primary-500"></i> Pengaturan Modal Baseline PSA</h3>';
                     modalHtml += '    <button onclick="Utils.closeModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><i data-lucide="x" class="w-5 h-5"></i></button>';
                     modalHtml += '  </div>';
-                    modalHtml += '  <p class="text-xs text-slate-500 dark:text-slate-400">Silakan atur nilai modal kas awal, aset peralatan, dan perlengkapan riil apotek. Data ini disimpan permanen di database Firestore pengaturan/psaInvestasi.</p>';
+                    modalHtml += '  <p class="text-xs text-slate-500 dark:text-slate-400">Catat baseline modal investasi dan aset. Baseline ini bukan saldo kas saat ini atau saldo historis. Data disimpan di pengaturan/psaInvestasi.</p>';
                     modalHtml += '  <div class="space-y-3">';
-                    modalHtml += '    <div><label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Modal Kas Awal / Kas Dasar (Rp)</label>';
+                    modalHtml += '    <div><label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Baseline Modal Kas Investasi (Rp)</label>';
                     modalHtml += '    <input type="number" id="psa-input-kas" value="' + (this.modalKasAwal === null ? '' : this.modalKasAwal) + '" class="w-full px-3 py-2 border rounded-lg text-sm dark:bg-slate-700 dark:border-slate-600 dark:text-white"></div>';
                     modalHtml += '    <div><label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nilai Aset Peralatan Medis & Apotek (Rp)</label>';
                     modalHtml += '    <input type="number" id="psa-input-peralatan" value="' + (this.asetPeralatan === null ? '' : this.asetPeralatan) + '" class="w-full px-3 py-2 border rounded-lg text-sm dark:bg-slate-700 dark:border-slate-600 dark:text-white"></div>';
@@ -543,8 +547,8 @@ window.AppDashboard = {
             html += '      </div>';
             html += '      <div class="space-y-2.5 px-1">';
             html += '        <div class="flex justify-between items-center text-xs">';
-            html += '          <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-primary-500"></span>Kas & Bank (Likuid)</span>';
-            html += '          <span class="font-semibold text-slate-700 dark:text-slate-300">' + showBaseline(estimasiKas) + '</span>';
+            html += '          <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-primary-500"></span>Saldo kas/bank aktual</span>';
+            html += '          <span class="font-semibold text-amber-700">Belum terverifikasi</span>';
             html += '        </div>';
             html += '        <div class="flex justify-between items-center text-xs">';
             html += '          <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>Stok Obat (Aset Lancar)</span>';
@@ -1065,13 +1069,13 @@ window.AppDashboard = {
                         hourlyMap[hourKey] = { label: hourKey, Cash: 0, Transfer: 0, QRIS: 0, Total: 0 };
                     }
 
-                    var total = t.totalAkhir || 0;
-                    var method = t.metodeBayar || 'cash';
-                    if (method === 'cash') {
+                    var sale = MesinKeuangan.normalizeSale(t);
+                    var total = sale.revenueGross;
+                    if (sale.payment === 'cash') {
                         hourlyMap[hourKey].Cash += total;
-                    } else if (method === 'transfer') {
+                    } else if (sale.payment === 'bank') {
                         hourlyMap[hourKey].Transfer += total;
-                    } else if (method === 'qris') {
+                    } else if (sale.payment === 'qris') {
                         hourlyMap[hourKey].QRIS += total;
                     }
                     hourlyMap[hourKey].Total += total;
@@ -1095,13 +1099,13 @@ window.AppDashboard = {
                     var d = t.tanggal;
                     if (!dailyMap[d]) return;
 
-                    var total = t.totalAkhir || 0;
-                    var method = t.metodeBayar || 'cash';
-                    if (method === 'cash') {
+                    var sale = MesinKeuangan.normalizeSale(t);
+                    var total = sale.revenueGross;
+                    if (sale.payment === 'cash') {
                         dailyMap[d].Cash += total;
-                    } else if (method === 'transfer') {
+                    } else if (sale.payment === 'bank') {
                         dailyMap[d].Transfer += total;
-                    } else if (method === 'qris') {
+                    } else if (sale.payment === 'qris') {
                         dailyMap[d].QRIS += total;
                     }
                     dailyMap[d].Total += total;

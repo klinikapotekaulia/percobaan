@@ -40,9 +40,17 @@
     return 0;
   }
   function safeArray(value) { return Array.isArray(value) ? value : []; }
+  function effectivePpnRate(date) {
+    var key = dateKey(date);
+    return key && key < '2022-04-01' ? 0.10 : 0.11;
+  }
+  function includedPpn(gross, date) {
+    return Math.round(gross - (gross / (1 + effectivePpnRate(date))));
+  }
 
   function normalizeSale(row) {
     row = row || {};
+    var saleDate = dateKey(row.tanggal || row.createdAt);
     var warnings = [];
     var taxableSales = 0, nontaxableSales = 0, taxableHpp = 0, nontaxableHpp = 0;
     var lines = safeArray(row.items).map(function (item) {
@@ -54,8 +62,9 @@
       var unitCostGross = firstAmount(item, ['hargaBeli', 'hpp']);
       var ppnKnown = typeof item.isPPN === 'boolean';
       var taxable = item.isPPN === true;
-      var outputTax = taxable ? Math.round(qty * unitSale - (qty * unitSale / 1.11)) : 0;
-      var inputTax = taxable ? Math.round(qty * unitCostGross - (qty * unitCostGross / 1.11)) : 0;
+      if (taxable && !saleDate && !hasValue(row, 'totalPPN')) warnings.push('Tanggal transaksi tidak tersedia untuk tarif PPN historis.');
+      var outputTax = taxable ? includedPpn(qty * unitSale, saleDate) : 0;
+      var inputTax = taxable ? includedPpn(qty * unitCostGross, saleDate) : 0;
       if (taxable) { taxableSales += qty * unitSale; taxableHpp += qty * unitCostGross - inputTax; }
       else { nontaxableSales += qty * unitSale; nontaxableHpp += qty * unitCostGross; }
       if (!qtyPresent || !unitSalePresent || !unitCostPresent) warnings.push('Item transaksi tidak lengkap untuk omzet/HPP.');
@@ -176,18 +185,20 @@
 
   function normalizePurchase(row) {
     row = row || {};
+    var purchaseDate = row.tanggal || row.createdAt;
     var lines = safeArray(row.items), warnings = [];
     var inputTax = hasValue(row, 'totalPPN') ? amount(row.totalPPN) : 0;
     var taxKnown = hasValue(row, 'totalPPN');
     var taxableGross = 0, nontaxableValue = 0;
     var classificationsKnown = lines.every(function (item) { return typeof item.isPPN === 'boolean'; });
+    if (!purchaseDate && !hasValue(row, 'totalPPN') && lines.some(function (item) { return item.isPPN === true; })) warnings.push('Tanggal pembelian tidak tersedia untuk tarif PPN historis.');
     if (lines.length && classificationsKnown) {
       lines.forEach(function (item) {
         var qty = firstAmount(item, ['qty', 'jumlah']);
         var gross = qty * firstAmount(item, ['hargaBeli', 'harga']);
         if (item.isPPN === true) {
           taxableGross += gross;
-          if (!hasValue(row, 'totalPPN')) inputTax += Math.round(gross - (gross / 1.11));
+          if (!hasValue(row, 'totalPPN')) inputTax += includedPpn(gross, purchaseDate);
         } else nontaxableValue += gross;
       });
     } else if (lines.length) warnings.push('Klasifikasi PPN item pembelian historis belum lengkap.');
@@ -196,6 +207,7 @@
       if (!taxKnown) warnings.push('PPN masukan pembelian historis belum lengkap.');
     }
     var payment = paymentAccount(row.metodePembayaran || row.metodeBayar);
+    var paymentMethod = String(row.metodePembayaran || row.metodeBayar || '').trim().toLowerCase();
     var status = String(row.statusPelunasan || row.status || '').toLowerCase();
     var unpaid = ['ditolak', 'belum_lunas', 'belum', 'menunggu_approve', 'kredit'].indexOf(status) >= 0 || payment === null;
     var paidAmountKnown = ['jumlahDibayar', 'totalDibayar', 'nominalDibayar'].some(function (key) { return hasValue(row, key); });
@@ -210,9 +222,12 @@
       inputTax: inputTax,
       taxKnown: taxKnown,
       payment: payment,
+      paymentMethod: paymentMethod,
+      isCredit: paymentMethod.indexOf('kredit') >= 0 || status === 'kredit',
       paidFromCash: payment === 'cash' && paidAmount > 0,
       paidAmount: paidAmount,
       paidAccount: paidAmount > 0 ? payment : null,
+      unpaidAmount: status === 'lunas' || status === 'ditolak' ? 0 : Math.max(0, firstAmount(row, ['totalHarga', 'nominal']) - paidAmount),
       liabilityStatus: status,
       warnings: warnings
     };
@@ -235,14 +250,16 @@
 
   function normalizeReturn(row) {
     row = row || {};
+    var returnDate = row.tanggal || row.createdAt;
     var out = hasValue(row, 'totalNilaiPersediaanKeluar');
     var incoming = hasValue(row, 'totalNilaiPersediaanMasuk');
     var returnPpn = 0, replacementPpn = 0;
     var returnTaxKnown = safeArray(row.barangKeluar).every(function (item) { return typeof item.isPPN === 'boolean'; });
+    if (!returnDate && safeArray(row.barangKeluar).some(function (item) { return item.isPPN === true; })) returnTaxKnown = false;
     if (returnTaxKnown) safeArray(row.barangKeluar).forEach(function (item) {
       if (item.isPPN !== true) return;
       var gross = firstAmount(item, ['qty']) * firstAmount(item, ['harga']);
-      returnPpn += Math.round(gross - (gross / 1.11));
+      returnPpn += includedPpn(gross, returnDate);
     });
     safeArray(row.barangMasuk).forEach(function (item) { replacementPpn += firstAmount(item, ['ppnMasuk']); });
     return {
@@ -259,7 +276,9 @@
   function summarizeFinancial(input) {
     input = input || {};
     var sales = summarizeSales(input.sales || [], { startDate: input.startDate, endDate: input.endDate });
-    var purchases = safeArray(input.purchases).map(normalizePurchase).filter(function (row) { return !input.startDate && !input.endDate || inRange(row.date, input.startDate, input.endDate); });
+    var purchases = safeArray(input.purchases).map(normalizePurchase).filter(function (row) {
+      return row.liabilityStatus !== 'ditolak' && (!input.startDate && !input.endDate || inRange(row.date, input.startDate, input.endDate));
+    });
     var expenses = safeArray(input.expenses).map(classifyExpense).filter(function (row) {
       return (!row.status || row.status === 'approved') && ((!input.startDate && !input.endDate) || inRange(row.date, input.startDate, input.endDate));
     });
@@ -268,6 +287,13 @@
     });
     var otherIncome = safeArray(input.otherIncome).reduce(function (sum, row) {
       return sum + ((!input.startDate && !input.endDate || inRange(row.tanggal || row.createdAt, input.startDate, input.endDate)) ? firstAmount(row, ['jumlah', 'nominal', 'totalAkhir']) : 0);
+    }, 0);
+    var cashIncome = safeArray(input.cashIncome).reduce(function (sum, row) {
+      return sum + ((!input.startDate && !input.endDate || inRange(row.tanggal || row.createdAt, input.startDate, input.endDate)) ? firstAmount(row, ['jumlah', 'nominal', 'totalAkhir']) : 0);
+    }, 0);
+    var cashIncomeForProfit = safeArray(input.cashIncome).reduce(function (sum, row) {
+      var included = row.jenisArusKas !== 'retur_supplier' && (!input.startDate && !input.endDate || inRange(row.tanggal || row.createdAt, input.startDate, input.endDate));
+      return sum + (included ? firstAmount(row, ['jumlah', 'nominal', 'totalAkhir']) : 0);
     }, 0);
     var operationalExpense = 0, debtPayments = 0, payrollCash = 0, thrCash = 0, assetPurchases = 0;
     expenses.forEach(function (row) {
@@ -278,22 +304,30 @@
       else operationalExpense += row.amount;
     });
     var payrollExpense = payroll.reduce(function (sum, row) { return sum + row.grossExpense; }, 0);
-    var thrExpense = safeArray(input.payroll).reduce(function (sum, row) { return sum + firstAmount(row, ['thrBulanIni']); }, 0);
+    var thrExpense = payroll.reduce(function (sum, row) { return sum + firstAmount(row, ['thrBulanIni']); }, 0);
     var purchaseRows = purchases.reduce(function (sum, row) { return sum + row.amount; }, 0);
-    var cashPurchases = purchases.filter(function (row) { return row.paidFromCash; }).reduce(function (sum, row) { return sum + row.amount; }, 0);
+    var cashPurchases = purchases.filter(function (row) { return row.paidAccount === 'cash'; }).reduce(function (sum, row) { return sum + row.paidAmount; }, 0);
+    var qrisPurchases = purchases.filter(function (row) { return row.paidAccount === 'qris'; }).reduce(function (sum, row) { return sum + row.paidAmount; }, 0);
+    var bankPurchases = purchases.filter(function (row) { return row.paidAccount === 'bank'; }).reduce(function (sum, row) { return sum + row.paidAmount; }, 0);
+    var creditPurchases = purchases.filter(function (row) { return row.isCredit; }).reduce(function (sum, row) { return sum + row.amount; }, 0);
     var paidPurchases = purchases.reduce(function (sum, row) { return sum + row.paidAmount; }, 0);
     var grossProfit = sales.revenueNet - sales.hpp - sales.actionCost;
+    var cashInflow = sales.receipts.cash + sales.receipts.qris + sales.receipts.bank + cashIncome + otherIncome;
     var warnings = sales.warnings.concat(purchases.reduce(function (list, row) { return list.concat(row.warnings); }, []), payroll.filter(function (row) { return row.warning; }).map(function (row) { return row.warning; }));
     safeArray(input.missingSources).forEach(function (source) { warnings.push('Sumber belum tersedia dalam cakupan: ' + source + '.'); });
     return {
       sales: sales,
-      purchases: { total: purchaseRows, paid: paidPurchases, cash: cashPurchases, inputTax: purchases.reduce(function (sum, row) { return sum + row.inputTax; }, 0), taxVerified: purchases.every(function (row) { return row.taxKnown; }) },
+      purchases: { total: purchaseRows, paid: paidPurchases, cash: cashPurchases, qris: qrisPurchases, bank: bankPurchases, credit: creditPurchases, unpaid: purchases.reduce(function (sum, row) { return sum + row.unpaidAmount; }, 0), inputTax: purchases.reduce(function (sum, row) { return sum + row.inputTax; }, 0), taxVerified: purchases.every(function (row) { return row.taxKnown; }) },
       expenses: { operating: operationalExpense, debtPayments: debtPayments, payrollCash: payrollCash, thrCash: thrCash, assetPurchases: assetPurchases },
       payroll: { expense: payrollExpense, cashRecordedInKasKeluar: payrollCash, thrExpense: thrExpense, verified: payroll.every(function (row) { return row.grossKnown; }) },
       otherIncome: otherIncome,
+      cashIncome: cashIncome,
+      cashIncomeForProfit: cashIncomeForProfit,
       grossProfit: grossProfit,
-      netProfit: grossProfit - operationalExpense - payrollExpense - thrExpense + otherIncome,
-      cashFlow: sales.receipts.cash + sales.receipts.qris + sales.receipts.bank + otherIncome - paidPurchases - operationalExpense - debtPayments - payrollCash - thrCash - assetPurchases,
+      netProfit: grossProfit - operationalExpense - payrollExpense - thrExpense + otherIncome + cashIncomeForProfit,
+      cashInflow: cashInflow,
+      cashOutflow: paidPurchases + operationalExpense + debtPayments + payrollCash + thrCash + assetPurchases,
+      cashFlow: cashInflow - paidPurchases - operationalExpense - debtPayments - payrollCash - thrCash - assetPurchases,
       verified: input.sourcesComplete === true && warnings.length === 0 && sales.verifiedHpp && sales.verifiedTax && purchases.every(function (row) { return row.taxKnown; }) && payroll.every(function (row) { return row.grossKnown; }),
       warnings: warnings
     };
@@ -377,6 +411,7 @@
     normalizeSale: normalizeSale,
     summarizeSales: summarizeSales,
     normalizePurchase: normalizePurchase,
+    effectivePpnRate: effectivePpnRate,
     normalizePayroll: normalizePayroll,
     normalizeReturn: normalizeReturn,
     classifyExpense: classifyExpense,

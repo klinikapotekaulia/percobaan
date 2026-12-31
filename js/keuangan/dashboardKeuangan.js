@@ -175,7 +175,7 @@ window.AppKeuanganDashboardKeuangan = {
                 bebanPerKategori[category] = (bebanPerKategori[category] || 0) + normalized.amount;
             }
         });
-        var totalBebanBulan = finance.sales.outputTax + hppBulan + bebanOperasional + gajiBulan + thrBulan;
+        var totalBebanBulan = hppBulan + bebanOperasional + gajiBulan + thrBulan;
         var labaRugi = finance.netProfit;
 
         var kasKeluarPendingTotal = 0;
@@ -229,14 +229,17 @@ window.AppKeuanganDashboardKeuangan = {
             dailyMap[key] = { label: String(cursor.getDate()).padStart(2, '0') + '/' + String(cursor.getMonth() + 1).padStart(2, '0'), Pendapatan: 0, Beban: 0 };
             cursor.setDate(cursor.getDate() + 1);
         }
-        r.trx.forEach(function(t) {
-            if (dailyMap[t.tanggal]) dailyMap[t.tanggal].Pendapatan += (t.totalAkhir || 0);
-        });
-        (r.pendapatanLain || []).forEach(function(p) {
-            if (dailyMap[p.tanggal]) dailyMap[p.tanggal].Pendapatan += (p.jumlah || 0);
-        });
-        r.kasKeluarBulan.forEach(function(k) {
-            if (dailyMap[k.tanggal]) dailyMap[k.tanggal].Beban += (k.jumlah || 0);
+        Object.keys(dailyMap).forEach(function(date) {
+            var dailyFinance = MesinKeuangan.summarizeFinancial({
+                sales: r.trx,
+                expenses: r.kasKeluarBulan,
+                purchases: r.beliBulan,
+                otherIncome: r.pendapatanLain,
+                startDate: date,
+                endDate: date
+            });
+            dailyMap[date].Pendapatan = dailyFinance.cashInflow;
+            dailyMap[date].Beban = dailyFinance.cashOutflow;
         });
         var trend = Object.keys(dailyMap).sort().map(function(k) { return dailyMap[k]; });
 

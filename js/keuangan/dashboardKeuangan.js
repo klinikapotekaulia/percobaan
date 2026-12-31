@@ -110,22 +110,26 @@ window.AppKeuanganDashboardKeuangan = {
     },
 
     _loadSaldoAktual: function() {
-        var el=document.getElementById('dk-saldo-aktual');
-        if(!el||(window.currentRole||'')!=='keuangan')return;
-        Promise.all([db.collection('transaksi').get(),db.collection('kasKeluar').where('status','==','approved').get(),db.collection('pendapatanLain').get(),db.collection('saldoAwal').get(),db.collection('pembelian').get(),db.collection('rekeningSaldo').get(),db.collection('mutasiSaldo').get()]).then(function(r){
-            var ci=0,co=0,qi=0,tr=0,op=0,po=0;
-            r[0].forEach(function(doc){var x=doc.data()||{},v=Number(x.totalAkhir)||0,m=String(x.metodeBayar||'cash').toLowerCase();if(m==='transfer')tr+=v;else if(m==='qris')qi+=v;else ci+=v;});
-            r[1].forEach(function(doc){co+=Number((doc.data()||{}).jumlah)||0;});
-            r[2].forEach(function(doc){var x=doc.data()||{},v=Number(x.jumlah)||0,m=String(x.metodeBayar||x.metodePembayaran||'cash').toLowerCase();if(m==='transfer')tr+=v;else if(m==='qris')qi+=v;else ci+=v;});
-            r[3].forEach(function(doc){var x=doc.data()||{},c=String(x.kodeAkun||x.akun||x.accountCode||'').toLowerCase(),n=String(x.namaAkun||x.nama||'').toLowerCase();if(c==='1-1100'||n==='kas')op+=Number(x.saldo)||Number(x.nilai)||Number(x.jumlah)||0;});
-            r[4].forEach(function(doc){var x=doc.data()||{};if(String(x.metodePembayaran||'').toLowerCase()==='tunai'&&x.statusPelunasan!=='ditolak')po+=Number(x.totalHarga||x.nominal)||0;});
-            var ac=r[5].docs.map(function(doc){return Object.assign({id:doc.id},doc.data()||{});}).filter(function(a){return a.id!=='kas'&&a.aktif!==false&&a.tipe!=='qris';}).sort(function(a,b){return String(a.nama||'').localeCompare(String(b.nama||''),'id');});
-            var mu=r[6].docs.map(function(doc){return doc.data()||{};}),qn=0,kn=0,bt=0;
-            mu.forEach(function(m){var v=Math.abs(Number(m.nominal)||0);if(m.keId==='qris')qn+=v;if(m.dariId==='qris')qn-=v;if(m.keId==='kas')kn+=v;if(m.dariId==='kas')kn-=v;});
-            ac.forEach(function(a,i){var b=Number(a.saldoAwal);if(!isFinite(b))b=Number(a.saldo)||0;mu.forEach(function(m){var v=Math.abs(Number(m.nominal)||0);if(m.keId===a.id)b+=v;if(m.dariId===a.id)b-=v;});if(i===0)b+=tr;bt+=b;});
-            var cash=op+ci-co-po+kn,qris=qi+qn,unalloc=ac.length?0:tr,total=cash+qris+bt+unalloc;
-            el.innerHTML='<div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-emerald-200"><p class="text-[11px] font-bold uppercase text-slate-400">Tunai</p><p class="text-lg font-black text-emerald-600 mt-1">'+Utils.formatRupiah(cash)+'</p></div><div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-violet-200"><p class="text-[11px] font-bold uppercase text-slate-400">QRIS</p><p class="text-lg font-black text-violet-600 mt-1">'+Utils.formatRupiah(qris)+'</p></div><div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-blue-200"><p class="text-[11px] font-bold uppercase text-slate-400">Rekening</p><p class="text-lg font-black text-blue-600 mt-1">'+Utils.formatRupiah(bt+unalloc)+'</p><p class="text-[10px] text-slate-400 mt-1">'+(ac.length?ac.length+' rekening aktif':'Transfer belum dialokasikan')+'</p></div><div class="bg-slate-900 text-white p-4 rounded-xl"><p class="text-[11px] font-bold uppercase text-slate-300">Total Seluruh Saldo</p><p class="text-lg font-black text-emerald-400 mt-1">'+Utils.formatRupiah(total)+'</p></div>';
-        }).catch(function(err){el.innerHTML='<div class="col-span-full text-xs text-rose-500">Gagal memuat saldo aktual: '+Utils.escapeHtml(err.message)+'</div>';});
+        var el = document.getElementById('dk-saldo-aktual');
+        if (!el || (window.currentRole || '') !== 'keuangan') return;
+
+        // Saldo awal aktual hanya menyediakan kasUtama/rekeningBank. Snapshot audit
+        // tidak membuktikan tanggal berlakunya, saldo QRIS awal, atau pemetaan transfer
+        // dan pengeluaran historis per akun. Jangan menyajikan angka estimasi sebagai kas.
+        var summary = window.MesinKeuangan.calculate({
+            opening: window.MesinKeuangan.openingFromActualSaldoAwal({}),
+            income: [],
+            expenses: [],
+            transfers: [],
+            sourcesComplete: false,
+            reason: 'Saldo belum terverifikasi: tanggal saldo awal, media QRIS, sumber penerimaan, dan pemetaan akun pengeluaran/transfer belum lengkap.'
+        });
+        var label = '<span class="text-amber-600">Belum terverifikasi</span>';
+        el.innerHTML =
+            '<div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-amber-200"><p class="text-[11px] font-bold uppercase text-slate-400">Tunai</p><p class="text-sm font-bold mt-2">' + label + '</p><p class="text-[10px] text-slate-400 mt-1">Schema saldo awal tersedia; tanggal efektif belum diketahui.</p></div>' +
+            '<div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-amber-200"><p class="text-[11px] font-bold uppercase text-slate-400">QRIS</p><p class="text-sm font-bold mt-2">' + label + '</p><p class="text-[10px] text-slate-400 mt-1">Saldo awal QRIS dan rekonsiliasi settlement belum terpetakan.</p></div>' +
+            '<div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-amber-200"><p class="text-[11px] font-bold uppercase text-slate-400">Rekening</p><p class="text-sm font-bold mt-2">' + label + '</p><p class="text-[10px] text-slate-400 mt-1">Penerimaan transfer belum punya pemetaan rekening tujuan yang terverifikasi.</p></div>' +
+            '<div class="bg-slate-900 text-white p-4 rounded-xl"><p class="text-[11px] font-bold uppercase text-slate-300">Total Seluruh Saldo</p><p class="text-sm font-bold text-amber-300 mt-2">' + label + '</p><p class="text-[10px] text-slate-300 mt-1">' + Utils.escapeHtml(summary.reason) + '</p></div>';
     },
 
     _toArr: function(snap) {

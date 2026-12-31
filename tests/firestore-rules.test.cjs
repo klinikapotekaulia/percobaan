@@ -50,6 +50,10 @@ async function main() {
         nama: 'Klinik Sintetis', email: 'clinic@example.invalid', role: 'klinik',
         status: 'aktif', tema: 'default', createdAt: now
       });
+      await setDoc(doc(db, 'users/doctor'), {
+        nama: 'Dokter Sintetis', email: 'doctor@example.invalid', role: 'dokter',
+        status: 'aktif', tema: 'default', createdAt: now
+      });
       await setDoc(doc(db, 'users/developer'), {
         nama: 'Developer Sintetis', email: 'developer@example.invalid', role: 'developer',
         status: 'aktif', tema: 'default', createdAt: now
@@ -59,6 +63,13 @@ async function main() {
       await setDoc(doc(db, 'pasien/pasien-demo'), { label: 'Pasien Sintetis' });
       await setDoc(doc(db, 'rekamMedis/rekam-demo'), { label: 'Rekam Sintetis' });
       await setDoc(doc(db, 'obat/obat-demo'), { namaObat: 'Obat Sintetis', stok: 1 });
+      await setDoc(doc(db, 'transaksi/transaksi-demo'), { label: 'Transaksi sintetis' });
+      await setDoc(doc(db, 'pembelian/pembelian-demo'), { label: 'Pembelian sintetis' });
+      await setDoc(doc(db, 'kasKeluar/kas-demo'), { label: 'Kas sintetis' });
+      await setDoc(doc(db, 'payrollHistory/payroll-demo'), { label: 'Payroll sintetis' });
+      await setDoc(doc(db, 'auditLog/audit-demo'), { label: 'Audit sintetis' });
+      await setDoc(doc(db, 'groupChat/chat-demo'), { label: 'Chat sintetis', senderId: 'alice' });
+      await setDoc(doc(db, 'pengaturanGaji/settings-demo'), { label: 'Pengaturan sintetis' });
     });
 
     const unauth = env.unauthenticatedContext().firestore();
@@ -126,7 +137,53 @@ async function main() {
       status: 'aktif', tema: 'default', createdAt: now
     }));
 
-    console.log('firestore rules: all emulator assertions passed');
+    // Matrix of read permissions over sensitive and commonly used collections.
+    // This table is intentionally synthetic and runs against the candidate rules.
+    const readMatrix = {
+      transaksi: { admin: true, finance: true, psa: true, alice: true, clinic: true, doctor: true, developer: false },
+      pembelian: { admin: true, finance: true, psa: true, alice: true, clinic: false, doctor: false, developer: false },
+      pasien: { admin: true, finance: true, psa: true, alice: true, clinic: true, doctor: true, developer: false },
+      rekamMedis: { admin: true, finance: true, psa: true, alice: true, clinic: true, doctor: true, developer: false },
+      kasKeluar: { admin: true, finance: true, psa: true, alice: true, clinic: false, doctor: false, developer: false },
+      payrollHistory: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
+      rekeningSaldo: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
+      mutasiSaldo: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
+      auditLog: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
+      groupChat: { admin: true, finance: true, psa: true, alice: true, clinic: true, doctor: true, developer: false },
+      pengaturanGaji: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false }
+    };
+    const syntheticIds = {
+      transaksi: 'transaksi-demo', pembelian: 'pembelian-demo', pasien: 'pasien-demo',
+      rekamMedis: 'rekam-demo', kasKeluar: 'kas-demo', payrollHistory: 'payroll-demo',
+      rekeningSaldo: 'rekening-demo', mutasiSaldo: 'mutasi-demo', auditLog: 'audit-demo',
+      groupChat: 'chat-demo', pengaturanGaji: 'settings-demo'
+    };
+    for (const [collectionName, allowedByRole] of Object.entries(readMatrix)) {
+      for (const [role, allowed] of Object.entries(allowedByRole)) {
+        const db = env.authenticatedContext(role).firestore();
+        const operation = getDoc(doc(db, `${collectionName}/${syntheticIds[collectionName]}`));
+        try {
+          if (allowed) await assertSucceeds(operation);
+          else await assertFails(operation);
+        } catch (error) {
+          throw new Error(`read matrix failed: role=${role}, collection=${collectionName}, expected=${allowed ? 'allow' : 'deny'}; ${error.message}`);
+        }
+      }
+    }
+
+    // Representative create/update/delete paths and explicit escalation denies.
+    await assertSucceeds(setDoc(doc(alice, 'transaksi/transaksi-created'), { label: 'create sintetis' }));
+    await assertFails(updateDoc(doc(alice, 'transaksi/transaksi-demo'), { label: 'ubah terlarang' }));
+    await assertSucceeds(updateDoc(doc(admin, 'transaksi/transaksi-demo'), { label: 'ubah admin sintetis' }));
+    await assertSucceeds(setDoc(doc(clinic, 'pasien/pasien-created'), { label: 'pasien sintetis' }));
+    await assertFails(setDoc(doc(clinic, 'kasKeluar/kas-clinic'), { jumlah: 100 }));
+    await assertSucceeds(setDoc(doc(finance, 'payrollHistory/payroll-created'), { label: 'payroll sintetis' }));
+    await assertFails(setDoc(doc(psa, 'rekeningSaldo/rekening-psa'), { nama: 'Dilarang', tipe: 'bank', saldoAwal: 1, aktif: true }));
+    await assertFails(updateDoc(doc(finance, 'mutasiSaldo/mutasi-demo'), { nominal: 30 }));
+    await assertFails(updateDoc(doc(developer, 'users/developer'), { role: 'admin' }));
+    await assertFails(setDoc(doc(env.authenticatedContext('missing-profile').firestore(), 'transaksi/missing'), { label: 'tanpa profil' }));
+
+    console.log('firestore rules: role read matrix and representative write assertions passed');
   } finally {
     await env.cleanup();
   }

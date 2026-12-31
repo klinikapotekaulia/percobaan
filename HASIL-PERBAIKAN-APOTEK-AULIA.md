@@ -4,12 +4,12 @@
 
 Pekerjaan berada pada branch `work/finance-readonly-reconciliation`, terpisah dari `main`. Tidak ada akses tulis ke Firebase aktif, tidak ada transaksi ke hosting testing (database-nya berbagi dengan produksi), tidak ada deployment, dan tidak ada workflow deployment yang dijalankan. Firestore Rules yang diuji adalah kandidat di repository pada Firestore Emulator demo.
 
-**Belum siap produksi.** Perhitungan dan Rules kandidat masih memiliki gap yang dirinci di bawah. Saldo aktual/historis per setiap rekening belum dapat diverifikasi dari skema audit, beberapa laporan akuntansi masih memakai agregasi buku besar sendiri, dan pengujian browser/regresi UI terisolasi belum berhasil dilakukan.
+**Belum siap produksi.** Saldo aktual/historis per rekening belum dapat diverifikasi dari skema audit. Rules kandidat belum diuji terhadap semua operasi semua modul. Browser sudah menguji login PSA sintetis dan dashboard pada Auth/Firestore Emulator; role lain dan regresi modul belum diuji.
 
 ## Pemeriksaan repository
 
 - Checkout aktif: `work/finance-readonly-reconciliation`.
-- Commit awal pekerjaan final ini: `fcbdf6dea4e2a46f6e420a5cb356e582a98b603d`.
+- Basis pekerjaan: commit `8cef355c61b86665169c2c2f147b5078c35d89ea` pada branch yang sama. Tidak dibuat branch baru.
 - Perubahan branch dibanding `origin/main`: 17 file (mesin keuangan, beberapa modul keuangan/dashboard, Rules kandidat, package/lock, tes, dan laporan). Tidak ada checkout atau perubahan pada `main`.
 - Audit data terdahulu dibaca dari branch `audit/firestore-data-readonly-2026-12-31`; dokumennya belum ada di branch kerja ini. Snapshot tersebut menyebut Firestore Native Standard di `asia-southeast2`, database `(default)`, 28 koleksi top-level, dan 12.713 dokumen pada tanggal audit. Nilai dokumen pribadi tidak digunakan.
 
@@ -33,6 +33,8 @@ Rincian penjualan, pembelian, saldo, dan expense pada halaman boleh memakai hasi
 ### Berkas yang berubah sejak commit awal tahap ini
 
 - `firestore.rules` — pembacaan rekening/ledger untuk admin, PSA/pemilik, dan keuangan; mutasi tetap hanya dibuat keuangan; validasi minimal tipe saldo rekening.
+- `tests/run-emulator.cjs`, `tests/browser/`, `playwright.config.cjs` — runner emulator demo dan tes browser dengan Auth/Firestore Emulator serta request cloud diblokir.
+- `firebase.json`, `js/app.js` — emulator Auth/Firestore di port lokal terpisah dan mode query loopback khusus tes yang memilih project `demo-*`.
 - `js/dashboard.js` — normalisasi arus pembayaran dashboard apotek, ringkasan keuangan, dan grafik.
 - `js/keuangan/dashboardKeuangan.js` — ringkasan pusat untuk KPI dan deret kas harian; PPN keluaran tidak lagi dihitung sebagai beban.
 - `js/keuangan/laporanKeuangan.js` — omzet, HPP, laba, kas masuk/keluar, pembelian, dan payroll dialihkan ke ringkasan mesin; detail payroll bayangan tetap dipertahankan.
@@ -63,6 +65,21 @@ Temuan di bawah adalah nama field dan tipe yang diamati pada sampel terbatas dal
 
 Audit sebelumnya juga menyebut `retur`, `pendapatanLain`, `mutasiSaldo`, `mutasiRekening`, `jurnalManual`, `etalasePenjualan`, `voidLog`, dan koleksi THR tambahan tidak ada pada inventaris waktu itu. Collection tidak terdaftar dapat berarti belum ada dokumen saat snapshot; ini bukan bukti bahwa operasi kode aman atau tidak pernah berjalan.
 
+### Tabel rekonsiliasi saldo dan cutoff historis
+
+| Sumber data | Field yang dipakai | Aturan perhitungan | Keterbatasan/status |
+|---|---|---|---|
+| `saldoAwal` | `kasUtama`, `rekeningBank`; `updatedAt` hanya metadata perubahan | Menjadi saldo awal kas dan rekening hanya setelah tanggal efektif disepakati; `updatedAt` tidak dipakai sebagai tanggal efektif | Dokumen audit tidak memiliki `tanggal`, `tanggalEfektif`, atau bukti periode. QRIS awal tidak ada. Saldo awal belum terverifikasi. |
+| `rekeningSaldo` | ID dokumen, `saldoAwal`/`saldo`, `tipe`, `aktif`, `dibuatPada` | Saldo dihitung per ID rekening, lalu mutasi hanya dipasang jika akun asal/tujuan merujuk ID tersebut | Snapshot hanya memuat dua dokumen dan tidak membuktikan tanggal efektif/korespondensi rekening bank untuk saldo lama. Nama/nomor rekening tidak disalin ke laporan. |
+| `transaksi` | `tanggal`, fallback `createdAt`, `metodeBayar`/`metodePembayaran`, `totalAkhir`/jumlah | `tanggal` dianggap tanggal transaksi; `createdAt` hanya fallback. `tunai/cash` → kas, `qris/qr` → QRIS, `transfer/bank/debit/kartu/edc` → kelompok bank | `transfer` tidak menentukan rekening tujuan; metode yang tidak dikenal tidak dipaksakan ke kas. Transaksi tanpa `tanggal` memakai createdAt hanya sebagai fallback, bukan bukti tanggal bisnis. |
+| `pembelian` | `tanggal`, fallback `createdAt`, `metodePembayaran`, `statusPelunasan`, `jumlahDibayar`/`totalDibayar`/`nominalDibayar` | Hanya nominal yang terbukti dibayar masuk arus kas; kredit menunggu pelunasan; saldo sumber harus berasal dari media/akun pada dokumen pembayaran | Metode `transfer` hanya mengidentifikasi kelompok bank, bukan rekening tertentu. Pembayaran sebagian tanpa nominal tidak dihitung sebagai lunas. |
+| `kasKeluar` | `tanggal`, fallback `createdAt`, `jumlah`, `status`, `akunKas`/`akunDebit`/metode pembayaran, `tipeArusKas`/`kategori` | Hanya `approved` diproses; media sumber dipakai untuk mengurangi akun. Transfer internal tidak dicatat sebagai expense | Sampel lama tidak menunjukkan konsistensi `akunDebit`/`tipeArusKas`; kode akun akuntansi tidak otomatis merupakan ID rekening/media. Pengeluaran tanpa akun sumber membuat saldo belum terverifikasi. |
+| `kasMasuk` / `pendapatanLain` | nominal, tanggal, kategori/jenis, metode atau akun asal | Pendapatan kas hanya dihitung satu kali dan transfer tidak dikategorikan sebagai income | `kasMasuk` tidak ada pada inventaris audit lama; `pendapatanLain` ada di source tetapi tidak tercatat dalam inventaris waktu itu. Cakupan histori belum lengkap. |
+| `mutasiSaldo` | `tanggal`, `dariId`, `keId`, `nominal`, `tipe` | Transfer internal mengurangi akun asal dan menambah akun tujuan pada tanggal mutasi; tidak memengaruhi pendapatan/laba | Koleksi tidak ditemukan pada snapshot lama; belum membuktikan riwayat transfer sebelum fitur ledger. Pemetaan ID lama tidak dibuat. |
+| Rekonsiliasi akhir periode | tanggal efektif pembukaan + tanggal transaksi/mutasi ≤ tanggal akhir | Saldo akhir = saldo pembukaan bertanggal + pemasukan − pengeluaran ± transfer internal sampai cutoff | Tidak dapat dihitung sah sampai tanggal efektif opening dan kelengkapan transaksi/pemetaan akun tersedia. Semua kartu saldo terkait menampilkan `Belum terverifikasi` dengan alasan, bukan estimasi angka. |
+
+Konfirmasi pemilik yang diperlukan: tanggal efektif dan bukti saldo pada tanggal itu; pemisahan kas/QRIS/bank; saldo QRIS awal dan settlement tertunda; pasangan ID dokumen `rekeningSaldo` dengan rekening bank; akun sumber setiap transfer/pembayaran bank; perlakuan transaksi lama yang tidak mencatat metode/rekening; rentang histori `kasMasuk`, retur, dan pelunasan utang yang belum tercatat. Tidak ada satu pun nilai/tanggal tersebut yang diisi dengan asumsi.
+
 Tidak dibuat migrasi karena tidak ada migrasi yang aman untuk dilakukan tanpa pemetaan data yang disetujui. Tidak ada dokumen produksi yang diubah.
 
 ## Matriks akses kandidat Rules
@@ -85,7 +102,7 @@ Pemindaian source menemukan 38 nama koleksi literal yang dipakai melalui `.colle
 | `pengaturan` publik tertentu | B hanya dokumen yang ditentukan | B/T sesuai path | B/T sesuai path | B/T sesuai path | B/T sesuai path | B/T sesuai path | — |
 | `voidLog` dan koleksi lain tanpa match | — | — | — | — | — | — | — |
 
-Uji Rules sintetik memeriksa sebagian matriks ini. Belum ada tes semua operasi Firestore/query/transaksi batch per halaman. `users` mempunyai update self terbatas ke `lastActive`; profil role/status aktif menjadi dasar fungsi akses lain. Akun login tanpa profil dan akun nonaktif ditolak pada koleksi terproteksi. `karyawan` masih terbaca oleh semua role staff aktif sesuai Rules kandidat dan perlu pemeriksaan privasi/field yang lebih ketat. `pasien` dan `rekamMedis` dapat dibaca role Apotek/Klinik sesuai operasi resep saat ini; akses tersebut harus ditinjau terhadap field sensitif dan kebutuhan minimum. `voidLog` jatuh ke default deny karena log berpotensi memuat informasi pasien.
+Uji emulator mencakup matriks baca sintetis untuk 11 koleksi keuangan/operasional dengan role Admin, Keuangan, PSA, Apotek, Klinik, Dokter, dan Developer, beserta create/update/delete representatif untuk transaksi, pasien, payroll, rekening, ledger, dan profil. Ini belum menguji seluruh 38 collection literal, setiap kombinasi operasi, semua payload aktual, batch/query yang digunakan setiap halaman, atau seluruh transisi lifecycle. `users` mempunyai update self terbatas ke `lastActive`; profil role/status aktif menjadi dasar fungsi akses lain. Akun login tanpa profil dan akun nonaktif ditolak pada koleksi terproteksi. `karyawan` masih terbaca oleh semua role staff aktif sesuai Rules kandidat dan perlu pemeriksaan privasi/field yang lebih ketat. `pasien` dan `rekamMedis` dapat dibaca role Apotek/Klinik sesuai operasi resep saat ini; akses tersebut harus ditinjau terhadap field sensitif dan kebutuhan minimum. `voidLog` jatuh ke default deny karena log berpotensi memuat informasi pasien.
 
 Rules kandidat belum diterapkan ke Firebase live. Rules di repository mungkin berbeda dari Rules aktif; perbandingan Rules live tidak dilakukan pada tahap ini.
 
@@ -101,22 +118,23 @@ Rules kandidat belum diterapkan ke Firebase live. Rules di repository mungkin be
 
 | Tes | Hasil | Batas |
 |---|---|---|
-| `npm ci` | Lulus | Setelah pembaruan lockfile; memasang 269 package. |
+| `npm ci` | Lulus | Memasang 272 package setelah registry npm dapat diakses; memasang Playwright untuk UI. Audit saat install 0 vulnerability. |
 | `npm run build` | Lulus | Tailwind selesai; peringatan caniuse-lite usang tetap ada. |
 | `npm run test:finance` | Lulus | Data sintetis: saldo media, cutoff tanggal, transfer, PPN, HPP, retur, payroll, pembelian tunai/kredit/sebagian, kas masuk, aset, pendapatan lain. Belum tes integrasi semua halaman atau setiap rekening riil. |
-| `npm run test:rules` | Lulus pada emulator demo | Mencakup anonymous, profil hilang, nonaktif, apotek, klinik, keuangan, PSA, admin, developer yang tidak diakui, pembatasan eskalasi role, ledger immutable, dan akses rekening. Belum semua koleksi/aksi/query diuji. Log permission denied berasal dari assertion negatif yang diharapkan. |
-| `npm audit --audit-level=moderate` | Lulus | 0 vulnerability setelah audit fix non-force. |
+| `npm run test:rules` | Assertions lulus pada Firestore Emulator demo `demo-apotek-aulia-rules` | Matriks read untuk 11 koleksi dan tujuh role; operasi tulis representatif, profil hilang/nonaktif, role developer tidak valid, eskalasi role, serta mutasi immutable. Inner test exit 0; Firebase CLI Windows mengeluarkan error cleanup sesudah emulator berhenti dan status luarnya 2, runner menampilkan kondisi itu secara eksplisit. Belum cakupan penuh semua operasi/query halaman. Permission denied yang tercatat adalah assertion negatif. |
+| `npm run test:browser` | Lulus pada Auth + Firestore Emulator demo `demo-apotek-aulia-browser` | Chromium membuat akun PSA sintetis, login lewat UI, membaca profil sintetis, dan membuka dashboard. SDK menggunakan endpoint emulator loopback dengan project ID demo; request ke layanan cloud lain diblokir. Satu smoke test ini belum mencakup role lain, filter laporan, rincian transaksi, pembelian, payroll, pengaturan, atau regresi semua fitur lama. Firebase CLI juga melaporkan cleanup status 2 setelah runner Playwright exit 0; runner mencatat dan mempertahankan hasil tes inner process. |
+| `npm audit --audit-level=moderate` | Lulus saat `npm ci` | Clean install mengaudit 272 package dan melaporkan 0 vulnerability. Audit terpisah sempat gagal saat DNS npm tidak tersedia. |
 | `node --check` semua file `.js` di `js/` | Lulus | Pemeriksaan sintaks, bukan test fungsi semua modul. |
 | JSON `package.json`, lockfile, `firebase.json`, `.firebaserc` | Lulus | Valid JSON. |
 | `git diff --check` | Lulus | Tidak ada whitespace error. |
 | Lint | Belum tersedia | Script `lint` masih placeholder; tidak diklaim sebagai lulus. |
-| Browser, console, viewport dan regresi fitur lama | Belum diuji tuntas | Browser in-app tidak dapat mencapai emulator localhost; browser yang menyimpan sesi pribadi tidak disentuh. Pengujian UI lokal tidak berhasil. |
+| Browser, console, viewport dan regresi fitur lama | Sebagian | Login PSA sintetis dan dashboard pada satu viewport lulus tanpa JavaScript page error. Dashboard role lain, console saat penggunaan modul, filter/detail laporan, transaksi, payroll, pembelian, pengaturan, dan regresi fitur lama belum diuji. Tidak ada browser dengan sesi pengguna pribadi yang dibuka. |
 
 Tidak ada transaksi sintetik yang dikirim ke Firebase produksi/testing. Tes Rules menggunakan project ID demo `demo-apotek-aulia-rules`; koneksi layanan Firebase non-emulator untuk project demo gagal secara aman.
 
 ### Pembacaan halaman dan fitur reset
 
-Pemeriksaan source menunjukkan halaman dashboard/laporan memuat data lewat `get()`/listener. Penulisan yang terlihat di modul terkait adalah handler tindakan terpisah seperti simpan konfigurasi, tambah rekening/mutasi, jurnal manual, dan tutup periode. Tidak ditemukan penulisan snapshot stok otomatis pada inisialisasi akuntansi. Pemeriksaan ini statis, bukan perekaman network saat UI berjalan. Menu Reset Data tidak diubah dan tidak pernah dijalankan; preview, konfirmasi, serta perilaku subkoleksi belum diuji ulang pada browser.
+Pemeriksaan source menunjukkan halaman dashboard/laporan memuat data lewat `get()`/listener. Penulisan yang terlihat di modul terkait adalah handler tindakan terpisah seperti simpan konfigurasi, tambah rekening/mutasi, jurnal manual, dan tutup periode. Tidak ditemukan penulisan snapshot stok otomatis pada inisialisasi akuntansi. Pemeriksaan ini statis; smoke browser sengaja memblokir semua layanan cloud dan tidak mengklaim bukti runtime baca/tulis per halaman. Menu Reset Data tidak diubah dan tidak pernah dijalankan; preview, konfirmasi, serta perilaku subkoleksi belum diuji ulang pada browser.
 
 ## Masalah dan risiko tersisa
 
@@ -127,7 +145,7 @@ Pemeriksaan source menunjukkan halaman dashboard/laporan memuat data lewat `get(
 5. Data transaksi lama dengan metode bayar tidak dikenal atau total item tidak lengkap memicu ketidakpastian. Pelunasan utang yang terkait dengan faktur dan akun sumber masih perlu rekonsiliasi silang.
 6. Filter dashboard pemilik masih berbasis periode berjalan dan belum semua widget menyediakan filter akhir periode maupun drill-down sumber. Dashboard pemilik belum memenuhi seluruh daftar tampilan final.
 7. Rules candidate belum diuji dengan semua fitur/role, dan beberapa operasi koleksi yang tidak ada di snapshot belum dapat dibuktikan. Perlindungan PII `karyawan`, `pasien`, `rekamMedis`, serta `voidLog` memerlukan review operasi dan field yang lebih rinci.
-8. Tidak ada uji regresi browser end-to-end. Build/syntax sukses tidak membuktikan autentikasi, responsivitas, tombol, dan halaman lama seluruhnya tetap berfungsi.
+8. Uji browser hanya mencakup login PSA sintetis dan dashboard awal; filter, rincian transaksi, laporan, stok, payroll, pengaturan, role lain, dan fitur lama belum diuji end-to-end.
 
 ## Panduan penerapan dan pemulihan
 

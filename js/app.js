@@ -22,6 +22,15 @@ const firebaseConfig = {
   appId: "1:857781555251:web:33dbb41f292026f9ef9346"
 };
 
+// Browser regression mode is available only on loopback and uses demo project
+// IDs plus local emulators. Ordinary app URLs retain the configured Firebase project.
+const useLocalFirebaseEmulators = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+  && new URLSearchParams(window.location.search).get('firebaseEmulator') === '1';
+if (useLocalFirebaseEmulators) {
+  firebaseConfig.projectId = 'demo-apotek-aulia-browser';
+  firebaseConfig.apiKey = 'demo-api-key';
+}
+
 firebase.initializeApp(firebaseConfig);
 var db   = firebase.firestore();
 var auth = firebase.auth();
@@ -35,6 +44,12 @@ try {
   });
 } catch (e) {
   console.warn('Gagal mengatur cacheSizeBytes:', e.message);
+}
+
+if (useLocalFirebaseEmulators) {
+  db.useEmulator('127.0.0.1', 8189);
+  auth.useEmulator('http://127.0.0.1:9199', { disableWarnings: true });
+  window.__AULIA_EMULATOR_MODE__ = true;
 }
 
 // PENTING: aktifkan cache lokal (IndexedDB) Firestore.

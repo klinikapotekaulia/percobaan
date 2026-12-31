@@ -220,7 +220,7 @@ window.AppKeuanganMutasiRekening = {
     renderAccounts: function () {
         var el=document.getElementById('mutasi-saldo-cards');if(!el)return;
         var self=this,kas=this._kasBalance(),qris=this._qrisBalance();
-        var banks=this.accounts.filter(function(a){return a.aktif!==false&&a.tipe!=='qris';});
+        var banks=this.accounts.filter(function(a){return a.aktif!==false&&a.tipe==='bank';});
         var bankTotal=banks.reduce(function(sum,a){return sum+self._bankBalance(a);},0);
         var total=kas+qris+bankTotal+(this.transferBelumDialokasikan||0),html='';
         var verified = !this.balanceSummary || this.balanceSummary.verified;

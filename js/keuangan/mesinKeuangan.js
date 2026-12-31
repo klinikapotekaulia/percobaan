@@ -349,11 +349,12 @@
     input = input || {};
     var date = dateKey(input.effectiveDate);
     var errors = [];
-    if (!date || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) errors.push('Tanggal efektif wajib diisi dengan format YYYY-MM-DD.');
+    var parsedDate = date ? new Date(date + 'T00:00:00Z') : null;
+    if (!date || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || !parsedDate || parsedDate.toISOString().slice(0,10) !== date) errors.push('Tanggal efektif wajib diisi dengan tanggal kalender yang valid.');
     var cash = Number(input.cash);
     var qris = Number(input.qris);
-    if (!Number.isFinite(cash) || cash < 0) errors.push('Saldo kas harus berupa angka nol atau lebih.');
-    if (!Number.isFinite(qris) || qris < 0) errors.push('Saldo QRIS harus berupa angka nol atau lebih.');
+    if (!hasValue(input, 'cash') || !Number.isFinite(cash) || cash < 0) errors.push('Saldo kas harus berupa angka nol atau lebih.');
+    if (!hasValue(input, 'qris') || !Number.isFinite(qris) || qris < 0) errors.push('Saldo QRIS harus berupa angka nol atau lebih.');
     var accounts = safeArray(input.bankAccounts);
     var accountBalances = {};
     accounts.forEach(function (account) {

@@ -118,7 +118,7 @@ async function main() {
       totalDebit: 350, totalKredit: 350, createdAt: now, createdBy: 'finance'
     };
     await assertSucceeds(getDoc(doc(finance, 'saldoAwal/saldo-legacy')));
-    await assertSucceeds(setDoc(doc(finance, 'saldoAwal/pembukaan-v2'), openingRecord));
+    await assertSucceeds(setDoc(doc(finance, 'saldoAwal/pembukaan-buku-v2'), openingRecord));
     await expectPermissionDenied(() => setDoc(doc(finance, 'saldoAwal/pembukaan-duplikat'), openingRecord), 'duplicate opening book');
 
     await assertSucceeds(getDoc(doc(finance, 'rekeningSaldo/rekening-demo')));
@@ -132,7 +132,7 @@ async function main() {
 
     const psa = env.authenticatedContext('psa').firestore();
     await assertSucceeds(getDoc(doc(psa, 'saldoAwal/saldo-legacy')));
-    await assertSucceeds(getDoc(doc(psa, 'saldoAwal/pembukaan-v2')));
+    await assertSucceeds(getDoc(doc(psa, 'saldoAwal/pembukaan-buku-v2')));
     await expectPermissionDenied(() => setDoc(doc(psa, 'saldoAwal/pembukaan-psa'), openingRecord), 'PSA opening book create');
     await assertSucceeds(getDoc(doc(psa, 'rekeningSaldo/rekening-demo')));
     await assertSucceeds(getDoc(doc(psa, 'mutasiSaldo/mutasi-demo')));

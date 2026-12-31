@@ -205,28 +205,16 @@ window.AppKeuanganMutasiRekening = {
     },
 
     _qrisBalance: function () {
-        if (this.balanceSummary && !this.balanceSummary.verified) return 0;
-        var net=this.mutations.reduce(function(sum,m){var n=Math.abs(Number(m.nominal)||0);if(m.keId==='qris')sum+=n;if(m.dariId==='qris')sum-=n;return sum;},0);
-        return this.qrisBase+net;
+        return this.balanceSummary && this.balanceSummary.verified ? Number(this.balanceSummary.balances.qris) || 0 : 0;
     },
 
     _kasBalance: function () {
-        if (this.balanceSummary && !this.balanceSummary.verified) return 0;
-        var net = this.mutations.reduce(function (sum, m) {
-            var nominal = Math.abs(Number(m.nominal) || 0);
-            if (m.keId === 'kas') sum += nominal;
-            if (m.dariId === 'kas') sum -= nominal;
-            return sum;
-        }, 0);
-        return this.cashBase + net;
+        return this.balanceSummary && this.balanceSummary.verified ? Number(this.balanceSummary.balances.cash) || 0 : 0;
     },
 
     _bankBalance: function (a) {
-        if (this.balanceSummary && !this.balanceSummary.verified) return 0;
-        var opening = Number(a.saldoAwal);
-        if (!isFinite(opening)) opening = Number(a.saldo) || 0;
-        var primary=this.accounts.filter(function(x){return x.aktif!==false&&x.tipe!=='qris';})[0]||null;
-        return opening+(primary&&a.id===primary.id?(this._transferIn||0):0)+this._netMutation(a.id);
+        if (!this.balanceSummary || !this.balanceSummary.verified) return 0;
+        return Number(this.balanceSummary.balances[a.id]) || 0;
     },
 
     renderAccounts: function () {
@@ -242,6 +230,16 @@ window.AppKeuanganMutasiRekening = {
         banks.forEach(function(a){html+='<div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="text-xs font-bold text-slate-400 uppercase"><i data-lucide="building-2" class="w-4 h-4 inline text-blue-500"></i> '+Utils.escapeHtml(a.nama)+'</div><div class="mt-3 text-lg font-black text-slate-800 dark:text-white">'+value(self._bankBalance(a))+'</div><div class="text-[11px] text-slate-400 mt-1">'+Utils.escapeHtml(a.bank||'Bank')+'</div></div>';});
         html+='<div class="bg-slate-900 text-white p-5 rounded-2xl shadow-md"><div class="text-xs font-bold text-slate-300 uppercase"><i data-lucide="coins" class="w-4 h-4 inline text-amber-400"></i> Total Seluruh Saldo</div><div class="mt-3 text-lg font-black text-emerald-400">'+value(total)+'</div><div class="text-[11px] text-slate-400 mt-1">Tunai + QRIS + seluruh rekening</div></div>';
         if (this.balanceSummary && !this.balanceSummary.verified) html += '<div class="col-span-full rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">' + Utils.escapeHtml(this.balanceSummary.reason) + '</div>';
+        var historical = this.historicalBalanceSummary || {verified:false,reason:'Saldo historis belum dihitung.'};
+        var historicalDate = historical.asOf || '-';
+        html += '<div class="col-span-full mt-3 border-t pt-4"><div class="font-bold text-sm text-slate-700 dark:text-slate-200">Saldo historis per akhir periode ' + Utils.escapeHtml(historicalDate) + '</div><div class="text-[11px] text-slate-400 mt-1">Periode yang dipilih: ' + Utils.escapeHtml(this.filterBulan || '-') + '</div></div>';
+        var historicalValue = function(key) { return historical.verified ? Utils.formatRupiah(Number(historical.balances[key]) || 0) : 'Belum terverifikasi'; };
+        html += '<div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-xl border"><div class="text-xs text-slate-500">Tunai (historis)</div><div class="font-bold mt-2">' + historicalValue('cash') + '</div></div>';
+        html += '<div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-xl border"><div class="text-xs text-slate-500">QRIS (historis)</div><div class="font-bold mt-2">' + historicalValue('qris') + '</div></div>';
+        banks.forEach(function(a) { html += '<div class="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-xl border"><div class="text-xs text-slate-500">' + Utils.escapeHtml(a.nama || a.bank || 'Rekening') + ' (historis)</div><div class="font-bold mt-2">' + historicalValue(a.id) + '</div></div>'; });
+        html += '<div class="bg-slate-900 text-white p-4 rounded-xl"><div class="text-xs text-slate-300">Total saldo historis</div><div class="font-bold mt-2">' + (historical.verified ? Utils.formatRupiah(historical.total) : 'Belum terverifikasi') + '</div></div>';
+        if (!historical.verified) html += '<div class="col-span-full rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">' + Utils.escapeHtml(historical.reason || 'Saldo historis belum terverifikasi.') + (historical.warnings && historical.warnings.length ? '<ul class="list-disc pl-5 mt-1">' + historical.warnings.map(function(w){return '<li>' + Utils.escapeHtml(w) + '</li>';}).join('') + '</ul>' : '') + '</div>';
+
         if(this.transferBelumDialokasikan)html+='<div class="col-span-full text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3">Penerimaan transfer '+Utils.formatRupiah(this.transferBelumDialokasikan)+' belum dialokasikan ke rekening karena belum ada rekening aktif. Nilai tetap masuk total.</div>';
         if(!banks.length)html+='<div class="md:col-span-2 xl:col-span-3 p-5 rounded-xl border border-dashed text-sm text-slate-400 text-center">Belum ada rekening bank. Tambahkan rekening agar penerimaan transfer tercatat pada rekening.</div>';
         el.innerHTML=html;if(window.lucide)lucide.createIcons();
@@ -253,6 +251,7 @@ window.AppKeuanganMutasiRekening = {
         if (month) this.filterBulan = month.value;
         if (search) this.searchQuery = search.value || '';
         this.renderMutations();
+        this._recalculateCash();
     },
 
     renderMutations: function () {

@@ -343,6 +343,140 @@
     };
   }
 
+  // Immutable book-opening contract. Account IDs are preserved exactly so
+  // every bank account can be reconciled independently (not collapsed to "bank").
+  function createOpeningBook(input) {
+    input = input || {};
+    var date = dateKey(input.effectiveDate);
+    var errors = [];
+    if (!date || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) errors.push('Tanggal efektif wajib diisi dengan format YYYY-MM-DD.');
+    var cash = Number(input.cash);
+    var qris = Number(input.qris);
+    if (!Number.isFinite(cash) || cash < 0) errors.push('Saldo kas harus berupa angka nol atau lebih.');
+    if (!Number.isFinite(qris) || qris < 0) errors.push('Saldo QRIS harus berupa angka nol atau lebih.');
+    var accounts = safeArray(input.bankAccounts);
+    var accountBalances = {};
+    accounts.forEach(function (account) {
+      if (!account || typeof account.id !== 'string' || !account.id.trim()) { errors.push('Setiap rekening bank wajib memiliki ID.'); return; }
+      if (Object.prototype.hasOwnProperty.call(accountBalances, account.id)) { errors.push('Rekening bank duplikat: ' + account.id); return; }
+      var value = Number(account.amount);
+      if (!Number.isFinite(value) || value < 0) errors.push('Saldo rekening ' + account.id + ' harus nol atau lebih.');
+      accountBalances[account.id] = Number.isFinite(value) ? value : 0;
+    });
+    var coa = {};
+    var totalDebit = 0, totalCredit = 0;
+    Object.keys(input.coaBalances || {}).forEach(function (code) {
+      var row = input.coaBalances[code] || {};
+      var debit = Number(row.debit || 0), credit = Number(row.credit || 0);
+      if (!Number.isFinite(debit) || !Number.isFinite(credit) || debit < 0 || credit < 0 || (debit > 0 && credit > 0)) {
+        errors.push('Saldo akun ' + code + ' harus diisi pada satu sisi debit atau kredit.');
+        return;
+      }
+      coa[code] = { debit: debit, credit: credit };
+      totalDebit += debit; totalCredit += credit;
+    });
+    if (!Object.keys(coa).length) errors.push('Saldo akun neraca belum diisi.');
+    if (Math.round(totalDebit) !== Math.round(totalCredit)) errors.push('Saldo pembukaan tidak seimbang: total debit dan kredit harus sama.');
+    var bankTotal = Object.keys(accountBalances).reduce(function (sum, id) { return sum + accountBalances[id]; }, 0);
+    var cashCoa = coa['1-1100'] || { debit: 0, credit: 0 };
+    var liquidCoa = coa['1-1200'] || { debit: 0, credit: 0 };
+    if (cashCoa.debit - cashCoa.credit !== cash) errors.push('Saldo kas harus sama dengan saldo akun 1-1100.');
+    if (liquidCoa.debit - liquidCoa.credit !== qris + bankTotal) errors.push('Saldo akun 1-1200 harus sama dengan QRIS ditambah seluruh rekening bank.');
+    if (errors.length) return { valid: false, errors: errors };
+    return {
+      valid: true,
+      record: {
+        schemaVersion: 2,
+        jenis: 'pembukaan_buku',
+        status: 'posted',
+        tanggalEfektif: date,
+        kas: cash,
+        qris: qris,
+        rekeningBank: accountBalances,
+        coaBalances: coa,
+        totalDebit: totalDebit,
+        totalKredit: totalCredit,
+        createdAtClient: new Date().toISOString()
+      }
+    };
+  }
+
+  function calculateLedgerBalances(input) {
+    input = input || {};
+    var opening = input.opening || {};
+    var effectiveDate = dateKey(opening.tanggalEfektif || opening.effectiveDate);
+    var endDate = dateKey(input.endDate);
+    var balances = {};
+    var warnings = [];
+    if (!effectiveDate) warnings.push('Tanggal efektif pembukaan buku tidak tersedia.');
+    if (!endDate) warnings.push('Tanggal akhir perhitungan tidak tersedia.');
+    var openingAccounts = opening.rekeningBank || opening.bankAccounts || {};
+    balances.cash = Number(opening.kas !== undefined ? opening.kas : opening.cash);
+    balances.qris = Number(opening.qris);
+    if (!Number.isFinite(balances.cash) || balances.cash < 0) warnings.push('Saldo awal kas tidak valid.');
+    if (!Number.isFinite(balances.qris) || balances.qris < 0) warnings.push('Saldo awal QRIS tidak valid.');
+    Object.keys(openingAccounts).forEach(function (id) {
+      var value = Number(openingAccounts[id]);
+      if (!Number.isFinite(value) || value < 0) warnings.push('Saldo awal rekening ' + id + ' tidak valid.');
+      balances[id] = Number.isFinite(value) ? value : 0;
+    });
+    var accounts = safeArray(input.accounts);
+    function resolve(value) {
+      if (value === 'cash' || value === 'kas' || value === 'tunai') return 'cash';
+      if (value === 'qris' || value === 'qr') return 'qris';
+      if (Object.prototype.hasOwnProperty.call(balances, value)) return value;
+      var row = accounts.find(function (account) { return account && account.id === value; });
+      if (!row) return null;
+      var type = String(row.tipe || '').toLowerCase();
+      if (type === 'kas') return 'cash';
+      if (type === 'qris') return 'qris';
+      if (type === 'bank' && Object.prototype.hasOwnProperty.call(balances, row.id)) return row.id;
+      return null;
+    }
+    var movementRows = 0;
+    function apply(rows, sign, kind) {
+      safeArray(rows).forEach(function (row) {
+        var date = row.tanggal || row.date || row.createdAt;
+        if (!inRange(date, effectiveDate, endDate)) return;
+        var rawAccount = kind === 'income'
+          ? (row.akunTujuanId || row.rekeningId || row.metodeBayar || row.metodePembayaran || row.sumberDana)
+          : (row.akunSumberId || row.accountId || row.akunKas || row.akunDebit || row.sumberDana);
+        var key = resolve(rawAccount);
+        if (!key) { warnings.push('Akun ' + kind + ' tidak dapat dipetakan: ' + String(rawAccount || 'kosong')); return; }
+        var value = firstAmount(row, ['jumlah', 'nominal', 'totalAkhir', 'total']);
+        if (value < 0) { warnings.push('Nominal mutasi tidak boleh negatif.'); return; }
+        balances[key] += sign * value;
+        movementRows++;
+      });
+    }
+    apply(input.income, 1, 'income');
+    safeArray(input.expenses).forEach(function (row) {
+      if (row.status && row.status !== 'approved') return;
+      if (row.tipe === 'transfer_internal' || row.jenis === 'transfer_internal') return;
+      apply([row], -1, 'expense');
+    });
+    safeArray(input.transfers).forEach(function (row) {
+      if (!inRange(row.tanggal || row.createdAt, effectiveDate, endDate)) return;
+      var from = resolve(row.dariId || row.dari || row.akunAsal);
+      var to = resolve(row.keId || row.ke || row.akunTujuan);
+      var value = firstAmount(row, ['nominal', 'jumlah']);
+      if (!from || !to || from === to || value <= 0) { warnings.push('Transfer internal tidak valid atau akun asal/tujuan tidak dikenal.'); return; }
+      balances[from] -= value;
+      balances[to] += value;
+      movementRows++;
+    });
+    var complete = input.sourcesComplete === true && warnings.length === 0;
+    return {
+      asOf: endDate,
+      balances: complete ? balances : null,
+      total: complete ? Object.keys(balances).reduce(function (sum, key) { return sum + balances[key]; }, 0) : null,
+      verified: complete,
+      movementRows: movementRows,
+      warnings: warnings,
+      reason: complete ? null : (input.reason || 'Saldo belum terverifikasi: tanggal, sumber, atau pemetaan akun belum lengkap.')
+    };
+  }
+
   function calculateBalances(input) {
     input = input || {};
     var opening = input.opening || {};
@@ -417,6 +551,8 @@
     classifyExpense: classifyExpense,
     summarizeFinancial: summarizeFinancial,
     openingFromActualSaldoAwal: openingFromActualSaldoAwal,
+    createOpeningBook: createOpeningBook,
+    calculateLedgerBalances: calculateLedgerBalances,
     calculateBalances: calculateBalances,
     calculate: calculateBalances
   });

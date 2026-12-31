@@ -1387,34 +1387,11 @@ firebase.auth().onAuthStateChanged(function (user) {
         db.collection('users').doc(user.uid).get()
             .then(function (doc) {
                 if (!doc.exists) {
-                    // Cek apakah database benar-benar kosong (tidak ada user sama sekali).
-                    // Jika kosong, daftarkan user ini otomatis sebagai Admin pertama (bootstrap).
-                    return db.collection('users').limit(1).get()
-                        .then(function (snap) {
-                            if (snap.empty) {
-                                var bootstrapData = {
-                                    nama: (user.displayName || user.email || 'Keuangan Aulia').split('@')[0],
-                                    email: user.email,
-                                    role: 'keuangan',
-                                    status: 'aktif',
-                                    tema: 'default',
-                                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                                };
-                                return db.collection('users').doc(user.uid).set(bootstrapData)
-                                    .then(function () {
-                                        Utils.toast('Database kosong terdeteksi. Akun Anda berhasil di-bootstrap sebagai Keuangan (Owner)!', 'success');
-                                        startApp('keuangan', bootstrapData.nama, 'default');
-                                    });
-                            } else {
-                                Utils.toast('Profil akun tidak ditemukan. Hubungi Admin.', 'error');
-                                firebase.auth().signOut();
-                            }
-                        })
-                        .catch(function (err) {
-                            console.error('[AUTH] Bootstrap check error:', err);
-                            Utils.toast('Profil akun tidak ditemukan. Hubungi Admin.', 'error');
-                            firebase.auth().signOut();
-                        });
+                    // Akun tanpa profil tidak boleh membuat/menentukan role sendiri.
+                    // Provisioning profil harus dilakukan oleh proses admin tepercaya.
+                    Utils.toast('Profil akun tidak ditemukan. Hubungi Admin untuk aktivasi.', 'error');
+                    firebase.auth().signOut();
+                    return;
                 }
                 var data = doc.data();
                 if (data.status === 'nonaktif') {
@@ -1467,3 +1444,4 @@ if (document.readyState === 'loading') {
         window.App.initNetworkStatus();
     }
 }
+

@@ -4,8 +4,19 @@ service cloud.firestore {
     function isSignedIn() { return request.auth != null; }
     function userExists() { return isSignedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
     function getUserData() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
-    function hasRole(roleList) { return isSignedIn() && (!userExists() || (getUserData().get('status', 'aktif') != 'nonaktif' && getUserData().get('role', 'keuangan') in roleList)); }
-    function isActive() { return isSignedIn() && (!userExists() || getUserData().get('status', 'aktif') != 'nonaktif'); }
+    function hasRole(roleList) { return userExists() && getUserData().get('status', '') == 'aktif' && getUserData().get('role', '') in roleList; }
+    function isActive() { return hasRole(['klinik', 'dokter', 'apotek', 'admin', 'keuangan', 'psa']); }
+    function validUser(data) {
+      return data.keys().hasAll(['nama', 'email', 'role', 'status', 'tema', 'createdAt'])
+        && data.keys().hasOnly(['nama', 'email', 'role', 'status', 'tema', 'createdAt', 'lastActive'])
+        && data.nama is string && data.nama.size() > 0 && data.nama.size() <= 100
+        && data.email is string && data.email.size() <= 254
+        && data.role in ['admin', 'keuangan', 'psa', 'apotek', 'klinik', 'dokter']
+        && data.status in ['aktif', 'nonaktif']
+        && data.tema is string && data.tema.size() <= 30
+        && data.createdAt is timestamp
+        && (!('lastActive' in data) || data.lastActive is timestamp);
+    }
     function isAdminKeuangan() { return hasRole(['admin', 'keuangan']); }
     function isAdminKeuanganPSA() { return hasRole(['admin', 'keuangan', 'psa']); }
     function isApotekStaff() { return hasRole(['apotek', 'admin', 'keuangan', 'psa']); }
@@ -15,9 +26,15 @@ service cloud.firestore {
     function unchanged(field) { return request.resource.data[field] == resource.data[field]; }
 
     match /users/{uid} {
-      allow get: if isSignedIn(); allow list: if isSignedIn(); allow create: if isSignedIn();
-      allow update: if isAdminKeuangan() || (request.auth.uid == uid && unchanged('role') && unchanged('status'));
-      allow delete: if isAdminKeuangan() && request.auth.uid != uid;
+      allow get: if isSignedIn() && (request.auth.uid == uid || isAdminKeuanganPSA());
+      allow list: if isAdminKeuanganPSA();
+      allow create: if hasRole(['admin']) && validUser(request.resource.data);
+      allow update: if hasRole(['admin']) && validUser(request.resource.data)
+                    && request.resource.data.createdAt == resource.data.createdAt;
+      allow update: if isSignedIn() && request.auth.uid == uid
+                    && validUser(request.resource.data)
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastActive']);
+      allow delete: if hasRole(['admin']) && request.auth.uid != uid;
     }
     match /obat/{obatId} { allow read: if isSignedIn(); allow create, update: if isApotekStaff() && request.resource.data.stok is number && request.resource.data.stok >= 0; allow delete: if isAdminKeuanganPSA(); }
     match /transaksi/{trxId} { allow read: if isApotekStaff() || isKlinikStaff(); allow create: if isApotekStaff() || isDokter(); allow update, delete: if isAdminKeuanganPSA(); }
@@ -107,3 +124,4 @@ service cloud.firestore {
     match /{document=**} { allow read, write: if false; }
   }
 }
+

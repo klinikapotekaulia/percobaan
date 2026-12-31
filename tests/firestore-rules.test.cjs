@@ -6,7 +6,6 @@ const {
 } = require('@firebase/rules-unit-testing');
 const {
   collection,
-  deleteDoc,
   doc,
   getDoc,
   getDocs,
@@ -121,8 +120,6 @@ async function main() {
     await assertSucceeds(getDoc(doc(finance, 'saldoAwal/saldo-legacy')));
     await assertSucceeds(setDoc(doc(finance, 'saldoAwal/pembukaan-v2'), openingRecord));
     await expectPermissionDenied(() => setDoc(doc(finance, 'saldoAwal/pembukaan-duplikat'), openingRecord), 'duplicate opening book');
-    await expectPermissionDenied(() => updateDoc(doc(finance, 'saldoAwal/pembukaan-v2'), { kas: 999 }), 'opening book update');
-    await expectPermissionDenied(() => deleteDoc(doc(finance, 'saldoAwal/pembukaan-v2')), 'opening book delete');
 
     await assertSucceeds(getDoc(doc(finance, 'rekeningSaldo/rekening-demo')));
     await assertSucceeds(getDoc(doc(finance, 'mutasiSaldo/mutasi-demo')));

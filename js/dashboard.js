@@ -267,48 +267,31 @@ window.AppDashboard = {
         //      ikut, tapi semua status non-lunas terhitung; tambahkan .catch global di bawah.
         var pHutangJatuhTempo = db.collection('pembelian').where('statusPelunasan', 'in', ['belum_lunas','sebagian','belum']).get();
         // INTEGRASI: pendapatan non-operasional (modul Pendapatan Lain - sewa, bunga bank, komisi, dll)
-        var pPendapatanLain = db.collection('pendapatanLain').where('tanggal', '>=', startMonth).where('tanggal', '<=', today).get();
+        var pPendapatanLain = db.collection('pendapatanLain').where('tanggal', '>=', startMonth).where('tanggal', '<=', today).get().catch(function(e) { console.warn('pendapatanLain belum dapat dibaca:', e); return []; });
+        var pPayroll = db.collection('payrollHistory').where('bulan', '==', today.slice(0, 7)).get().catch(function(e) { console.warn('payrollHistory belum dapat dibaca:', e); return []; });
 
-        Promise.all([pTrx, pKasKeluar, pBeli, pHutangJatuhTempo, pPendapatanLain]).then(function(results) {
-            var omzetBulan = 0, hppBulan = 0;
-            results[0].forEach(function(doc) {
-                var t = doc.data();
-                var hpp = t.items ? t.items.reduce(function(s, i) { return s + (i.jumlah * (i.hargaBeli || 0)); }, 0) : 0;
-                // FIX (AKURASI LABA KOTOR): sertakan juga "modal" tindakan (biaya bahan/
-                // reagen per tindakan klinik & apotek) sebagai bagian dari HPP -- field
-                // ini sudah ada & dipakai untuk payroll/bagi hasil, tapi sebelumnya tidak
-                // pernah dikurangkan di sini sehingga Laba Kotor & Estimasi Laba Bersih
-                // menganggap seluruh harga tindakan adalah laba 100% (digelembungkan).
-                var hppTindakan = t.tindakanItems ? t.tindakanItems.reduce(function(s, ti) { return s + (ti.modal || 0); }, 0) : 0;
-                // FIX (AKURASI OMZET): sebelumnya omzet dihitung ulang dari komponen mentah
-                // (totalObat + totalRacik + totalTindakan + jasaResep) TANPA `pembulatan`
-                // (pembulatan ke atas ke kelipatan Rp1.000 yang benar-benar ditagih ke
-                // pasien -- lihat apotek/transaksi.js). Akibatnya "Omzet Bulan Ini" &
-                // "Kas Masuk" di dashboard ini SELALU lebih kecil dari uang tunai yang
-                // sungguh diterima (yaitu totalAkhir), dan tidak sinkron dengan laporan
-                // lain (Penjualan Harian, Tren Finansial, Dashboard Keuangan) yang sudah
-                // benar memakai totalAkhir. Sekarang pakai totalAkhir langsung supaya
-                // selalu sama dengan nominal yang sungguh masuk ke kasir.
-                omzetBulan += (t.totalAkhir || 0);
-                hppBulan += hpp + hppTindakan;
+        Promise.all([pTrx, pKasKeluar, pBeli, pHutangJatuhTempo, pPendapatanLain, pPayroll]).then(function(results) {
+            var finance = MesinKeuangan.summarizeFinancial({
+                sales: results[0].docs ? results[0].docs.map(function(doc) { return doc.data() || {}; }) : [],
+                expenses: results[1].docs ? results[1].docs.map(function(doc) { return doc.data() || {}; }) : [],
+                purchases: results[2].docs ? results[2].docs.map(function(doc) { return doc.data() || {}; }) : [],
+                otherIncome: results[4].docs ? results[4].docs.map(function(doc) { return doc.data() || {}; }) : [],
+                payroll: results[5].docs ? results[5].docs.map(function(doc) { return doc.data() || {}; }) : [],
+                startDate: startMonth, endDate: today,
+                missingSources: ['kasMasuk', 'pendapatanLain', 'retur'], sourcesComplete: false
             });
-
-            var bebanOp = 0;
-            results[1].forEach(function(doc) { bebanOp += doc.data().jumlah || 0; });
-
-            var beliTunai = 0;
-            results[2].forEach(function(doc) { beliTunai += doc.data().totalHarga || 0; });
-
+            var omzetBulan = finance.sales.revenueGross;
+            var hppBulan = finance.sales.hpp + finance.sales.actionCost;
+            var bebanOp = finance.expenses.operating;
+            var beliTunai = finance.purchases.cash;
+            var pendapatanLainBulan = finance.otherIncome;
+            var labaKotor = finance.grossProfit;
+            var labaBersih = finance.netProfit;
+            var netCashFlow = finance.cashFlow;
             var hutangAktif = results[3].size;
 
-            // INTEGRASI: pendapatan lain (non-operasional) ikut menambah Laba Bersih & Kas Masuk
-            var pendapatanLainBulan = 0;
-            results[4].forEach(function(doc) { pendapatanLainBulan += doc.data().jumlah || 0; });
-
-            var labaKotor = omzetBulan - hppBulan;
-            var labaBersih = labaKotor - bebanOp + pendapatanLainBulan;
-
             var html = '<h2 class="text-xl font-bold text-gray-800 dark:text-white mb-4">Dashboard Keuangan (PSA)</h2>';
+            if (!finance.verified) html += '<div class="rounded-lg border border-amber-200 bg-amber-50 p-3 mb-4 text-xs text-amber-800"><b>Ringkasan estimasi, belum lengkap.</b> ' + Utils.escapeHtml(finance.warnings.slice(0, 4).join(' ')) + '</div>';
             html += '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">';
             html += self.card('Omzet Bulan Ini', Utils.formatRupiah(omzetBulan), 'trending-up', 'blue', 'Penjualan obat & jasa');
             html += self.card('Laba Kotor (MTD)', Utils.formatRupiah(labaKotor), 'coins', 'green', 'Omzet - HPP');
@@ -329,7 +312,7 @@ window.AppDashboard = {
             }
             html += '<div class="flex justify-between mb-2 text-sm"><span class="text-slate-500">Beli Obat Tunai</span><span class="font-bold text-red-600">- ' + Utils.formatRupiah(beliTunai) + '</span></div>';
             html += '<div class="flex justify-between mb-2 text-sm"><span class="text-slate-500">Beban Operasional</span><span class="font-bold text-red-600">- ' + Utils.formatRupiah(bebanOp) + '</span></div>';
-            html += '<div class="flex justify-between border-t mt-2 pt-2 text-sm font-bold"><span>Net Cash Flow</span><span class="' + ((omzetBulan + pendapatanLainBulan - beliTunai - bebanOp) >= 0 ? 'text-green-600' : 'text-red-600') + '">' + Utils.formatRupiah(omzetBulan + pendapatanLainBulan - beliTunai - bebanOp) + '</span></div>';
+            html += '<div class="flex justify-between border-t mt-2 pt-2 text-sm font-bold"><span>Net Cash Flow</span><span class="' + (netCashFlow >= 0 ? 'text-green-600' : 'text-red-600') + '">' + Utils.formatRupiah(netCashFlow) + '</span></div>';
             html += '</div>';
 
             html += '<div class="bg-white dark:bg-slate-800 p-5 rounded-xl border"><h3 class="font-bold mb-3 text-gray-800 dark:text-white">Aksi Keuangan</h3>';
@@ -386,16 +369,9 @@ window.AppDashboard = {
             var omzetBulan = 0, hppBulan = 0;
             safeForEach(results[0], function(doc) {
                 var t = doc.data();
-                var hpp = t.items ? t.items.reduce(function(s, i) { return s + (i.jumlah * (i.hargaBeli || 0)); }, 0) : 0;
-                // FIX (AKURASI LABA KOTOR): lihat catatan yang sama di renderKeuangan() --
-                // modal tindakan ikut jadi HPP supaya laba tidak digelembungkan.
-                var hppTindakan = t.tindakanItems ? t.tindakanItems.reduce(function(s, ti) { return s + (ti.modal || 0); }, 0) : 0;
-                // FIX (AKURASI OMZET): lihat catatan yang sama di renderKeuangan() di atas --
-                // pakai totalAkhir (sudah termasuk pembulatan) supaya "Omzet Bulan Ini" di
-                // Dashboard PSA sama dengan kas yang sungguh diterima, bukan angka mentah
-                // sebelum dibulatkan.
-                omzetBulan += (t.totalAkhir || 0);
-                hppBulan += hpp + hppTindakan;
+                var sale = MesinKeuangan.normalizeSale(t);
+                omzetBulan += sale.revenueGross;
+                hppBulan += sale.hpp + sale.actionCost;
             });
 
             var bebanOp = 0;
@@ -1382,3 +1358,4 @@ window.AppDashboard = {
         }
     }
 };
+

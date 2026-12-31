@@ -153,15 +153,13 @@ window.AppKeuanganDashboardKeuangan = {
         // belanja stok, melainkan mengikuti margin penjualan yang sesungguhnya.
         var pendapatan = 0, cashIn = 0, transferIn = 0, qrisIn = 0, hppBulan = 0;
         r.trx.forEach(function(t) {
-            var total = t.totalAkhir || 0;
+            var sale = MesinKeuangan.normalizeSale(t);
+            var total = sale.revenueGross;
             pendapatan += total;
-            var m = t.metodeBayar || 'cash';
-            if (m === 'cash') cashIn += total;
-            else if (m === 'transfer') transferIn += total;
-            else if (m === 'qris') qrisIn += total;
-
-            var hppTrx = t.items ? t.items.reduce(function(s, i) { return s + (i.jumlah * (i.hargaBeli || 0)); }, 0) : 0;
-            hppBulan += hppTrx;
+            if (sale.payment === 'cash') cashIn += total;
+            else if (sale.payment === 'bank') transferIn += total;
+            else if (sale.payment === 'qris') qrisIn += total;
+            hppBulan += sale.hpp + sale.actionCost;
         });
 
         // INTEGRASI: pendapatan non-operasional (modul Pendapatan Lain - sewa, bunga bank, komisi, dll)
@@ -222,19 +220,32 @@ window.AppKeuanganDashboardKeuangan = {
 
         var gajiBulan = 0;
         r.gaji.forEach(function(g) {
-            // Beban payroll memakai gross, bukan net pay setelah potongan.
-            // Fallback menjaga histori lama tetap terbaca.
-            gajiBulan += g.grossPayroll !== undefined
-                ? g.grossPayroll
-                : ((g.totalGaji || g.totalTerima || g.gajiBersih || g.total || 0) + (g.potKasbon || 0) + (g.potWisata || 0));
+            gajiBulan += MesinKeuangan.normalizePayroll(g).grossExpense;
         });
 
-        // FIX: pakai hppBulan (modal obat yang TERJUAL), bukan pembelianStok (nilai BELI), sebagai
-        // komponen beban dalam perhitungan Laba Rugi. Beban THR ditambahkan eksplisit (dulu
-        // tersembunyi & tercampur di dalam bebanOperasional). Pelunasan hutang TIDAK ditambahkan
-        // di sini karena bukan beban.
-        var totalBebanBulan = bebanOperasional + hppBulan + gajiBulan + thrBulan;
-        var labaRugi = pendapatan - totalBebanBulan;
+        var finance = MesinKeuangan.summarizeFinancial({
+            sales: r.trx,
+            expenses: r.kasKeluarBulan,
+            purchases: r.beliBulan,
+            payroll: r.gaji,
+            otherIncome: r.pendapatanLain,
+            startDate: r.startDate,
+            endDate: r.endDate,
+            missingSources: ['kasMasuk', 'pendapatanLain', 'retur'],
+            sourcesComplete: false
+        });
+        pendapatan = finance.sales.revenueGross + finance.otherIncome;
+        cashIn = finance.sales.receipts.cash;
+        transferIn = finance.sales.receipts.bank;
+        qrisIn = finance.sales.receipts.qris;
+        pendapatanLainBulan = finance.otherIncome;
+        hppBulan = finance.sales.hpp + finance.sales.actionCost;
+        bebanOperasional = finance.expenses.operating;
+        bayarHutangBulan = finance.expenses.debtPayments;
+        thrBulan = finance.expenses.thrCash + finance.payroll.thrExpense;
+        gajiBulan = finance.payroll.expense;
+        var totalBebanBulan = finance.sales.outputTax + hppBulan + bebanOperasional + gajiBulan + thrBulan;
+        var labaRugi = finance.netProfit;
 
         var kasKeluarPendingTotal = 0;
         r.kasKeluarPending.forEach(function(k) { kasKeluarPendingTotal += (k.jumlah || 0); });
@@ -309,6 +320,8 @@ window.AppKeuanganDashboardKeuangan = {
             bebanPerKategori: bebanPerKategori,
             asetPerKategori: asetPerKategori, asetTotal: asetTotal, asetItems: asetItems,
             akumulasiBelanjaStokKotor: akumulasiBelanjaStokKotor,
+            keuanganTerverifikasi: finance.verified,
+            peringatanKeuangan: finance.warnings,
             trend: trend
         };
     },
@@ -352,6 +365,7 @@ window.AppKeuanganDashboardKeuangan = {
         var html = '<div class="space-y-5">';
 
         html += '<p class="text-xs text-slate-400 -mt-1">Periode: <span class="font-semibold text-slate-600 dark:text-slate-300">' + bulanLabel + '</span></p>';
+        if (!s.keuanganTerverifikasi) html += '<div class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800"><b>Ringkasan estimasi, belum lengkap.</b> Data tidak tersedia atau belum terpetakan: ' + Utils.escapeHtml((s.peringatanKeuangan || []).slice(0, 4).join(' ')) + '</div>';
 
         html += '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">';
         html += this._kpiCard('trending-up', 'Pendapatan Bulan Ini', Utils.formatRupiah(s.pendapatan), 'bg-emerald-500/10 text-emerald-600', 'Cash ' + Utils.formatRupiah(s.cashIn) + ' • Non-tunai ' + Utils.formatRupiah(s.transferIn + s.qrisIn) + (s.pendapatanLainBulan > 0 ? ' • Pendapatan Lain ' + Utils.formatRupiah(s.pendapatanLainBulan) : ''));
@@ -537,3 +551,4 @@ window.AppKeuanganDashboardKeuangan = {
         return html;
     }
 };
+

@@ -106,7 +106,7 @@ service cloud.firestore {
     match /kasKeluar/{id} { allow read, create: if isApotekStaff(); allow update, delete: if isAdminKeuangan() || hasRole(['psa']); }
     match /saldoAwal/{id} {
       allow read: if hasRole(['admin', 'keuangan', 'psa']);
-      allow create: if hasRole(['keuangan']) && validOpeningBook(request.resource.data);
+      allow create: if id == 'pembukaan-buku-v2' && hasRole(['keuangan']) && validOpeningBook(request.resource.data);
       allow update, delete: if false;
     }
     match /pendapatanLain/{id} { allow read, create: if isApotekStaff(); allow update, delete: if hasRole(['keuangan']); }

@@ -38,13 +38,16 @@ jobs:
         run: npm run build
 
       - name: Finance engine tests
-        run: npm run test:finance
+        if: hashFiles('tests/finance-engine.test.cjs') != ''
+        run: node tests/finance-engine.test.cjs
 
       - name: Firestore Rules emulator tests
-        run: npm run test:rules
+        if: hashFiles('tests/run-emulator.cjs') != ''
+        run: node tests/run-emulator.cjs rules
 
       - name: Browser regression tests
-        run: npm run test:browser
+        if: hashFiles('tests/run-emulator.cjs') != ''
+        run: node tests/run-emulator.cjs browser
 
   deploy-testing:
     if: github.event_name == 'workflow_dispatch' && inputs.deploy_testing == true

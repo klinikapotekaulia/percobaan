@@ -30,7 +30,18 @@ service cloud.firestore {
         && data.jenis == 'pembukaan_buku'
         && data.status == 'posted'
         && data.tanggalEfektif is string
-        && data.tanggalEfektif.matches('^\\d{4}-\\d{2}-\\d{2}
+        && data.tanggalEfektif.size() == 10
+        && data.kas is number && data.kas >= 0
+        && data.qris is number && data.qris >= 0
+        && data.rekeningBank is map
+        && data.coaBalances is map
+        && data.totalDebit is number && data.totalDebit >= 0
+        && data.totalKredit is number && data.totalKredit >= 0
+        && data.totalDebit == data.totalKredit
+        && data.createdAt is timestamp
+        && data.createdBy == request.auth.uid;
+    }
+    function isAdminKeuangan() { return hasRole(['admin', 'keuangan']); }
     function isAdminKeuanganPSA() { return hasRole(['admin', 'keuangan', 'psa']); }
     function isApotekStaff() { return hasRole(['apotek', 'admin', 'keuangan', 'psa']); }
     function isKlinikStaff() { return hasRole(['klinik', 'dokter', 'admin', 'keuangan', 'psa']); }

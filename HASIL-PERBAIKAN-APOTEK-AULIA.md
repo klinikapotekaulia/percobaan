@@ -1,35 +1,51 @@
-# Hasil Perbaikan Apotek Aulia — Tahap Aman Lokal
+# Hasil Pengerjaan Perbaikan Apotek Aulia
 
-Branch kerja: `work/finance-readonly-reconciliation` (dibuat dari `main`)  
-Project/database produksi: tidak disentuh. Tidak ada deploy atau perubahan Firestore Rules.
+## Cakupan perubahan pada branch kerja
 
-## Perubahan yang sudah dibuat
+Perubahan ini melanjutkan branch `work/finance-readonly-reconciliation` dan memakai `js/keuangan/mesinKeuangan.js` sebagai tempat normalisasi dan perhitungan keuangan bersama. Tidak ada perubahan ke database produksi, Rules live, hosting, atau branch `main`.
 
-- `js/keuangan/mesinKeuangan.js`: menambahkan kalkulator murni tanpa akses Firestore. Mendukung pemasukan, pengeluaran approved, transfer internal, pemilihan tanggal, bentuk nominal angka/string, pemetaan akun tunai/QRIS/bank, dan validasi input saldo awal.
-- `index.html`: memuat kalkulator sebelum modul aplikasi.
-- `js/keuangan/dashboardKeuangan.js`: saldo tidak diverifikasi lagi dengan asumsi transfer ke rekening pertama atau semua pengeluaran berasal dari tunai. Kartu saldo sekarang menjelaskan bahwa nilai belum terverifikasi karena tanggal saldo awal, saldo QRIS, sumber penerimaan, serta pemetaan akun historis belum lengkap.
-- `tests/finance-engine.test.cjs`: uji unit dengan data sintetis.
+### Integrasi mesin keuangan
 
-## Hasil pengujian
+- Laporan keuangan menormalisasi penjualan, HPP, PPN penjualan, dan pembelian melalui mesin bersama.
+- Dashboard keuangan dan dashboard pemilik memakai normalisasi penjualan/payroll dan ringkasan laba yang sama.
+- Rangkuman bulanan mengonsumsi baris penjualan yang dinormalisasi.
+- Akuntansi memetakan penjualan, retur, pembelian, dan payroll melalui adapter bersama.
+- Mutasi rekening memakai kalkulasi saldo terpusat. Saldo tidak ditampilkan sebagai angka aktual bila tanggal saldo awal, saldo QRIS, atau pemetaan rekening tidak tersedia.
+- Penginisialisasian halaman akuntansi tidak lagi membuat/menulis `persediaanSnapshot` otomatis.
+- Pembuatan otomatis profil pengguna pertama dengan role `keuangan` di sisi klien dihapus; akun tanpa profil diminta menghubungi administrator.
 
-Menjalankan `node tests/finance-engine.test.cjs`: **lulus**, output `finance engine: 4 checks passed`.
+### Perlakuan data historis dan batas kepastian
 
-Pengujian sintetis mencakup saldo awal, penerimaan tunai/QRIS/transfer, pengeluaran dengan akun sumber berbeda, pengeluaran pending yang dikecualikan, transfer internal, tanggal akhir, dan saldo awal yang tidak lengkap. Tes ini hanya memvalidasi mesin baru, bukan rekonsiliasi data Firestore nyata.
+Adapter menerima beberapa nama field lama dan baru, termasuk `items`/`jumlah`, `qty`, `totalAkhir`, `totalHarga`, `totalPPN`, skema payroll lama, dan penanda pembayaran. Field yang tidak diketahui tidak diberi nilai pengganti buatan. Pajak historis hanya dihitung jika nilai PPN atau klasifikasi item tersedia. Baris yang tidak lengkap menghasilkan peringatan.
 
-## Belum selesai
+Saldo awal aktual yang ditemukan dalam skema kode berupa `kasUtama` dan `rekeningBank`; skema tersebut tidak memastikan tanggal efektif maupun pemetaan rekening. Karena itu saldo kas, QRIS, dan bank tidak dinyatakan terverifikasi dari data tersebut. Saldo awal, transfer internal, pemasukan, dan pengeluaran harus direkonsiliasi berdasarkan tanggal serta akun yang eksplisit sebelum angka dapat dinyatakan final.
 
-- Mesin belum menjadi sumber utama laporan laba rugi, HPP, laporan arus kas, mutasi rekening, serta dashboard owner. Modul-modul tersebut masih memiliki rumus terpisah.
-- Belum dapat menyimpulkan saldo aktual/historis karena data saldo awal tidak memiliki tanggal efektif yang terkonfirmasi, saldo QRIS awal tidak tersedia, pemetaan metode transfer ke rekening tujuan belum terverifikasi, dan koleksi sumber keuangan yang dirujuk kode tidak ada dalam inventaris aktual.
-- HPP, PPN, retur, hutang, payroll, pembelian persediaan, dan pembagian apotek/klinik belum direkonsiliasi lintas seluruh histori.
-- Rules baru dan skenario Emulator belum dibuat atau diuji. Rules live dan rules repository tidak diubah.
-- Belum dilakukan build penuh, uji browser, pemeriksaan console, atau regresi seluruh fitur lama.
+Sumber `kasMasuk`, `pendapatanLain`, dan retur belum dapat dipastikan lengkap/tercakup oleh audit sebelumnya. Ringkasan yang bergantung pada sumber tersebut tetap diberi status estimasi dan tidak dianggap laporan final.
 
-## Batas lingkungan dan risiko operasional
+### Firestore Rules dan uji
 
-Mirror workspace saat pengerjaan hanya memiliki laporan audit; folder `sources/` kosong dan read-only. Upaya clone HTTPS gagal karena DNS/network tidak dapat menjangkau `github.com`. Perubahan kode karena itu dibuat melalui GitHub connector langsung pada branch terpisah, bukan pada working tree lokal penuh. Tes unit berjalan pada salinan lokal dari mesin dan test tersebut; full app build tidak dapat dijalankan karena seluruh repo dan dependensinya tidak tersedia lokal.
+`firestore.rules` di branch ini merupakan kandidat Rules untuk peninjauan, dengan akses `users` yang dibatasi, validasi role/status, saldo awal dan ledger mutasi yang aksesnya eksplisit, serta penolakan default. Berkas Rules tersebut tidak diterapkan ke project Firebase live. Perubahan ini perlu ditinjau terhadap seluruh operasi aplikasi dan skema profil yang benar-benar dipakai sebelum deployment.
 
-Aplikasi testing dan aplikasi produksi berbagi Firebase project/database. Tidak ada aksi terhadap keduanya selama tahap ini. Branch ini belum digabung ke `main` dan tidak ada deployment yang dijalankan.
+Pengujian aturan disiapkan memakai Firestore Emulator dan data sintetis saja. Uji mencakup pembacaan profil sendiri/lain, eskalasi role, heartbeat, akun nonaktif, dan operasi admin. Tidak ada data produksi digunakan oleh uji.
 
-## Langkah berikutnya yang diperlukan
+## Verifikasi yang dilakukan
 
-Agar pekerjaan end-to-end dapat dilanjutkan dan diverifikasi, sediakan checkout repo lengkap yang dapat diakses lokal (atau izinkan koneksi jaringan GitHub pada workspace). Setelah itu jalankan suite/build proyek, lanjutkan integrasi mesin pada modul laporan dan mutasi, buat pengujian rules di Emulator terisolasi, dan rekonsiliasi saldo dengan sumber data yang tervalidasi. Data atau aturan produksi tidak boleh dimigrasikan/deploy tanpa persetujuan terpisah.
+- `node --check` untuk mesin dan modul JavaScript yang diubah: berhasil.
+- Parse JSON untuk `package.json` dan `firebase.json`: berhasil.
+- `npm run test:finance`: berhasil dengan data sintetis.
+- `npm run build`: belum berhasil dijalankan sampai selesai karena dependency lokal belum terpasang (`tailwindcss` tidak ditemukan).
+- `npm run test:rules`: terblokir karena Java tidak tersedia di PATH, sehingga Firestore Emulator tidak dapat dijalankan. Pengujian Rules belum dapat dinyatakan lulus.
+- Pemeriksaan browser, console, dan regresi fitur lama belum dilakukan. Hosting testing menggunakan project/database yang sama dengan produksi; browser tidak diarahkan menjalankan transaksi atau mengubah data.
+
+## Yang masih perlu dituntaskan
+
+1. Pasang dependency dari lockfile/repository lengkap, jalankan build dan seluruh tes.
+2. Jalankan uji Rules pada Firestore Emulator terisolasi dengan Java tersedia, kemudian tinjau kegagalan/izin yang dibutuhkan.
+3. Review semua pemanggil Firestore yang mungkin ditolak Rules kandidat, khususnya profil `users`, rekening, payroll, dan koleksi keuangan tambahan.
+4. Lengkapi field mapping berdasarkan sampel skema historis yang sudah dianonimkan dan disetujui, tanpa mengambil data pribadi.
+5. Dapatkan tanggal efektif saldo awal dan pemetaan rekening/QRIS yang benar dari konfigurasi/bukti pembukuan; jangan menyimpulkannya dari urutan dokumen.
+6. Rekonsiliasi PPN, retur, pembelian kredit/pelunasan utang, payroll, transfer, dan laba-rugi terhadap kebijakan serta bukti transaksi.
+7. Jalankan browser/console/regresi hanya pada data sintetis atau lingkungan test yang terisolasi dari database produksi.
+
+Belum ada deployment, perubahan Rules live, perubahan data Firebase, atau merge ke `main` pada pengerjaan ini.
+

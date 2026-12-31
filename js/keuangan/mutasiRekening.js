@@ -121,7 +121,7 @@ window.AppKeuanganMutasiRekening = {
             if (r[2].docs) r[2].docs.forEach(function(doc) { income.push(doc.data() || {}); });
             if (r[4].docs) r[4].docs.forEach(function(doc) {
                 var purchase = MesinKeuangan.normalizePurchase(doc.data() || {});
-                if (purchase.paidFromCash) expenses.push({ tanggal: purchase.date, jumlah: purchase.amount, status: 'approved', akunKas: 'tunai' });
+                if (purchase.paidAmount > 0 && purchase.paidAccount) expenses.push({ tanggal: purchase.date, jumlah: purchase.paidAmount, status: 'approved', akunKas: purchase.paidAccount });
             });
             var opening = null;
             if (r[3].docs) r[3].docs.some(function(doc) {

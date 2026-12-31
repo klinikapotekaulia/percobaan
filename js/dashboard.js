@@ -278,7 +278,7 @@ window.AppDashboard = {
                 otherIncome: results[4].docs ? results[4].docs.map(function(doc) { return doc.data() || {}; }) : [],
                 payroll: results[5].docs ? results[5].docs.map(function(doc) { return doc.data() || {}; }) : [],
                 startDate: startMonth, endDate: today,
-                missingSources: ['kasMasuk', 'pendapatanLain', 'retur'], sourcesComplete: false
+                missingSources: ['kasMasuk', 'retur', 'saldo awal efektif'], sourcesComplete: false
             });
             var omzetBulan = finance.sales.revenueGross;
             var hppBulan = finance.sales.hpp + finance.sales.actionCost;
@@ -358,41 +358,36 @@ window.AppDashboard = {
         var pPsaConfig = db.collection('pengaturan').doc('psaInvestasi').get().catch(function(e) { console.warn('pPsaConfig err:', e); return null; });
         // INTEGRASI: pendapatan non-operasional (modul Pendapatan Lain - sewa, bunga bank, komisi, dll)
         var pPendapatanLain = db.collection('pendapatanLain').where('tanggal', '>=', startMonth).where('tanggal', '<=', today).get().catch(function(e) { console.warn('pPendapatanLain err:', e); return []; });
+        var pPayroll = db.collection('payrollHistory').where('bulan', '==', today.slice(0, 7)).get().catch(function(e) { console.warn('pPayroll err:', e); return []; });
 
-        Promise.all([pTrx, pKasKeluar, pBeli, pHutangJatuhTempo, pPiutang, pObat, pPsaConfig, pPendapatanLain]).then(function(results) {
+        Promise.all([pTrx, pKasKeluar, pBeli, pHutangJatuhTempo, pPiutang, pObat, pPsaConfig, pPendapatanLain, pPayroll]).then(function(results) {
             var safeForEach = function(res, cb) {
                 if (res && typeof res.forEach === 'function') {
                     res.forEach(cb);
                 }
             };
 
-            var omzetBulan = 0, hppBulan = 0;
-            safeForEach(results[0], function(doc) {
-                var t = doc.data();
-                var sale = MesinKeuangan.normalizeSale(t);
-                omzetBulan += sale.revenueGross;
-                hppBulan += sale.hpp + sale.actionCost;
+            var salesRows = [], expenseRows = [], purchaseRows = [], payrollRows = [], otherIncomeRows = [];
+            safeForEach(results[0], function(doc) { salesRows.push(doc.data()); });
+            safeForEach(results[1], function(doc) { expenseRows.push(doc.data()); });
+            safeForEach(results[2], function(doc) { purchaseRows.push(doc.data()); });
+            safeForEach(results[7], function(doc) { otherIncomeRows.push(doc.data()); });
+            safeForEach(results[8], function(doc) { payrollRows.push(doc.data()); });
+            var finance = MesinKeuangan.summarizeFinancial({
+                sales: salesRows, expenses: expenseRows, purchases: purchaseRows,
+                payroll: payrollRows, otherIncome: otherIncomeRows,
+                startDate: startMonth, endDate: today,
+                missingSources: ['kasMasuk', 'retur', 'saldo awal terverifikasi'],
+                sourcesComplete: false
             });
-
-            var bebanOp = 0;
-            safeForEach(results[1], function(doc) {
-                var k = doc.data();
-                if (k.status === 'approved') bebanOp += k.jumlah || 0;
-            });
-
-            var beliTunai = 0;
-            safeForEach(results[2], function(doc) {
-                var b = doc.data();
-                if (b.metodePembayaran === 'tunai') beliTunai += b.totalHarga || 0;
-            });
-
-            // INTEGRASI: pendapatan lain (non-operasional) ikut menambah Laba Bersih & Arus Kas
-            var pendapatanLainBulan = 0;
-            safeForEach(results[7], function(doc) { pendapatanLainBulan += doc.data().jumlah || 0; });
-
-            var labaKotor = omzetBulan - hppBulan;
-            var labaBersih = labaKotor - bebanOp + pendapatanLainBulan;
-            var netCashFlow = omzetBulan + pendapatanLainBulan - beliTunai - bebanOp;
+            var omzetBulan = finance.sales.revenueGross;
+            var hppBulan = finance.sales.hpp + finance.sales.actionCost;
+            var pendapatanLainBulan = finance.otherIncome;
+            var labaKotor = finance.grossProfit;
+            var labaBersih = finance.netProfit;
+            var netCashFlow = finance.cashFlow;
+            var bebanOp = finance.expenses.operating + finance.payroll.expense + finance.payroll.thrExpense + finance.expenses.thrCash;
+            var beliTunai = finance.purchases.cash;
 
             var hutangAktif = 0;
             safeForEach(results[3], function(doc) {
@@ -430,6 +425,7 @@ window.AppDashboard = {
             html += self.card('Hutang Dagang', hutangAktif + ' Faktur', 'file-text', 'amber', 'Pembelian belum lunas');
             html += self.card('Piutang Karyawan', piutangAktif + ' Aktif', 'user-minus', 'purple', 'Piutang belum lunas');
             html += '</div>';
+            html += '<div class="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">Estimasi sementara. ' + Utils.escapeHtml(finance.reason || finance.warnings.join(' ')) + '</div>';
 
             // Chart Ringkasan Penjualan
             html += '<div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 mb-6 shadow-sm">';
@@ -439,12 +435,13 @@ window.AppDashboard = {
             // ===== WIDGET RINGKASAN INVESTASI PSA =====
             // Baca data baseline dari database Firestore pengaturan/psaInvestasi (jika sudah diset user)
             var psaConfigDoc = (results[6] && results[6].exists) ? results[6].data() : {};
-            var modalKasAwal = typeof psaConfigDoc.modalKasAwal === 'number' ? psaConfigDoc.modalKasAwal : 150000000;
-            var asetPeralatan = typeof psaConfigDoc.asetPeralatan === 'number' ? psaConfigDoc.asetPeralatan : 50000000;
-            var asetPerlengkapan = typeof psaConfigDoc.asetPerlengkapan === 'number' ? psaConfigDoc.asetPerlengkapan : 8500000;
+            var modalKasAwal = typeof psaConfigDoc.modalKasAwal === 'number' ? psaConfigDoc.modalKasAwal : null;
+            var asetPeralatan = typeof psaConfigDoc.asetPeralatan === 'number' ? psaConfigDoc.asetPeralatan : null;
+            var asetPerlengkapan = typeof psaConfigDoc.asetPerlengkapan === 'number' ? psaConfigDoc.asetPerlengkapan : null;
 
-            var estimasiKas = modalKasAwal + netCashFlow; // Kas dasar + cash flow berjalan bulan ini
-            var totalAset = estimasiKas + nilaiInventaris + asetPeralatan + asetPerlengkapan;
+            var estimasiKas = modalKasAwal === null ? null : modalKasAwal + netCashFlow;
+            var totalAset = estimasiKas === null || asetPeralatan === null || asetPerlengkapan === null ? null : estimasiKas + nilaiInventaris + asetPeralatan + asetPerlengkapan;
+            var showBaseline = function(value) { return value === null ? 'Belum diset' : Utils.formatRupiah(value); };
 
             // Set state untuk interaktivitas dividen dan modal setting
             window.AppDashboardPsaState = {
@@ -482,11 +479,11 @@ window.AppDashboard = {
                     modalHtml += '  <p class="text-xs text-slate-500 dark:text-slate-400">Silakan atur nilai modal kas awal, aset peralatan, dan perlengkapan riil apotek. Data ini disimpan permanen di database Firestore pengaturan/psaInvestasi.</p>';
                     modalHtml += '  <div class="space-y-3">';
                     modalHtml += '    <div><label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Modal Kas Awal / Kas Dasar (Rp)</label>';
-                    modalHtml += '    <input type="number" id="psa-input-kas" value="' + this.modalKasAwal + '" class="w-full px-3 py-2 border rounded-lg text-sm dark:bg-slate-700 dark:border-slate-600 dark:text-white" placeholder="150000000"></div>';
+                    modalHtml += '    <input type="number" id="psa-input-kas" value="' + (this.modalKasAwal === null ? '' : this.modalKasAwal) + '" class="w-full px-3 py-2 border rounded-lg text-sm dark:bg-slate-700 dark:border-slate-600 dark:text-white"></div>';
                     modalHtml += '    <div><label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nilai Aset Peralatan Medis & Apotek (Rp)</label>';
-                    modalHtml += '    <input type="number" id="psa-input-peralatan" value="' + this.asetPeralatan + '" class="w-full px-3 py-2 border rounded-lg text-sm dark:bg-slate-700 dark:border-slate-600 dark:text-white" placeholder="50000000"></div>';
+                    modalHtml += '    <input type="number" id="psa-input-peralatan" value="' + (this.asetPeralatan === null ? '' : this.asetPeralatan) + '" class="w-full px-3 py-2 border rounded-lg text-sm dark:bg-slate-700 dark:border-slate-600 dark:text-white"></div>';
                     modalHtml += '    <div><label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nilai Aset Perlengkapan & ATK (Rp)</label>';
-                    modalHtml += '    <input type="number" id="psa-input-perlengkapan" value="' + this.asetPerlengkapan + '" class="w-full px-3 py-2 border rounded-lg text-sm dark:bg-slate-700 dark:border-slate-600 dark:text-white" placeholder="8500000"></div>';
+                    modalHtml += '    <input type="number" id="psa-input-perlengkapan" value="' + (this.asetPerlengkapan === null ? '' : this.asetPerlengkapan) + '" class="w-full px-3 py-2 border rounded-lg text-sm dark:bg-slate-700 dark:border-slate-600 dark:text-white"></div>';
                     modalHtml += '  </div>';
                     modalHtml += '  <div class="flex justify-end gap-2 pt-3 border-t dark:border-slate-700">';
                     modalHtml += '    <button onclick="Utils.closeModal()" class="px-4 py-2 text-xs font-semibold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg hover:bg-slate-200">Batal</button>';
@@ -542,12 +539,12 @@ window.AppDashboard = {
             html += '      <span class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider block">1. Total Alokasi Aset</span>';
             html += '      <div class="p-4 bg-slate-50 dark:bg-slate-900/30 rounded-xl border border-slate-100 dark:border-slate-700/50">';
             html += '        <span class="text-xs text-slate-400 dark:text-slate-500">Nilai Aset Konsolidasi</span>';
-            html += '        <p class="text-xl font-black text-slate-800 dark:text-white mt-1">' + Utils.formatRupiah(totalAset) + '</p>';
+            html += '        <p class="text-xl font-black text-slate-800 dark:text-white mt-1">' + (totalAset === null ? 'Belum terverifikasi' : Utils.formatRupiah(totalAset)) + '</p>';
             html += '      </div>';
             html += '      <div class="space-y-2.5 px-1">';
             html += '        <div class="flex justify-between items-center text-xs">';
             html += '          <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-primary-500"></span>Kas & Bank (Likuid)</span>';
-            html += '          <span class="font-semibold text-slate-700 dark:text-slate-300">' + Utils.formatRupiah(estimasiKas) + '</span>';
+            html += '          <span class="font-semibold text-slate-700 dark:text-slate-300">' + showBaseline(estimasiKas) + '</span>';
             html += '        </div>';
             html += '        <div class="flex justify-between items-center text-xs">';
             html += '          <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>Stok Obat (Aset Lancar)</span>';
@@ -555,11 +552,11 @@ window.AppDashboard = {
             html += '        </div>';
             html += '        <div class="flex justify-between items-center text-xs">';
             html += '          <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Aset Peralatan (Tetap)</span>';
-            html += '          <span class="font-semibold text-slate-700 dark:text-slate-300">' + Utils.formatRupiah(asetPeralatan) + '</span>';
+            html += '          <span class="font-semibold text-slate-700 dark:text-slate-300">' + showBaseline(asetPeralatan) + '</span>';
             html += '        </div>';
             html += '        <div class="flex justify-between items-center text-xs">';
             html += '          <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Aset Perlengkapan (Lancar)</span>';
-            html += '          <span class="font-semibold text-slate-700 dark:text-slate-300">' + Utils.formatRupiah(asetPerlengkapan) + '</span>';
+            html += '          <span class="font-semibold text-slate-700 dark:text-slate-300">' + showBaseline(asetPerlengkapan) + '</span>';
             html += '        </div>';
             html += '      </div>';
             html += '    </div>';

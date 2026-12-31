@@ -143,86 +143,6 @@ window.AppKeuanganDashboardKeuangan = {
         var r = this.raw;
         var self = this;
 
-        // FIX (CACAT LOGIKA AKUNTANSI): sebelumnya "Total Beban" di dashboard ini memakai nilai
-        // PEMBELIAN STOK OBAT mentah (seluruh nominal beli bulan ini), padahal membeli stok itu
-        // menukar Kas dengan Persediaan (ASET) -- bukan beban. Beban baru terjadi saat obat itu
-        // TERJUAL, sebesar HARGA POKOK-nya (HPP/COGS), persis seperti yang sudah benar dihitung
-        // di js/keuangan/laporanKeuangan.js dan js/keuangan/akuntansi.js. Sekarang HPP bulan ini
-        // dihitung dari item yang benar-benar terjual (sama seperti Laporan Keuangan resmi),
-        // supaya "Laba Rugi" di sini tidak lagi naik-turun mengikuti kapan/berapa banyak apotek
-        // belanja stok, melainkan mengikuti margin penjualan yang sesungguhnya.
-        var pendapatan = 0, cashIn = 0, transferIn = 0, qrisIn = 0, hppBulan = 0;
-        r.trx.forEach(function(t) {
-            var sale = MesinKeuangan.normalizeSale(t);
-            var total = sale.revenueGross;
-            pendapatan += total;
-            if (sale.payment === 'cash') cashIn += total;
-            else if (sale.payment === 'bank') transferIn += total;
-            else if (sale.payment === 'qris') qrisIn += total;
-            hppBulan += sale.hpp + sale.actionCost;
-        });
-
-        // INTEGRASI: pendapatan non-operasional (modul Pendapatan Lain - sewa, bunga bank, komisi, dll)
-        // ikut ditambahkan ke Pendapatan Bulan Ini & Laba Bersih agar nilai keuangan keseluruhan benar.
-        var pendapatanLainBulan = 0;
-        (r.pendapatanLain || []).forEach(function(p) { pendapatanLainBulan += p.jumlah || 0; });
-        pendapatan += pendapatanLainBulan;
-
-        // FIX (CACAT LOGIKA KEUANGAN - DOBEL HITUNG): dulu SEMUA dokumen kasKeluar (selain akun
-        // aset) langsung dijumlah rata sebagai "Beban Operasional", termasuk:
-        //  - Pelunasan Hutang Usaha -> perpindahan Kas->Hutang (neraca), biayanya sudah termasuk di
-        //    HPP saat obat terjual. Kalau dijumlah lagi di sini, terpotong DUA KALI.
-        //  - Pembayaran Gaji (kategori 'gaji') -> SUDAH dihitung terpisah lewat `gajiBulan` (dari
-        //    payrollHistory, lihat bawah). Kalau ikut masuk sini juga, gaji terpotong DUA KALI.
-        //  - THR -> beban riil (tidak dobel hitung), tapi dipisah ke variabel sendiri supaya jelas
-        //    sumbernya, tidak tersamar generik jadi "Beban Operasional".
-        // Sama seperti fix di js/keuangan/laporanKeuangan.js: pakai field `tipeArusKas` (ditulis
-        // hutang.js & payroll.js), dengan fallback ke `kategori` utk data lama yg belum punya field.
-        var bebanOperasional = 0;
-        var bayarHutangBulan = 0, thrBulan = 0;
-        var bebanPerKategori = {};
-        var asetDibeliBulanIni = 0;
-        r.kasKeluarBulan.forEach(function(k) {
-            var jml = k.jumlah || 0;
-            var isAset = self.ASSET_CODES.hasOwnProperty(k.akunDebit);
-            var tipe = k.tipeArusKas || (
-                k.kategori === 'Hutang Usaha' ? 'pelunasan_hutang' :
-                k.kategori === 'gaji' ? 'gaji_payroll' :
-                k.kategori === 'Tunjangan Hari Raya (THR)' ? 'thr_payroll' : 'operasional'
-            );
-
-            if (isAset) {
-                asetDibeliBulanIni += jml;
-                return;
-            }
-            if (tipe === 'pelunasan_hutang') {
-                bayarHutangBulan += jml; // arus kas saja, BUKAN beban -> tidak masuk bebanOperasional
-                return;
-            }
-            if (tipe === 'gaji_payroll') {
-                return; // sudah terhitung via gajiBulan (payrollHistory) -- sengaja diabaikan di sini
-            }
-            if (tipe === 'thr_payroll') {
-                thrBulan += jml; // beban riil, dipisah dari "Beban Operasional"
-                return;
-            }
-
-            bebanOperasional += jml;
-            var kat = k.kategori || 'Operasional';
-            bebanPerKategori[kat] = (bebanPerKategori[kat] || 0) + jml;
-        });
-
-        // Nilai pembelian stok obat bulan ini (KAS KELUAR / arus kas, BUKAN beban P&L). Tetap
-        // dihitung & ditampilkan terpisah karena tetap berguna untuk memantau arus kas & hutang,
-        // tapi TIDAK BOLEH dijumlahkan ke "Total Beban" yang menentukan Laba Rugi.
-        var pembelianStok = 0;
-        r.beliBulan.forEach(function(b) { pembelianStok += (b.totalHarga || b.nominal || 0); });
-
-        var gajiBulan = 0;
-        r.gaji.forEach(function(g) {
-            gajiBulan += MesinKeuangan.normalizePayroll(g).grossExpense;
-        });
-
         var finance = MesinKeuangan.summarizeFinancial({
             sales: r.trx,
             expenses: r.kasKeluarBulan,
@@ -231,19 +151,30 @@ window.AppKeuanganDashboardKeuangan = {
             otherIncome: r.pendapatanLain,
             startDate: r.startDate,
             endDate: r.endDate,
-            missingSources: ['kasMasuk', 'pendapatanLain', 'retur'],
+            missingSources: ['kasMasuk', 'retur', 'saldo awal efektif'],
             sourcesComplete: false
         });
-        pendapatan = finance.sales.revenueGross + finance.otherIncome;
-        cashIn = finance.sales.receipts.cash;
-        transferIn = finance.sales.receipts.bank;
-        qrisIn = finance.sales.receipts.qris;
-        pendapatanLainBulan = finance.otherIncome;
-        hppBulan = finance.sales.hpp + finance.sales.actionCost;
-        bebanOperasional = finance.expenses.operating;
-        bayarHutangBulan = finance.expenses.debtPayments;
-        thrBulan = finance.expenses.thrCash + finance.payroll.thrExpense;
-        gajiBulan = finance.payroll.expense;
+        var pendapatan = finance.sales.revenueGross + finance.otherIncome;
+        var cashIn = finance.sales.receipts.cash;
+        var transferIn = finance.sales.receipts.bank;
+        var qrisIn = finance.sales.receipts.qris;
+        var pendapatanLainBulan = finance.otherIncome;
+        var hppBulan = finance.sales.hpp + finance.sales.actionCost;
+        var bebanOperasional = finance.expenses.operating;
+        var bayarHutangBulan = finance.expenses.debtPayments;
+        var thrBulan = finance.expenses.thrCash + finance.payroll.thrExpense;
+        var gajiBulan = finance.payroll.expense;
+        var pembelianStok = finance.purchases.total;
+        var bebanPerKategori = {};
+        var asetDibeliBulanIni = 0;
+        r.kasKeluarBulan.forEach(function(k) {
+            var normalized = MesinKeuangan.classifyExpense(k);
+            if (self.ASSET_CODES.hasOwnProperty(k.akunDebit)) asetDibeliBulanIni += normalized.amount;
+            else if (normalized.type === 'operasional') {
+                var category = k.kategori || 'Operasional';
+                bebanPerKategori[category] = (bebanPerKategori[category] || 0) + normalized.amount;
+            }
+        });
         var totalBebanBulan = finance.sales.outputTax + hppBulan + bebanOperasional + gajiBulan + thrBulan;
         var labaRugi = finance.netProfit;
 

@@ -37,6 +37,13 @@ assert.equal(purchaseNew.paidFromCash,true);
 const purchaseOld=engine.normalizePurchase({tanggal:'2020-03-02',totalHarga:222,metodePembayaran:'kredit',items:[{jumlah:2,hargaBeli:111,isPPN:true}]});
 assert.equal(purchaseOld.inputTax,22);
 assert.equal(purchaseOld.paidFromCash,false);
+assert.equal(purchaseOld.paidAmount,0);
+const paidBankPurchase=engine.normalizePurchase({tanggal:'2026-12-02',totalHarga:500,metodePembayaran:'transfer',statusPelunasan:'lunas'});
+assert.equal(paidBankPurchase.paidAmount,500);
+assert.equal(paidBankPurchase.paidAccount,'bank');
+const partialPurchase=engine.normalizePurchase({tanggal:'2026-12-02',totalHarga:500,metodePembayaran:'tunai',statusPelunasan:'sebagian'});
+assert.equal(partialPurchase.paidAmount,0);
+assert.match(partialPurchase.warnings.join(' '),/Nominal pembayaran sebagian/);
 assert.equal(engine.normalizePayroll({bulan:'2026-12',totalGaji:900,potKasbon:80,potWisata:20}).grossExpense,1000);
 assert.equal(engine.normalizePayroll({bulan:'2026-12',grossPayroll:1200,netPay:1000}).grossExpense,1200);
 const summary=engine.summarizeSales([{tanggal:'2026-12-01',tipe:'resep_apotek',totalAkhir:222,items:[{jumlah:2,hargaJual:111,hargaBeli:55,isPPN:false}],tindakanItems:[]}]);
@@ -49,5 +56,37 @@ assert.deepEqual(unknown.balances,{cash:null,qris:null,bank:null});
 assert.equal(engine.calculate({opening:engine.openingFromActualSaldoAwal({kasUtama:10,rekeningBank:20}),sourcesComplete:true}).verified,false);
 assert.equal(engine.paymentAccount('QRIS'),'qris');
 assert.equal(engine.paymentAccount('not-mapped'),null);
+const classified=engine.summarizeFinancial({
+ sales:[{tanggal:'2026-12-10',tipe:'resep_klinik',totalAkhir:1110,totalPPN:110,metodeBayar:'qris',items:[{qty:1,hargaJual:1110,hargaBeli:555,isPPN:true}],tindakanItems:[{hargaJual:100,modal:20}]}],
+ expenses:[
+  {tanggal:'2026-12-10',jumlah:100,status:'approved',kategori:'Operasional',akunKas:'tunai'},
+  {tanggal:'2026-12-10',jumlah:60,status:'approved',kategori:'Hutang Usaha',akunKas:'bank'},
+  {tanggal:'2026-12-10',jumlah:200,status:'approved',tipeArusKas:'gaji_payroll',akunKas:'tunai'},
+  {tanggal:'2026-12-10',jumlah:50,status:'approved',tipeArusKas:'thr_payroll',akunKas:'tunai'},
+  {tanggal:'2026-12-10',jumlah:300,status:'approved',akunDebit:'1-2100',akunKas:'bank'}
+ ],
+ purchases:[{tanggal:'2026-12-10',totalHarga:1110,totalPPN:110,metodePembayaran:'tunai',statusPelunasan:'lunas',items:[{qty:1,hargaBeli:1110,isPPN:true}]}],
+ payroll:[{tanggalBayar:'2026-12-10',bulan:'2026-12',grossPayroll:200,netPay:200}],
+ otherIncome:[{tanggal:'2026-12-10',jumlah:500}],startDate:'2026-12-01',endDate:'2026-12-31'
+});
+assert.equal(classified.sales.revenueGross,1110);
+assert.equal(classified.sales.hpp,500);
+assert.equal(classified.sales.outputTax,110);
+assert.equal(classified.expenses.operating,100);
+assert.equal(classified.expenses.debtPayments,60);
+assert.equal(classified.expenses.assetPurchases,300);
+assert.equal(classified.purchases.cash,1110);
+assert.equal(classified.purchases.paid,1110);
+assert.equal(classified.netProfit,680);
+assert.equal(classified.cashFlow,-210);
+const historical=engine.calculate({
+ opening:{cash:1000,qris:200,bank:5000,effectiveDate:'2026-12-01'},
+ income:[{tanggal:'2026-12-04',jumlah:100,metodeBayar:'tunai'},{tanggal:'2026-12-06',jumlah:999,metodeBayar:'tunai'}],
+ expenses:[{tanggal:'2026-12-05',jumlah:50,status:'approved',akunKas:'tunai'}],
+ transfers:[{tanggal:'2026-12-05',nominal:75,dariId:'cash',keId:'bank'}],
+ endDate:'2026-12-05',sourcesComplete:true
+});
+assert.deepEqual(historical.balances,{cash:975,qris:200,bank:5075});
+assert.equal(historical.asOf,'2026-12-05');
 console.log('finance engine: all synthetic assertions passed');
 

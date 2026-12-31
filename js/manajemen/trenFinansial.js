@@ -9,6 +9,7 @@ window.AppManajemenTrenFinansial = {
     dataTransaksi: [],
     dataKasKeluar: [],
     dataPendapatanLain: [], // INTEGRASI: pendapatan non-operasional dari modul Pendapatan Lain
+    dataPayroll: [],
     processedData: {}, // Year -> Month (1-12) -> { omzet, hpp, beban, laba }
     chartContainerId: 'tren-financial-chart',
 
@@ -89,8 +90,9 @@ window.AppManajemenTrenFinansial = {
         var pKasKeluar = db.collection('kasKeluar').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         // INTEGRASI: pendapatan non-operasional (modul Pendapatan Lain - sewa, bunga bank, komisi, dll)
         var pPendapatanLain = db.collection('pendapatanLain').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
+        var pPayroll = db.collection('payrollHistory').where('bulan', '>=', prevYear + '-01').where('bulan', '<=', targetYear + '-12').get();
 
-        Promise.all([pTrx, pKasKeluar, pPendapatanLain]).then(function(results) {
+        Promise.all([pTrx, pKasKeluar, pPendapatanLain, pPayroll]).then(function(results) {
             self.dataTransaksi = [];
             results[0].forEach(function(doc) {
                 var d = doc.data();
@@ -114,6 +116,8 @@ window.AppManajemenTrenFinansial = {
                 d.id = doc.id;
                 self.dataPendapatanLain.push(d);
             });
+            self.dataPayroll = [];
+            results[3].forEach(function(doc) { self.dataPayroll.push(doc.data()); });
 
             self.processFinancialData();
             self.renderDashboard();
@@ -133,50 +137,26 @@ window.AppManajemenTrenFinansial = {
         self.processedData[targetYear] = self.initYearMonths();
         self.processedData[prevYear] = self.initYearMonths();
 
-        // 1. Process Transaksi (Omzet & HPP)
-        self.dataTransaksi.forEach(function(t) {
-            var tgl = t.tanggal || '';
-            var yr = parseInt(tgl.substring(0, 4), 10);
-            var mt = parseInt(tgl.substring(5, 7), 10);
-
-            if (self.processedData[yr] && self.processedData[yr][mt]) {
-                var omzet = t.totalAkhir || 0;
-                var hpp = t.items ? t.items.reduce(function(sum, i) {
-                    return sum + ((i.jumlah || 0) * (i.hargaBeli || i.hpp || 0));
-                }, 0) : 0;
-
-                self.processedData[yr][mt].omzet += omzet;
-                self.processedData[yr][mt].hpp += hpp;
-            }
-        });
-
-        // 2. Process Kas Keluar (Operational Expenses)
-        self.dataKasKeluar.forEach(function(k) {
-            var tgl = k.tanggal || '';
-            var yr = parseInt(tgl.substring(0, 4), 10);
-            var mt = parseInt(tgl.substring(5, 7), 10);
-
-            if (self.processedData[yr] && self.processedData[yr][mt]) {
-                self.processedData[yr][mt].beban += (k.jumlah || 0);
-            }
-        });
-
-        // 3. INTEGRASI: Process Pendapatan Lain (Non-Operasional - sewa, bunga bank, komisi, dll)
-        self.dataPendapatanLain.forEach(function(p) {
-            var tgl = p.tanggal || '';
-            var yr = parseInt(tgl.substring(0, 4), 10);
-            var mt = parseInt(tgl.substring(5, 7), 10);
-
-            if (self.processedData[yr] && self.processedData[yr][mt]) {
-                self.processedData[yr][mt].pendapatanLain += (p.jumlah || 0);
-            }
-        });
-
-        // 4. Hitung Laba Bersih untuk setiap bulan
         [prevYear, targetYear].forEach(function(yr) {
             for (var m = 1; m <= 12; m++) {
                 var item = self.processedData[yr][m];
-                item.laba = item.omzet + item.pendapatanLain - item.hpp - item.beban;
+                var month = String(m).padStart(2, '0');
+                var startDate = yr + '-' + month + '-01';
+                var endDate = yr + '-' + month + '-' + String(new Date(yr, m, 0).getDate()).padStart(2, '0');
+                var finance = MesinKeuangan.summarizeFinancial({
+                    sales: self.dataTransaksi,
+                    expenses: self.dataKasKeluar,
+                    payroll: self.dataPayroll,
+                    otherIncome: self.dataPendapatanLain,
+                    startDate: startDate,
+                    endDate: endDate,
+                    sourcesComplete: false
+                });
+                item.omzet = finance.sales.revenueGross;
+                item.hpp = finance.sales.hpp + finance.sales.actionCost;
+                item.pendapatanLain = finance.otherIncome;
+                item.beban = finance.expenses.operating + finance.payroll.expense + finance.payroll.thrExpense;
+                item.laba = finance.netProfit;
             }
         });
     },

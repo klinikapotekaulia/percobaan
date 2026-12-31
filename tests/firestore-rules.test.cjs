@@ -10,6 +10,7 @@ const {
   getDoc,
   getDocs,
   limit,
+  query,
   serverTimestamp,
   setDoc,
   updateDoc,
@@ -77,7 +78,7 @@ async function main() {
 }
 
 function getDocsQuery(db) {
-  return limit(collection(db, 'users'), 1);
+  return query(collection(db, 'users'), limit(1));
 }
 
 main().catch(function(err) {

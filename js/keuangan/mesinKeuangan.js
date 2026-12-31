@@ -158,9 +158,10 @@
     var type = row.tipeArusKas;
     if (!type) {
       var category = String(row.kategori || '').toLowerCase();
-      type = category === 'hutang usaha' ? 'pelunasan_hutang'
+      type = ['1-1500', '1-2100', '1-2200'].indexOf(String(row.akunDebit || '')) >= 0 ? 'asset_purchase'
+        : (category === 'hutang usaha' ? 'pelunasan_hutang'
         : (category === 'gaji' ? 'gaji_payroll'
-          : (category.indexOf('thr') >= 0 ? 'thr_payroll' : 'operasional'));
+          : (category.indexOf('thr') >= 0 ? 'thr_payroll' : 'operasional')));
     }
     var source = row.akunKas || row.akunDebit || row.metodeBayar || row.metodePembayaran || row.sumberDana;
     return {
@@ -196,6 +197,10 @@
     }
     var payment = paymentAccount(row.metodePembayaran || row.metodeBayar);
     var status = String(row.statusPelunasan || row.status || '').toLowerCase();
+    var unpaid = ['ditolak', 'belum_lunas', 'belum', 'menunggu_approve', 'kredit'].indexOf(status) >= 0 || payment === null;
+    var paidAmountKnown = ['jumlahDibayar', 'totalDibayar', 'nominalDibayar'].some(function (key) { return hasValue(row, key); });
+    var paidAmount = unpaid ? 0 : (paidAmountKnown ? firstAmount(row, ['jumlahDibayar', 'totalDibayar', 'nominalDibayar']) : (status === 'sebagian' ? 0 : firstAmount(row, ['totalHarga', 'nominal'])));
+    if (status === 'sebagian' && !paidAmountKnown) warnings.push('Nominal pembayaran sebagian pembelian historis tidak tersedia.');
     return {
       date: dateKey(row.tanggal || row.createdAt),
       amount: firstAmount(row, ['totalHarga', 'nominal']),
@@ -205,7 +210,9 @@
       inputTax: inputTax,
       taxKnown: taxKnown,
       payment: payment,
-      paidFromCash: payment === 'cash' && status !== 'ditolak' && status !== 'belum_lunas' && status !== 'belum',
+      paidFromCash: payment === 'cash' && paidAmount > 0,
+      paidAmount: paidAmount,
+      paidAccount: paidAmount > 0 ? payment : null,
       liabilityStatus: status,
       warnings: warnings
     };
@@ -262,29 +269,31 @@
     var otherIncome = safeArray(input.otherIncome).reduce(function (sum, row) {
       return sum + ((!input.startDate && !input.endDate || inRange(row.tanggal || row.createdAt, input.startDate, input.endDate)) ? firstAmount(row, ['jumlah', 'nominal', 'totalAkhir']) : 0);
     }, 0);
-    var operationalExpense = 0, debtPayments = 0, payrollCash = 0, thrCash = 0;
+    var operationalExpense = 0, debtPayments = 0, payrollCash = 0, thrCash = 0, assetPurchases = 0;
     expenses.forEach(function (row) {
       if (row.type === 'pelunasan_hutang') debtPayments += row.amount;
       else if (row.type === 'gaji_payroll') payrollCash += row.amount;
       else if (row.type === 'thr_payroll' || row.type === 'thr_payroll_dana_thr') thrCash += row.amount;
+      else if (row.type === 'asset_purchase') assetPurchases += row.amount;
       else operationalExpense += row.amount;
     });
     var payrollExpense = payroll.reduce(function (sum, row) { return sum + row.grossExpense; }, 0);
     var thrExpense = safeArray(input.payroll).reduce(function (sum, row) { return sum + firstAmount(row, ['thrBulanIni']); }, 0);
     var purchaseRows = purchases.reduce(function (sum, row) { return sum + row.amount; }, 0);
     var cashPurchases = purchases.filter(function (row) { return row.paidFromCash; }).reduce(function (sum, row) { return sum + row.amount; }, 0);
+    var paidPurchases = purchases.reduce(function (sum, row) { return sum + row.paidAmount; }, 0);
     var grossProfit = sales.revenueNet - sales.hpp - sales.actionCost;
     var warnings = sales.warnings.concat(purchases.reduce(function (list, row) { return list.concat(row.warnings); }, []), payroll.filter(function (row) { return row.warning; }).map(function (row) { return row.warning; }));
     safeArray(input.missingSources).forEach(function (source) { warnings.push('Sumber belum tersedia dalam cakupan: ' + source + '.'); });
     return {
       sales: sales,
-      purchases: { total: purchaseRows, cash: cashPurchases, inputTax: purchases.reduce(function (sum, row) { return sum + row.inputTax; }, 0), taxVerified: purchases.every(function (row) { return row.taxKnown; }) },
-      expenses: { operating: operationalExpense, debtPayments: debtPayments, payrollCash: payrollCash, thrCash: thrCash },
+      purchases: { total: purchaseRows, paid: paidPurchases, cash: cashPurchases, inputTax: purchases.reduce(function (sum, row) { return sum + row.inputTax; }, 0), taxVerified: purchases.every(function (row) { return row.taxKnown; }) },
+      expenses: { operating: operationalExpense, debtPayments: debtPayments, payrollCash: payrollCash, thrCash: thrCash, assetPurchases: assetPurchases },
       payroll: { expense: payrollExpense, cashRecordedInKasKeluar: payrollCash, thrExpense: thrExpense, verified: payroll.every(function (row) { return row.grossKnown; }) },
       otherIncome: otherIncome,
       grossProfit: grossProfit,
       netProfit: grossProfit - operationalExpense - payrollExpense - thrExpense + otherIncome,
-      cashFlow: sales.receipts.cash + sales.receipts.qris + sales.receipts.bank + otherIncome - cashPurchases - operationalExpense - debtPayments - payrollCash - thrCash,
+      cashFlow: sales.receipts.cash + sales.receipts.qris + sales.receipts.bank + otherIncome - paidPurchases - operationalExpense - debtPayments - payrollCash - thrCash - assetPurchases,
       verified: input.sourcesComplete === true && warnings.length === 0 && sales.verifiedHpp && sales.verifiedTax && purchases.every(function (row) { return row.taxKnown; }) && payroll.every(function (row) { return row.grossKnown; }),
       warnings: warnings
     };

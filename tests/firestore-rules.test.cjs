@@ -110,6 +110,7 @@ async function main() {
     };
     await assertSucceeds(getDoc(doc(finance, 'saldoAwal/saldo-legacy')));
     await assertSucceeds(setDoc(doc(finance, 'saldoAwal/pembukaan-v2'), openingRecord));
+    await assertFails(setDoc(doc(finance, 'saldoAwal/pembukaan-duplikat'), openingRecord));
     await assertFails(updateDoc(doc(finance, 'saldoAwal/pembukaan-v2'), { kas: 999 }));
     await assertFails(deleteDoc(doc(finance, 'saldoAwal/pembukaan-v2')));
 

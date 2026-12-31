@@ -145,7 +145,7 @@ const afterCutoff=engine.calculateLedgerBalances({
  income:[{tanggal:'2026-12-05',jumlah:999,akunTujuanId:'bca-01'}],
  endDate:'2026-12-04',sourcesComplete:true
 });
-assert.equal(afterCutoff.balances.bca-01,4000);
+assert.equal(afterCutoff.balances['bca-01'],4000);
 
 console.log('finance engine: all synthetic assertions passed');
 

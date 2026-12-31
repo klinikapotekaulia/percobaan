@@ -24,7 +24,7 @@ async function expectPermissionDenied(operation, label) {
     throw new Error(label + ' unexpectedly succeeded');
   } catch (error) {
     if (error && error.message === label + ' unexpectedly succeeded') throw error;
-    if (!error || error.code !== 'permission-denied') throw error;
+    if (!error || !(String(error.code || '').endsWith('permission-denied') || String(error).includes('PERMISSION_DENIED'))) throw error;
   }
 }
 

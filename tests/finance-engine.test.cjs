@@ -143,6 +143,26 @@ const accountLedger=engine.calculateLedgerBalances({
 assert.equal(accountLedger.verified,true);
 assert.deepEqual(accountLedger.balances,{cash:1000,qris:550,'bca-01':4200,'mandiri-02':1300});
 assert.equal(accountLedger.total,7050);
+
+const singleBank = engine.calculateLedgerBalances({
+ opening:openingValid.record,accounts:[{id:'bca-01',tipe:'bank',aktif:true},{id:'mandiri-02',tipe:'bank',aktif:false}],
+ income:[{tanggal:'2026-12-02',jumlah:100,metodeBayar:'transfer'}],
+ endDate:'2026-12-02',sourcesComplete:true
+});
+assert.equal(singleBank.verified,true);
+assert.equal(singleBank.balances['bca-01'],4100);
+const ambiguousBank = engine.calculateLedgerBalances({
+ opening:openingValid.record,accounts:[{id:'bca-01',tipe:'bank',aktif:true},{id:'mandiri-02',tipe:'bank',aktif:true}],
+ income:[{tanggal:'2026-12-02',jumlah:100,metodeBayar:'transfer'}],
+ endDate:'2026-12-02',sourcesComplete:true
+});
+assert.equal(ambiguousBank.verified,false);
+assert.match(ambiguousBank.warnings.join(' '),/tidak dapat dipetakan/);
+const beforeOpening = engine.calculateLedgerBalances({
+ opening:openingValid.record,endDate:'2026-11-30',sourcesComplete:true
+});
+assert.equal(beforeOpening.verified,false);
+
 const afterCutoff=engine.calculateLedgerBalances({
  opening:openingValid.record,
  income:[{tanggal:'2026-12-05',jumlah:999,akunTujuanId:'bca-01'}],

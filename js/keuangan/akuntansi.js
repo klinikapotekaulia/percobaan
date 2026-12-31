@@ -971,39 +971,109 @@ window.AppKeuanganAkuntansi = {
         });
     },
 
-    // ========== TAB 7: SALDO AWAL ==========
-    // Legacy form is intentionally read-only: it overwrote records by month and
-    // had no effective date or per-account/QRIS mapping. Do not accept new writes
-    // until the guided book-opening flow and its ledger contract are implemented.
+    // ========== TAB 7: PEMBUKAAN BUKU ==========
     renderSaldoAwal: function() {
         var container = document.getElementById('akuntansi-content');
-        var recordedOpening = this.dataSaldoAwal.find(function(row) {
-            return row && (row.kasUtama !== undefined || row.rekeningBank !== undefined);
+        var self = this;
+        container.innerHTML = '<div class="p-6 text-sm text-slate-500">Memuat rekening untuk pembukaan buku...</div>';
+        db.collection('rekeningSaldo').get().then(function(snapshot) {
+            var accounts = snapshot.docs.map(function(doc) { return Object.assign({id:doc.id}, doc.data() || {}); })
+                .filter(function(account) { return account.id !== 'kas' && account.aktif !== false && account.tipe === 'bank'; });
+            accounts.sort(function(a,b) { return String(a.nama || '').localeCompare(String(b.nama || ''), 'id'); });
+            self._renderOpeningBookForm(container, accounts);
+        }).catch(function(error) {
+            container.innerHTML = '<div class="rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-900"><strong>Daftar rekening belum dapat dibaca.</strong><p class="mt-1">Pembukaan buku belum dapat dilanjutkan karena rincian rekening bank tidak berhasil dimuat. Tidak ada data yang diubah.</p><p class="text-xs mt-2">' + Utils.escapeHtml(error.message || 'Akses rekening ditolak') + '</p></div>';
         });
-        var html = '<div class="bg-white dark:bg-slate-800 rounded-xl border p-6 max-w-3xl mx-auto space-y-4">';
-        html += '<div><h3 class="font-bold text-lg">Pembukaan Buku — Persiapan</h3>';
-        html += '<p class="text-sm text-slate-500 mt-1">Saldo awal akan dicatat melalui proses pembukaan buku dengan tanggal efektif, saldo kas, QRIS, setiap rekening bank, dan saldo akun neraca.</p></div>';
-        html += '<div class="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">';
-        html += '<div class="font-semibold">Input saldo awal sementara dinonaktifkan untuk melindungi data.</div>';
-        html += '<p class="mt-1">Formulir lama menyimpan saldo berdasarkan periode bulanan, tidak memiliki tanggal efektif, tidak memisahkan QRIS dan setiap rekening, serta dapat menghapus lalu menimpa catatan periode yang sama. Karena itu formulir lama tidak boleh dipakai untuk pembukaan buku.</p></div>';
-        if (recordedOpening) {
-            html += '<div class="rounded-lg border p-4 text-sm">';
-            html += '<div class="font-semibold">Catatan saldo awal lama (hanya dibaca)</div>';
-            html += '<div class="mt-2">Kas utama: <strong>' + Utils.formatRupiah(recordedOpening.kasUtama || 0) + '</strong></div>';
-            html += '<div>Rekening bank: <strong>' + Utils.formatRupiah(recordedOpening.rekeningBank || 0) + '</strong></div>';
-            html += '<p class="text-xs text-slate-500 mt-2">Tanggal efektif, saldo QRIS, dan rincian tiap rekening belum tersedia. Catatan ini tidak digunakan untuk menghitung saldo aktual/historis.</p></div>';
-        } else {
-            html += '<p class="text-sm text-slate-500">Belum ditemukan catatan saldo awal dengan skema lama.</p>';
+    },
+
+    _renderOpeningBookForm: function(container, accounts) {
+        var self = this;
+        var existing = this.dataSaldoAwal.find(function(row) { return row && row.schemaVersion === 2 && row.jenis === 'pembukaan_buku'; });
+        var html = '<div class="bg-white dark:bg-slate-800 rounded-xl border p-5 md:p-6 max-w-4xl mx-auto space-y-5">';
+        html += '<div><h3 class="font-bold text-lg">Pembukaan Buku — Saldo Awal</h3><p class="text-sm text-slate-500 mt-1">Catat posisi keuangan setelah pembukuan lama ditutup. Tanggal efektif menjadi batas awal perhitungan saldo historis.</p></div>';
+        if (existing) {
+            html += '<div class="rounded-lg border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-900"><strong>Pembukaan buku sudah tercatat.</strong><p class="mt-1">Tanggal efektif: ' + Utils.escapeHtml(existing.tanggalEfektif || '-') + '. Catatan ini bersifat tetap dan tidak dapat ditimpa. Untuk koreksi, buat jurnal penyesuaian yang dapat diaudit.</p></div>';
+            html += '</div>'; container.innerHTML = html; return;
         }
-        html += '<div class="text-xs text-slate-500">Tidak ada data yang dihapus atau diubah. Setelah proses pembukaan buku baru tersedia, saldo akan dimasukkan satu kali dengan jejak audit dan validasi keseimbangan.</div>';
-        html += '</div>';
+        html += '<div class="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900"><strong>Petunjuk pengisian</strong><ul class="list-disc pl-5 mt-2 space-y-1"><li>Isi tanggal efektif sesuai tanggal mulai buku baru.</li><li>Isi kas, QRIS, dan setiap rekening bank berdasarkan hasil hitung fisik/rekonsiliasi.</li><li>Isi saldo akun neraca lainnya pada sisi debit atau kredit.</li><li>Total debit wajib sama dengan total kredit; akun kas dan bank/QRIS wajib cocok dengan rincian sumber dana.</li><li>Jangan mengisi perkiraan. Jika belum menutup buku lama, jangan simpan dahulu.</li></ul></div>';
+        html += '<form id="form-opening-book" class="space-y-5">';
+        html += '<div><label class="block text-sm font-semibold mb-1">Tanggal efektif pembukaan buku</label><input id="ob-date" type="date" required class="w-full max-w-xs px-3 py-2 border rounded-lg dark:bg-slate-700"></div>';
+        html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-3"><div><label class="block text-sm font-semibold mb-1">Saldo kas tunai (Rp)</label><input id="ob-cash" type="number" min="0" step="1" required value="0" class="w-full px-3 py-2 border rounded-lg text-right dark:bg-slate-700"></div><div><label class="block text-sm font-semibold mb-1">Saldo QRIS (Rp)</label><input id="ob-qris" type="number" min="0" step="1" required value="0" class="w-full px-3 py-2 border rounded-lg text-right dark:bg-slate-700"></div></div>';
+        html += '<div><h4 class="font-semibold mb-2">Saldo setiap rekening bank</h4>';
+        if (!accounts.length) html += '<p class="text-sm text-rose-600">Belum ada rekening bank aktif. Tambahkan rekening terlebih dahulu.</p>';
+        accounts.forEach(function(account) {
+            html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-2 items-center border-b py-2"><div><div class="text-sm font-medium">' + Utils.escapeHtml(account.nama || account.bank || account.id) + '</div><div class="text-xs text-slate-500">' + Utils.escapeHtml(account.bank || 'Rekening bank') + ' · ' + Utils.escapeHtml(account.id) + '</div></div><input type="number" min="0" step="1" required value="0" data-ob-bank="' + Utils.escapeHtml(account.id) + '" class="w-full px-3 py-2 border rounded-lg text-right dark:bg-slate-700" aria-label="Saldo ' + Utils.escapeHtml(account.nama || account.id) + '"></div>';
+        });
+        html += '</div><div><h4 class="font-semibold mb-1">Saldo akun neraca lainnya</h4><p class="text-xs text-slate-500 mb-2">Kas (1-1100) dan Bank/QRIS (1-1200) akan diisi otomatis dari rincian di atas.</p>';
+        Object.keys(this.COA).forEach(function(code) {
+            var account = self.COA[code];
+            if (['1-1100','1-1200','3-9000'].includes(code) || !['Aset','Kewajiban','Ekuitas'].includes(account.kategori)) return;
+            html += '<div class="grid grid-cols-1 md:grid-cols-3 gap-2 items-center border-b py-2"><div class="text-sm"><span class="font-mono text-xs text-slate-500">' + code + '</span> ' + Utils.escapeHtml(account.nama) + '</div><input type="number" min="0" step="1" value="0" data-ob-debit="' + code + '" placeholder="Debit" class="px-3 py-2 border rounded-lg text-right dark:bg-slate-700"><input type="number" min="0" step="1" value="0" data-ob-credit="' + code + '" placeholder="Kredit" class="px-3 py-2 border rounded-lg text-right dark:bg-slate-700"></div>';
+        });
+        html += '</div><div id="ob-errors" class="hidden rounded-lg border border-rose-300 bg-rose-50 p-3 text-sm text-rose-800"></div>';
+        html += '<label class="flex items-start gap-2 text-sm"><input id="ob-confirm" type="checkbox" required class="mt-1"><span>Saya sudah menutup buku lama, memeriksa saldo fisik dan rekening, serta memastikan tanggal efektif dan angka yang dimasukkan benar.</span></label>';
+        html += '<button type="submit" class="w-full rounded-lg bg-primary-600 text-white font-semibold py-3">Validasi dan Simpan Pembukaan Buku</button></form>';
+        html += '<p class="text-xs text-slate-500">Penyimpanan menggunakan satu dokumen tetap yang tidak dapat ditimpa atau dihapus melalui formulir ini. Tidak ada saldo yang diisi otomatis dari data lama.</p></div>';
         container.innerHTML = html;
+        document.getElementById('form-opening-book').addEventListener('submit', function(event) {
+            event.preventDefault();
+            self._saveOpeningBook(accounts);
+        });
+    },
+
+    _saveOpeningBook: function(accounts) {
+        var self = this;
+        var coaBalances = {};
+        Object.keys(this.COA).forEach(function(code) {
+            var debitInput = document.querySelector('[data-ob-debit="' + code + '"]');
+            var creditInput = document.querySelector('[data-ob-credit="' + code + '"]');
+            if (debitInput || creditInput) {
+                coaBalances[code] = {
+                    debit: debitInput ? Number(debitInput.value || 0) : 0,
+                    credit: creditInput ? Number(creditInput.value || 0) : 0
+                };
+            }
+        });
+        var bankAccounts = accounts.map(function(account) {
+            var input = document.querySelector('[data-ob-bank="' + account.id.replace(/"/g, '\\"') + '"]');
+            return {id:account.id, amount:input ? Number(input.value || 0) : NaN};
+        });
+        var cash = Number(document.getElementById('ob-cash').value);
+        var qris = Number(document.getElementById('ob-qris').value);
+        coaBalances['1-1100'] = {debit:cash,credit:0};
+        coaBalances['1-1200'] = {debit:qris + bankAccounts.reduce(function(sum,row){return sum + (Number.isFinite(row.amount) ? row.amount : 0);},0),credit:0};
+        var result = MesinKeuangan.createOpeningBook({
+            effectiveDate:document.getElementById('ob-date').value,
+            cash:cash,qris:qris,bankAccounts:bankAccounts,coaBalances:coaBalances
+        });
+        var errors = document.getElementById('ob-errors');
+        if (!result.valid) {
+            errors.classList.remove('hidden');
+            errors.innerHTML = '<strong>Periksa kembali:</strong><ul class="list-disc pl-5 mt-1">' + result.errors.map(function(message){return '<li>' + Utils.escapeHtml(message) + '</li>';}).join('') + '</ul>';
+            return;
+        }
+        if (!document.getElementById('ob-confirm').checked) return;
+        var ref = db.collection('saldoAwal').doc('pembukaan-buku-v2');
+        db.runTransaction(function(transaction) {
+            return transaction.get(ref).then(function(snapshot) {
+                if (snapshot.exists) throw new Error('Pembukaan buku sudah pernah disimpan. Dokumen lama tidak ditimpa.');
+                var record = Object.assign({}, result.record, {
+                    createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+                    createdBy:firebase.auth().currentUser ? firebase.auth().currentUser.uid : null
+                });
+                delete record.createdAtClient;
+                transaction.set(ref, record);
+            });
+        }).then(function() {
+            Utils.toast('Pembukaan buku berhasil disimpan dan dikunci.', 'success');
+            self.init();
+        }).catch(function(error) {
+            Utils.toast('Pembukaan buku tidak tersimpan: ' + error.message, 'error');
+        });
     },
 
     simpanSaldoAwal: function() {
-        if (window.Utils && Utils.toast) {
-            Utils.toast('Input saldo awal lama dinonaktifkan demi keamanan. Gunakan proses Pembukaan Buku setelah tersedia.', 'warning');
-        }
+        Utils.toast('Gunakan formulir Pembukaan Buku yang tervalidasi.', 'warning');
         return Promise.resolve(false);
     },
 

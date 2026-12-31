@@ -190,13 +190,10 @@ window.AppKeuanganLaporanKeuangan = {
         var rekapDokter = {};
         var totalLabaObat = 0, totalPembulatan = 0, totalTuslahKlinik = 0, totalTuslahApotek = 0, totalNilaiRacik = 0, jmlResepLuar = 0;
 
-        // this.dataTransaksi sudah difilter ke bulan berjalan (lihat init()), jadi tidak perlu
-        // filter tanggal lagi di sini seperti di payroll.js punya (yang jendelanya per-karyawan).
         this.dataTransaksi.forEach(function(t) {
-            var omzetObat = t.items ? t.items.reduce(function(s, i) { return s + (i.jumlah * i.hargaJual); }, 0) : 0;
-            var hppObat = t.items ? t.items.reduce(function(s, i) { var gross = i.jumlah * (i.hargaBeli || 0); var ppn = i.isPPN ? Math.round(gross - (gross / 1.11)) : 0; return s + (gross - ppn); }, 0) : 0;
-            totalLabaObat += (omzetObat - hppObat);
-            totalPembulatan += (t.pembulatan || 0);
+            var sale = MesinKeuangan.normalizeSale(t);
+            totalLabaObat += sale.itemsRevenue - sale.outputTax - sale.hpp;
+            totalPembulatan += sale.rounding;
 
             if (t.racikanItems && t.racikanItems.length > 0) {
                 totalNilaiRacik += (t.racikanItems.length * nilaiRacikConfig);
@@ -357,53 +354,20 @@ window.AppKeuanganLaporanKeuangan = {
         var totalPPNKeluaran = 0;
 
         this.dataTransaksi.forEach(function(t) {
-            var omzetObat = t.items ? t.items.reduce(function(s, i) { return s + (i.jumlah * i.hargaJual); }, 0) : 0;
-            var hppObat = t.items ? t.items.reduce(function(s, i) { var gross = i.jumlah * (i.hargaBeli || 0); var ppn = i.isPPN ? Math.round(gross - (gross / 1.11)) : 0; return s + (gross - ppn); }, 0) : 0;
-            // FIX (AKURASI LABA KOTOR): "modal" tindakan (biaya bahan/reagen/strip per
-            // tindakan -- field yang sama yang dipakai Master Tindakan untuk hitung
-            // "Tuslah" & dipakai payroll.js/_hitungRekapBulanIniUntukPayroll untuk bagi
-            // hasil staf) sebelumnya TIDAK PERNAH dikurangkan dari Laba Kotor di sini --
-            // seluruh hargaJual tindakan dianggap laba 100%. Sekarang dihitung sebagai
-            // biaya tersendiri (terpisah dari "Modal Obat (HPP)" supaya labelnya tetap
-            // akurat), sehingga Laba Kotor & Laba Bersih tidak lagi digelembungkan.
-            var modalTindakan = t.tindakanItems ? t.tindakanItems.reduce(function(s, ti) { return s + (ti.modal || 0); }, 0) : 0;
-
-            // FIX (AKURASI OMZET): sebelumnya totalOmzet & totalLabaKotor TIDAK menyertakan
-            // `pembulatan` (pembulatan ke atas ke kelipatan Rp1.000 saat checkout -- lihat
-            // apotek/transaksi.js), padahal `cashMasuk+transferMasuk+qrisMasuk` di bawah
-            // sudah memakai totalAkhir (yang SUDAH termasuk pembulatan). Akibatnya "Total
-            // Omzet" & "Kas Masuk" pada laporan yang SAMA tidak akan pernah pas satu sama
-            // lain -- selisihnya sebesar total pembulatan periode berjalan. Sekarang
-            // pembulatan disertakan supaya kedua angka konsisten & sama-sama merefleksikan
-            // uang yang sungguh diterima dari pasien/pelanggan.
-            totalOmzet += omzetObat + (t.totalRacik || 0) + (t.totalTindakan || 0) + (t.jasaResep || 0) + (t.pembulatan || 0);
-            totalHPP += hppObat;
-            totalModalTindakan += modalTindakan;
-            totalTindakan += (t.totalTindakan || 0);
-            totalRacik += (t.totalRacik || 0);
-            totalJasaResep += (t.jasaResep || 0);
-            totalPembulatan += (t.pembulatan || 0);
-
-            // PPN keluaran harus dihitung sebelum laba kotor agar PPN tidak menjadi pendapatan.
-            var ppn = 0;
-            if (t.totalPPN !== undefined) {
-                ppn = parseFloat(t.totalPPN) || 0;
-            } else if (t.items) {
-                t.items.forEach(function(item) {
-                    if (item.isPPN !== false) {
-                        var sub = item.jumlah * item.hargaJual;
-                        ppn += Math.round(sub - (sub / 1.11));
-                    }
-                });
-            }
-            totalPPNKeluaran += ppn;
-
-            totalLabaKotor += (omzetObat - ppn - hppObat) + (t.totalRacik || 0) + (t.totalTindakan || 0) - modalTindakan + (t.jasaResep || 0) + (t.pembulatan || 0);
-            totalPendapatanNet += (omzetObat + (t.totalRacik || 0) + (t.totalTindakan || 0) + (t.jasaResep || 0) + (t.pembulatan || 0)) - ppn;
-
-            if (t.metodeBayar === 'cash') cashMasuk += t.totalAkhir || 0;
-            else if (t.metodeBayar === 'transfer') transferMasuk += t.totalAkhir || 0;
-            else if (t.metodeBayar === 'qris') qrisMasuk += t.totalAkhir || 0;
+            var sale = MesinKeuangan.normalizeSale(t);
+            totalOmzet += sale.revenueGross;
+            totalPendapatanNet += sale.revenueNet;
+            totalHPP += sale.hpp;
+            totalModalTindakan += sale.actionCost;
+            totalTindakan += t.totalTindakan || 0;
+            totalRacik += t.totalRacik || 0;
+            totalJasaResep += t.jasaResep || 0;
+            totalPembulatan += sale.rounding;
+            totalPPNKeluaran += sale.outputTax;
+            totalLabaKotor += sale.grossProfit;
+            if (sale.payment === 'cash') cashMasuk += sale.revenueGross;
+            else if (sale.payment === 'bank') transferMasuk += sale.revenueGross;
+            else if (sale.payment === 'qris') qrisMasuk += sale.revenueGross;
         });
 
         // 2. KALKULASI PENGELUARAN
@@ -444,20 +408,7 @@ window.AppKeuanganLaporanKeuangan = {
             if (b.metodePembayaran === 'tunai') totalBeliTunai += valBeli;
             else totalBeliKredit += valBeli;
 
-            // Hitung atau ambil PPN Masukan
-            var ppn = 0;
-            if (b.totalPPN !== undefined) {
-                ppn = b.totalPPN;
-            } else if (b.items) {
-                b.items.forEach(function(item) {
-                    if (item.isPPN !== false) {
-                        var qty = item.qty || item.jumlah || 0;
-                        var sub = qty * (item.hargaBeli || 0);
-                        ppn += Math.round(sub - (sub / 1.11));
-                    }
-                });
-            }
-            totalPPNMasukan += ppn;
+            totalPPNMasukan += MesinKeuangan.normalizePurchase(b).inputTax;
         });
 
         // FITUR BARU: Beban Payroll (Gaji + Tunjangan). Sebelumnya laporan ini SAMA SEKALI tidak
@@ -465,11 +416,7 @@ window.AppKeuanganLaporanKeuangan = {
         var totalGajiPokok = 0, totalTunjanganJasa = 0, totalTHRTerbentuk = 0;
         this.dataPayroll.forEach(function(g) {
             var gp = g.gajiPokok || 0;
-            // payrollHistory baru menyimpan grossPayroll. Data lama direkonstruksi
-            // dari net pay + potongan agar histori tetap dapat diaudit tanpa migrasi.
-            var gross = g.grossPayroll !== undefined
-                ? g.grossPayroll
-                : (g.totalGaji || 0) + (g.potKasbon || 0) + (g.potWisata || 0);
+            var gross = MesinKeuangan.normalizePayroll(g).grossExpense;
             totalGajiPokok += gp;
             totalTunjanganJasa += Math.max(0, gross - gp);
             totalTHRTerbentuk += g.thrBulanIni || 0;
@@ -504,11 +451,7 @@ window.AppKeuanganLaporanKeuangan = {
         // FITUR BARU: perbandingan omzet dengan bulan sebelumnya (pertumbuhan)
         var omzetBulanLalu = 0;
         this.dataTransaksiPrev.forEach(function(t) {
-            var omzetObat = t.items ? t.items.reduce(function(s, i) { return s + (i.jumlah * i.hargaJual); }, 0) : 0;
-            // FIX (AKURASI OMZET): sertakan pembulatan juga di sini supaya perbandingan
-            // pertumbuhan omzet (bulan ini vs bulan lalu) memakai basis yang sama persis
-            // dengan totalOmzet di atas -- bukan basis yang berbeda.
-            omzetBulanLalu += omzetObat + (t.totalRacik || 0) + (t.totalTindakan || 0) + (t.jasaResep || 0) + (t.pembulatan || 0);
+            omzetBulanLalu += MesinKeuangan.normalizeSale(t).revenueGross;
         });
         var pertumbuhanOmzet = omzetBulanLalu > 0 ? ((totalOmzet - omzetBulanLalu) / omzetBulanLalu) * 100 : null;
 
@@ -891,3 +834,4 @@ window.AppKeuanganLaporanKeuangan = {
         Utils.toast('Laporan berhasil diexport ke Excel!', 'success');
     }
 }
+

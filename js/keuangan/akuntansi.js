@@ -1083,16 +1083,26 @@ window.AppKeuanganAkuntansi = {
         var saldos = {};
         for (var key in this.COA) saldos[key] = { debit: 0, kredit: 0 };
 
-        // 1. Init dengan Saldo Awal
-        this.dataSaldoAwal.forEach(function(sa) {
-            if (saldos[sa.akunId]) {
-                if (sa.tipe === 'debit') saldos[sa.akunId].debit += sa.nominal;
-                else saldos[sa.akunId].kredit += sa.nominal;
-            }
+        // 1. Saldo pembukaan buku versi 2: satu catatan immutable dengan tanggal efektif.
+        var opening = this.dataSaldoAwal.find(function(sa) {
+            return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted';
         });
+        var openingDate = opening ? MesinKeuangan.dateKey(opening.tanggalEfektif) : null;
+        var monthEnd = this.currentMonth + '-31';
+        if (opening && openingDate && openingDate <= monthEnd) {
+            Object.keys(opening.coaBalances || {}).forEach(function(code) {
+                if (!saldos[code]) return;
+                var row = opening.coaBalances[code] || {};
+                saldos[code].debit += Number(row.debit) || 0;
+                saldos[code].kredit += Number(row.credit) || 0;
+            });
+        }
 
-        // 2. Tambahkan dengan Jurnal
+        // 2. Data saldo awal legacy hanya ditampilkan; tidak dicampur dengan opening book baru.
+        // 3. Tambahkan jurnal setelah tanggal efektif pembukaan buku agar tidak menghitung
+        //    transaksi sebelum tanggal pembukaan dua kali.
         this.dataJurnal.forEach(function(j) {
+            if (openingDate && MesinKeuangan.dateKey(j.tanggal) && MesinKeuangan.dateKey(j.tanggal) < openingDate) return;
             if (j.akunDebit && saldos[j.akunDebit]) saldos[j.akunDebit].debit += (j.debit || 0);
             if (j.akunKredit && saldos[j.akunKredit]) saldos[j.akunKredit].kredit += (j.kredit || 0);
         });

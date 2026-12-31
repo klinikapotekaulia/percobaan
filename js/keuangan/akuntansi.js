@@ -1034,8 +1034,9 @@ window.AppKeuanganAkuntansi = {
                 };
             }
         });
+        var bankInputs = Array.prototype.slice.call(document.querySelectorAll('[data-ob-bank]'));
         var bankAccounts = accounts.map(function(account) {
-            var input = document.querySelector('[data-ob-bank="' + account.id.replace(/"/g, '\\"') + '"]');
+            var input = bankInputs.find(function(node) { return node.getAttribute('data-ob-bank') === account.id; });
             return {id:account.id, amount:input ? Number(input.value || 0) : NaN};
         });
         var cash = Number(document.getElementById('ob-cash').value);

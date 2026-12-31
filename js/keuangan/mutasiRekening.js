@@ -24,6 +24,7 @@ window.AppKeuanganMutasiRekening = {
     _transferIn: 0,
     cashBreakdown: null,
     balanceSummary: { verified: false, reason: 'Saldo menunggu rekonsiliasi sumber dan tanggal saldo awal.' },
+    historicalBalanceSummary: { verified: false, reason: 'Saldo historis belum direkonsiliasi.' },
 
     render: function () {
         var role = window.currentRole || '';
@@ -109,45 +110,79 @@ window.AppKeuanganMutasiRekening = {
 
     _recalculateCash: function () {
         var self = this;
+        function safeRead(promise) {
+            return promise.then(function(snapshot) { return { snapshot:snapshot, ok:true }; })
+                .catch(function(error) { console.warn('Sumber saldo tidak dapat dibaca:', error.message || error); return { snapshot:null, ok:false }; });
+        }
         Promise.all([
-            db.collection('transaksi').get(),
-            db.collection('kasKeluar').where('status', '==', 'approved').get(),
-            db.collection('pendapatanLain').get().catch(function () { return []; }),
-            db.collection('saldoAwal').get().catch(function () { return []; }),
-            db.collection('pembelian').get().catch(function () { return []; })
+            safeRead(db.collection('transaksi').get()),
+            safeRead(db.collection('kasKeluar').where('status', '==', 'approved').get()),
+            safeRead(db.collection('pendapatanLain').get()),
+            safeRead(db.collection('saldoAwal').get()),
+            safeRead(db.collection('pembelian').get()),
+            safeRead(db.collection('kasMasuk').get())
         ]).then(function (r) {
-            var income = r[0].docs ? r[0].docs.map(function(doc) { return doc.data() || {}; }) : [];
-            var expenses = r[1].docs ? r[1].docs.map(function(doc) { return doc.data() || {}; }) : [];
-            if (r[2].docs) r[2].docs.forEach(function(doc) { income.push(doc.data() || {}); });
-            if (r[4].docs) r[4].docs.forEach(function(doc) {
-                var purchase = MesinKeuangan.normalizePurchase(doc.data() || {});
-                if (purchase.paidAmount > 0 && purchase.paidAccount) expenses.push({ tanggal: purchase.date, jumlah: purchase.paidAmount, status: 'approved', akunKas: purchase.paidAccount });
+            function rows(index) {
+                var snap = r[index].snapshot;
+                return snap && snap.docs ? snap.docs.map(function(doc) { return doc.data() || {}; }) : [];
+            }
+            var income = rows(0).concat(rows(2), rows(5));
+            var expenses = rows(1);
+            rows(4).forEach(function(raw) {
+                var purchase = MesinKeuangan.normalizePurchase(raw);
+                if (purchase.paidAmount > 0 && purchase.paidAccount) {
+                    expenses.push({ tanggal:purchase.date, jumlah:purchase.paidAmount, status:'approved', akunSumberId:raw.akunSumberId || raw.rekeningId || purchase.paidAccount });
+                }
             });
             var opening = null;
-            if (r[3].docs) r[3].docs.some(function(doc) {
-                var raw = doc.data() || {};
-                if (raw.kasUtama !== undefined || raw.rekeningBank !== undefined) {
-                    opening = MesinKeuangan.openingFromActualSaldoAwal(raw);
-                    return true;
-                }
-                return false;
-            });
-            self.balanceSummary = MesinKeuangan.calculateBalances({
-                opening: opening || {},
-                income: income,
-                expenses: expenses,
-                transfers: self.mutations,
-                accounts: self.accounts,
-                sourcesComplete: false,
-                reason: 'Saldo belum terverifikasi: tanggal saldo awal tidak tercatat, saldo QRIS awal tidak tersedia, dan sumber penerimaan/pemetaan pembayaran historis belum lengkap.'
-            });
+            var saldoSnap = r[3].snapshot;
+            if (saldoSnap && saldoSnap.docs) {
+                saldoSnap.docs.some(function(doc) {
+                    var raw = doc.data() || {};
+                    if (raw.schemaVersion === 2 && raw.jenis === 'pembukaan_buku' && raw.status === 'posted') {
+                        opening = raw;
+                        return true;
+                    }
+                    return false;
+                });
+            }
+            var sourcesComplete = r.every(function(item) { return item.ok; }) && !!opening;
+            var reason = !opening
+                ? 'Saldo belum terverifikasi: pembukaan buku bertanggal efektif belum dicatat.'
+                : (!sourcesComplete
+                    ? 'Saldo belum terverifikasi: satu atau lebih sumber arus kas tidak dapat dibaca.'
+                    : 'Saldo belum terverifikasi: ada transaksi yang belum dapat dipetakan ke kas, QRIS, atau rekening tertentu.');
+            function monthEnd(month) {
+                var parts = String(month || '').split('-');
+                if (parts.length !== 2) return null;
+                var last = new Date(Number(parts[0]), Number(parts[1]), 0).getDate();
+                return parts[0] + '-' + parts[1] + '-' + String(last).padStart(2, '0');
+            }
+            var today = MesinKeuangan.dateKey(new Date());
+            var selectedEnd = monthEnd(self.filterBulan) || today;
+            var args = {
+                opening:opening || {},
+                income:income,
+                expenses:expenses,
+                transfers:self.mutations,
+                accounts:self.accounts,
+                sourcesComplete:sourcesComplete,
+                reason:reason
+            };
+            self.balanceSummary = MesinKeuangan.calculateLedgerBalances(Object.assign({}, args, {endDate:today}));
+            self.historicalBalanceSummary = MesinKeuangan.calculateLedgerBalances(Object.assign({}, args, {endDate:selectedEnd}));
             self.cashBase = 0;
             self.qrisBase = 0;
             self.transferBelumDialokasikan = 0;
             self._transferIn = 0;
             self.cashBreakdown = null;
             self.renderAccounts();
-        }).catch(function(err){console.warn('Gagal menghitung saldo aktual:',err);self.cashBase=0;self.qrisBase=0;});
+        }).catch(function(err) {
+            console.warn('Gagal menghitung saldo aktual:',err);
+            self.balanceSummary = {verified:false,reason:'Gagal menghitung saldo: ' + (err.message || 'kesalahan sumber data')};
+            self.historicalBalanceSummary = {verified:false,reason:self.balanceSummary.reason};
+            self.renderAccounts();
+        });
     },
 
     _time: function (value) {

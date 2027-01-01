@@ -267,5 +267,21 @@ assert.equal(linkedDebtCashFlow.expenses.debtPayments,1000);
 assert.equal(linkedDebtCashFlow.cashOutflow,1000);
 assert.equal(linkedDebtCashFlow.cashFlow,-1000);
 
+
+const returnReceiptDedupe = engine.summarizeFinancial({
+ sales:[],expenses:[],purchases:[],payroll:[],
+ otherIncome:[{id:'income-record-1',tanggal:'2026-12-20',jumlah:100}],
+ cashIncome:[
+  {tanggal:'2026-12-20',jumlah:100,referenceId:'income-record-1',jenisArusKas:'pendapatan_lain'},
+  {tanggal:'2026-12-20',jumlah:50,referenceId:'retur-123',jenisArusKas:'retur_supplier'},
+  {tanggal:'2026-12-20',jumlah:50,referenceId:'retur-123',jenisArusKas:'retur_supplier'}
+ ],
+ startDate:'2026-12-01',endDate:'2026-12-31'
+});
+assert.equal(returnReceiptDedupe.otherIncome,100);
+assert.equal(returnReceiptDedupe.cashIncome,50);
+assert.equal(returnReceiptDedupe.cashIncomeForProfit,0);
+assert.equal(returnReceiptDedupe.cashInflow,150);
+
 console.log('finance engine: all synthetic assertions passed');
 

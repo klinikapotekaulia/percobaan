@@ -75,10 +75,10 @@ window.AppKeuanganDashboardKeuangan = {
 
         var pTrx = db.collection('transaksi').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         var pKasKeluarBulan = db.collection('kasKeluar').where('status', '==', 'approved').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
-        var pKasKeluarSemua = db.collection('kasKeluar').where('status', '==', 'approved').orderBy('tanggal', 'desc').limit(500).get();
+        var pKasKeluarSemua = db.collection('kasKeluar').where('status', '==', 'approved').where('tanggal', '>=', '2027-01-01').where('tanggal', '<=', endDate).get();
         var pKasKeluarPending = db.collection('kasKeluar').where('status', '==', 'pending').get();
         var pBeliStok = db.collection('pembelian').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
-        var pBeliSemua = db.collection('pembelian').get();
+        var pBeliSemua = db.collection('pembelian').where('tanggal', '>=', '2027-01-01').where('tanggal', '<=', endDate).get();
         var pGaji = db.collection('payrollHistory').where('bulan', '==', bulan).get();
         var pPiutang = db.collection('piutangKaryawan').get();
         // INTEGRASI: pendapatan non-operasional (modul Pendapatan Lain - sewa, bunga bank, komisi, dll)

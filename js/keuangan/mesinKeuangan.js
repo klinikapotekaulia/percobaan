@@ -661,7 +661,8 @@
   root.MesinKeuangan = Object.freeze({
     amount: amount,
     dateKey: dateKey,
-    inRange: inRange,\n    periodEndDate: periodEndDate,
+    inRange: inRange,
+    periodEndDate: periodEndDate,
     paymentAccount: paymentAccount,
     normalizeSale: normalizeSale,
     summarizeSales: summarizeSales,

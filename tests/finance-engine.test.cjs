@@ -79,7 +79,8 @@ const classified=engine.summarizeFinancial({
  payroll:[{tanggalBayar:'2026-12-10',bulan:'2026-12',grossPayroll:200,netPay:200}],
  otherIncome:[{tanggal:'2026-12-10',jumlah:500}],cashIncome:[
   {tanggal:'2026-12-10',jumlah:30,jenisArusKas:'retur_supplier'},
-  {tanggal:'2026-12-10',jumlah:40,jenisArusKas:'pendapatan_lain'}
+  {tanggal:'2026-12-10',jumlah:40,jenisArusKas:'pendapatan_lain'},
+  {tanggal:'2026-12-10',jumlah:100,status:'pending',jenisArusKas:'pendapatan_lain'}
  ],startDate:'2026-12-01',endDate:'2026-12-31'
 });
 assert.equal(classified.sales.revenueGross,1110);

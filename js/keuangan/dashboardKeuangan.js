@@ -298,6 +298,19 @@ window.AppKeuanganDashboardKeuangan = {
         r.beliSemua.forEach(function(b) {
             if (b.statusPelunasan === 'menunggu_approve') hutangMenunggu += (b.totalHarga || b.nominal || 0);
         });
+        // Sebelum dokumen pembukaan v2 tersedia, pertahankan ringkasan lama agar
+        // dashboard tidak menampilkan nol seolah-olah saldo utang sudah terverifikasi.
+        if (!openingBook) {
+            hutangCount = 0;
+            hutangBelumLunas = 0;
+            r.beliSemua.forEach(function(b) {
+                var val = b.totalHarga || b.nominal || 0;
+                if (b.statusPelunasan !== 'lunas' && b.statusPelunasan !== 'ditolak' && b.statusPelunasan !== 'menunggu_approve') {
+                    hutangBelumLunas += val;
+                    hutangCount++;
+                }
+            });
+        }
 
         // Piutang karyawan
         var piutangBelumLunas = 0, piutangCount = 0;

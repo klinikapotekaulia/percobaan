@@ -94,7 +94,7 @@ service cloud.firestore {
       allow get: if isSignedIn() && (request.auth.uid == uid || isAdminKeuanganPSA());
       allow list: if isAdminKeuanganPSA();
       allow create: if hasRole(['admin', 'keuangan']) && validManagedUser(request.resource.data);
-      allow update: if hasRole(['admin', 'keuangan']) && validUser(request.resource.data)
+      allow update: if hasRole(['admin', 'keuangan']) && validManagedUser(request.resource.data, resource.data.role)
                     && request.resource.data.createdAt == resource.data.createdAt;
       allow update: if isSignedIn() && request.auth.uid == uid
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastActive']);

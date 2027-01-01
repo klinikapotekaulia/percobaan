@@ -85,7 +85,10 @@ window.AppKeuanganDashboardKeuangan = {
         var pPendapatanLain = db.collection('pendapatanLain').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         var pKasMasuk = db.collection('kasMasuk').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         var pSaldoAwal = db.collection('saldoAwal').get();
-        var pReturHutang = db.collection('retur').where('status', '==', 'dikonfirmasi').where('tanggal', '>=', '2027-01-01').where('tanggal', '<=', endDate).get().catch(function() { return { docs: [] }; });
+        var pReturHutang = db.collection('retur').where('status', '==', 'dikonfirmasi').where('tanggal', '>=', '2027-01-01').where('tanggal', '<=', endDate).get().catch(function(error) {
+            console.warn('[Dashboard Keuangan] Gagal memuat data retur; laporan tetap dilanjutkan tanpa data retur:', error && (error.message || error));
+            return { docs: [] };
+        });
 
         Promise.all([pTrx, pKasKeluarBulan, pKasKeluarSemua, pKasKeluarPending, pBeliStok, pBeliSemua, pGaji, pPiutang, pPendapatanLain, pKasMasuk, pSaldoAwal, pReturHutang])
             .then(function(results) {
@@ -235,9 +238,28 @@ window.AppKeuanganDashboardKeuangan = {
     },
 
     _toArr: function(snap) {
-        var arr = [];
-        snap.forEach(function(doc) { var d = doc.data(); d.id = doc.id; arr.push(d); });
-        return arr;
+        // Mendukung QuerySnapshot Firestore dan fallback { docs: [] } saat query opsional gagal.
+        if (!snap) return [];
+        var docs = null;
+        if (typeof snap.forEach === 'function') {
+            docs = [];
+            snap.forEach(function(doc) { docs.push(doc); });
+        } else if (Array.isArray(snap.docs)) {
+            docs = snap.docs;
+        } else if (Array.isArray(snap)) {
+            docs = snap;
+        } else {
+            console.warn('[Dashboard Keuangan] Format snapshot tidak dikenali; data dikosongkan.', snap);
+            return [];
+        }
+        return docs.map(function(doc) {
+            if (doc && typeof doc.data === 'function') {
+                var data = doc.data() || {};
+                data.id = doc.id;
+                return data;
+            }
+            return doc && typeof doc === 'object' ? Object.assign({}, doc) : {};
+        });
     },
 
     // Hitung seluruh angka ringkasan dari data mentah

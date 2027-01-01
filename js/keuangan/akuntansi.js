@@ -531,8 +531,9 @@ window.AppKeuanganAkuntansi = {
                         metodePenilaian: 'Moving Average Perpetual',
                         sumber: 'Snapshot manual dari master obat oleh Keuangan/PSA',
                         items: items,
-                        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-                        updatedBy: window.currentUserName || 'Keuangan'
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        createdByUid: firebase.auth().currentUser ? firebase.auth().currentUser.uid : '',
+                        createdByNama: window.currentUserName || 'Keuangan'
                     });
                     return true;
                 });

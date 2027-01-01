@@ -213,5 +213,44 @@ const transferBankToBank = engine.normalizeTransfer({
 });
 assert.equal(transferBankToBank.fromCode,transferBankToBank.toCode);
 
+
+
+const exactAccountMapping = engine.calculateLedgerBalances({
+ opening:openingValid.record,
+ accounts:[
+  {id:'bca-01',nama:'Bank BCA',tipe:'bank',aktif:true},
+  {id:'mandiri-02',nama:'Bank Mandiri',tipe:'bank',aktif:true},
+  {id:'qris-aulia',nama:'QRIS Aulia',tipe:'qris',aktif:true}
+ ],
+ income:[
+  {id:'return-cash',tanggal:'2026-12-02',jumlah:100,akunTujuanId:'cash'},
+  {id:'qris-income',tanggal:'2026-12-02',jumlah:200,akunTujuanId:'qris-aulia'},
+  {id:'bca-income',tanggal:'2026-12-02',jumlah:300,sumberKas:'Bank BCA'}
+ ],
+ expenses:[{tanggal:'2026-12-03',jumlah:50,status:'approved',sumberKas:'Bank Mandiri'}],
+ endDate:'2026-12-03',sourcesComplete:true
+});
+assert.equal(exactAccountMapping.verified,true);
+assert.equal(exactAccountMapping.balances.cash,1100);
+assert.equal(exactAccountMapping.balances.qris,450);
+assert.equal(exactAccountMapping.balances['bca-01'],4300);
+assert.equal(exactAccountMapping.balances['mandiri-02'],1450);
+
+const purchasePayments = engine.reconcilePurchasePayments([
+ {id:'inv-full',tanggal:'2026-12-01',totalHarga:1000,metodePembayaran:'kredit',statusPelunasan:'lunas'},
+ {id:'inv-partial',tanggal:'2026-12-02',totalHarga:1000,metodePembayaran:'tunai',statusPelunasan:'lunas'},
+ {id:'inv-cash',tanggal:'2026-12-03',totalHarga:500,metodePembayaran:'tunai',statusPelunasan:'lunas'}
+],[
+ {referenceId:'inv-full',jumlah:600,status:'approved'},
+ {referenceId:'inv-full',jumlah:400,status:'approved'},
+ {referenceId:'inv-partial',jumlah:300,status:'approved'},
+ {referenceId:'inv-partial',jumlah:500,status:'pending'}
+]);
+assert.equal(purchasePayments[0].linkedPaymentAmount,1000);
+assert.equal(purchasePayments[0].unlinkedPaidAmount,0);
+assert.equal(purchasePayments[1].linkedPaymentAmount,300);
+assert.equal(purchasePayments[1].unlinkedPaidAmount,700);
+assert.equal(purchasePayments[2].unlinkedPaidAmount,500);
+
 console.log('finance engine: all synthetic assertions passed');
 

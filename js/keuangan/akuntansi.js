@@ -395,7 +395,7 @@ window.AppKeuanganAkuntansi = {
             results[3].forEach(function(doc) {
                 var g = doc.data();
                 var payrollMonth = String(g.bulan || g.periode || bulan).slice(0, 7);
-                if (!/^\\d{4}-\\d{2}$/.test(payrollMonth) || !MesinKeuangan.periodEndDate(payrollMonth)) return;
+                if (!/^\d{4}-\d{2}$/.test(payrollMonth) || !MesinKeuangan.periodEndDate(payrollMonth)) return;
                 var bucket = payrollByMonth[payrollMonth] || (payrollByMonth[payrollMonth] = {
                     gajiPokok: 0, tunjanganJasa: 0, kasPayroll: 0, potKasbon: 0, potWisata: 0, thr: 0
                 });

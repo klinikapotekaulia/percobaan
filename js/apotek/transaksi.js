@@ -286,7 +286,7 @@ window.AppApotekTransaksi = {
         var t = this.riwayatData.find(function(x) { return x.id === id; });
         if (!t) return;
         var role = window.currentRole || 'apotek';
-        var canEditDelete = (role === 'keuangan' || role === 'admin' || role === 'psa');
+        var canEditDelete = (role === 'keuangan' || role === 'psa');
 
         var itemsHtml = '';
         (t.items || []).forEach(function(it) {

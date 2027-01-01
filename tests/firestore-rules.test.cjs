@@ -116,7 +116,7 @@ async function main() {
     const finance = env.authenticatedContext('finance').firestore();
     const openingRecord = {
       schemaVersion: 2, jenis: 'pembukaan_buku', status: 'posted',
-      tanggalEfektif: '2026-01-01', kas: 100, qris: 50,
+      tanggalEfektif: '2027-01-01', kas: 100, qris: 50,
       rekeningBank: { 'rekening-demo': 200 },
       coaBalances: { '1-1100': { debit: 100, credit: 0 }, '1-1200': { debit: 250, credit: 0 }, '3-1000': { debit: 0, credit: 350 } },
       totalDebit: 350, totalKredit: 350, createdAt: now, createdBy: 'finance'
@@ -128,6 +128,9 @@ async function main() {
     await expectPermissionDenied(() => setDoc(doc(finance, 'saldoAwal/pembukaan-duplikat'), openingRecord), 'duplicate opening book');
     await assertFails(setDoc(doc(finance, 'saldoAwal/pembukaan-invalid-date'), {
       ...openingRecord, tanggalEfektif: '2026-99-99'
+    }));
+    await assertFails(setDoc(doc(finance, 'saldoAwal/pembukaan-wrong-effective-date'), {
+      ...openingRecord, tanggalEfektif: '2026-12-31'
     }));
     await assertFails(setDoc(doc(finance, 'saldoAwal/pembukaan-invalid-coa'), {
       ...openingRecord, coaBalances: { ...openingRecord.coaBalances, '9-9999': { debit: 1, credit: 0 } }

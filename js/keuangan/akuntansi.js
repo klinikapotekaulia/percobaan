@@ -762,7 +762,7 @@ window.AppKeuanganAkuntansi = {
     // ========== TAB 4: LAPORAN LABA RUGI ==========
     renderLabaRugi: function() {
         var container = document.getElementById('akuntansi-content');
-        var saldos = this.hitungSaldoAkun();
+        var saldos = this.hitungSaldoAkunPeriode();
 
         var penjNonPPN = saldos['4-1100'].kredit;
         var penjPPN = saldos['4-1200'].kredit;
@@ -1164,6 +1164,19 @@ window.AppKeuanganAkuntansi = {
         return saldos;
     },
 
+    // Laba rugi harus memakai mutasi pada bulan terpilih saja. Neraca dan
+    // neraca saldo tetap memakai saldo pembukaan + seluruh jurnal sejak cutoff.
+    hitungSaldoAkunPeriode: function() {
+        var startDate = this.currentMonth + '-01';
+        var endDate = MesinKeuangan.periodEndDate(this.currentMonth);
+        var opening = this.dataSaldoAwal.find(function(sa) {
+            return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted';
+        });
+        var openingDate = opening ? MesinKeuangan.dateKey(opening.tanggalEfektif) : null;
+        if (openingDate && openingDate > startDate) startDate = openingDate;
+        return MesinKeuangan.summarizeJournal(this.dataJurnal, this.COA, startDate, endDate);
+    },
+
     // FIX #10: Export Excel Jurnal menampilkan Tipe Jurnal
     exportJurnalExcel: function() {
         var data = [['Tanggal', 'Keterangan', 'Akun', 'Debit', 'Kredit', 'Tipe Jurnal']];
@@ -1185,7 +1198,7 @@ window.AppKeuanganAkuntansi = {
     exportPDF: function(tipe) {
         const { jsPDF } = window.jspdf;
         var doc = new jsPDF();
-        var saldos = this.hitungSaldoAkun();
+        var saldos = tipe === 'labaRugi' ? this.hitungSaldoAkunPeriode() : this.hitungSaldoAkun();
 
         if (tipe === 'labaRugi') {
             doc.text("Laporan Laba Rugi - Aulia Apotek Klinik", 105, 15, { align: 'center' });

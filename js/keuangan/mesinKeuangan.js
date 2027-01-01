@@ -546,7 +546,7 @@
     var newPurchases = 0, unlinkedPayments = 0, purchaseCount = 0;
     safeArray(input.purchases).forEach(function(row) {
       var normalized = normalizePurchase(row);
-      if (!normalized.date || !inRange(normalized.date, effectiveDate, endDate) || normalized.liabilityStatus === 'ditolak') return;
+      if (!normalized.date || !inRange(normalized.date, effectiveDate, endDate) || normalized.liabilityStatus === 'ditolak' || normalized.liabilityStatus === 'menunggu_approve') return;
       newPurchases += normalized.amount;
       purchaseCount++;
       var id = String(row.id || row.purchaseId || '');

@@ -388,38 +388,36 @@ window.AppKeuanganAkuntansi = {
                 self.dataJurnal.push({ tanggal: p.tanggal, keterangan: 'Kas Keluar', akunDebit: '', akunKredit: akunKreditKas, debit: 0, kredit: p.jumlah || 0, isManual: false, tipeJurnal: 'Otomatis' });
             });
 
-            // Jurnal Otomatis Penggajian            // Jurnal Otomatis Penggajian
-            // FIX STRUKTUR DATA: payrollHistory menyimpan SATU dokumen per karyawan per bulan
-            // (field: gajiPokok, totalGaji, dst — bukan array 'dataPenggajian'). Tanggal jurnal
-            // dipakai tanggal terakhir bulan tsb karena payrollHistory tidak menyimpan field 'tanggal'.
-            var tglPenggajian = endDate;
-            var totalGajiPokokBulan = 0, totalTunjanganJasaBulan = 0, totalKasPayrollBulan = 0, totalTHRTerbentukBulan = 0;
-            var totalPotKasbonBulan = 0, totalPotWisataBulan = 0;
+            // Jurnal payroll dikelompokkan menurut periode pada dokumen, bukan
+            // menurut bulan yang sedang dipilih. Ini mencegah payroll historis
+            // salah ditempatkan di akhir bulan laporan saat cakupan query diperluas.
+            var payrollByMonth = {};
             results[3].forEach(function(doc) {
                 var g = doc.data();
+                var payrollMonth = String(g.bulan || g.periode || bulan).slice(0, 7);
+                if (!/^\\d{4}-\\d{2}$/.test(payrollMonth) || !MesinKeuangan.periodEndDate(payrollMonth)) return;
+                var bucket = payrollByMonth[payrollMonth] || (payrollByMonth[payrollMonth] = {
+                    gajiPokok: 0, tunjanganJasa: 0, kasPayroll: 0, potKasbon: 0, potWisata: 0, thr: 0
+                });
                 var gajiPokok = g.gajiPokok || 0;
                 var normalizedPayroll = MesinKeuangan.normalizePayroll(g);
-                var netPay = normalizedPayroll.cashPaid;
-                var potKasbon = g.potKasbon || 0;
-                var potWisata = g.potWisata || 0;
-                // Beban payroll harus gross. Potongan tidak mengurangi beban:
-                // kasbon mengurangi piutang karyawan, wisata menjadi titipan/kewajiban.
-                var grossPayroll = normalizedPayroll.grossExpense;
-                var tunjanganJasa = grossPayroll - gajiPokok;
-
-                totalGajiPokokBulan += gajiPokok;
-                if (tunjanganJasa > 0) totalTunjanganJasaBulan += tunjanganJasa;
-                totalKasPayrollBulan += netPay;
-                totalPotKasbonBulan += potKasbon;
-                totalPotWisataBulan += potWisata;
-                totalTHRTerbentukBulan += g.thrBulanIni || 0;
+                bucket.gajiPokok += gajiPokok;
+                bucket.tunjanganJasa += Math.max(0, normalizedPayroll.grossExpense - gajiPokok);
+                bucket.kasPayroll += normalizedPayroll.cashPaid;
+                bucket.potKasbon += g.potKasbon || 0;
+                bucket.potWisata += g.potWisata || 0;
+                bucket.thr += g.thrBulanIni || 0;
             });
-            if (totalGajiPokokBulan > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Beban Gaji Pokok Karyawan (' + bulan + ')', akunDebit: '5-2100', akunKredit: '', debit: totalGajiPokokBulan, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
-            if (totalTunjanganJasaBulan > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Beban Tunjangan & Jasa Pembagian Hasil (' + bulan + ')', akunDebit: '5-2200', akunKredit: '', debit: totalTunjanganJasaBulan, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
-            if (totalKasPayrollBulan > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Kas Keluar Pembayaran Payroll Neto (' + bulan + ')', akunDebit: '', akunKredit: '1-1100', debit: 0, kredit: totalKasPayrollBulan, isManual: false, tipeJurnal: 'Otomatis' });
-            if (totalPotKasbonBulan > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Potongan Kasbon - Piutang Karyawan (' + bulan + ')', akunDebit: '', akunKredit: '1-1310', debit: 0, kredit: totalPotKasbonBulan, isManual: false, tipeJurnal: 'Otomatis' });
-            if (totalPotWisataBulan > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Potongan Wisata - Titipan Karyawan (' + bulan + ')', akunDebit: '', akunKredit: '2-1410', debit: 0, kredit: totalPotWisataBulan, isManual: false, tipeJurnal: 'Otomatis' });
-            if (totalTHRTerbentukBulan > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Pembentukan Kewajiban THR (' + bulan + ')', akunDebit: '5-2200', akunKredit: '2-1500', debit: totalTHRTerbentukBulan, kredit: totalTHRTerbentukBulan, isManual: false, tipeJurnal: 'Otomatis' });
+            Object.keys(payrollByMonth).sort().forEach(function(payrollMonth) {
+                var bucket = payrollByMonth[payrollMonth];
+                var tglPenggajian = MesinKeuangan.periodEndDate(payrollMonth);
+                if (bucket.gajiPokok > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Beban Gaji Pokok Karyawan (' + payrollMonth + ')', akunDebit: '5-2100', akunKredit: '', debit: bucket.gajiPokok, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
+                if (bucket.tunjanganJasa > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Beban Tunjangan & Jasa Pembagian Hasil (' + payrollMonth + ')', akunDebit: '5-2200', akunKredit: '', debit: bucket.tunjanganJasa, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
+                if (bucket.kasPayroll > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Kas Keluar Pembayaran Payroll Neto (' + payrollMonth + ')', akunDebit: '', akunKredit: '1-1100', debit: 0, kredit: bucket.kasPayroll, isManual: false, tipeJurnal: 'Otomatis' });
+                if (bucket.potKasbon > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Potongan Kasbon - Piutang Karyawan (' + payrollMonth + ')', akunDebit: '', akunKredit: '1-1310', debit: 0, kredit: bucket.potKasbon, isManual: false, tipeJurnal: 'Otomatis' });
+                if (bucket.potWisata > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Potongan Wisata - Titipan Karyawan (' + payrollMonth + ')', akunDebit: '', akunKredit: '2-1410', debit: 0, kredit: bucket.potWisata, isManual: false, tipeJurnal: 'Otomatis' });
+                if (bucket.thr > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Pembentukan Kewajiban THR (' + payrollMonth + ')', akunDebit: '5-2200', akunKredit: '2-1500', debit: bucket.thr, kredit: bucket.thr, isManual: false, tipeJurnal: 'Otomatis' });
+            });
 
             // Mutasi Dana THR: penyisihan menambah aset 1-1600, pembayaran menguranginya.
             // Penyisihan = Debit Dana THR, Kredit Kas/Bank.

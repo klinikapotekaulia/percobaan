@@ -1099,6 +1099,7 @@ window.AppApotekRetur = {
                             keterangan: 'Selisih diterima dari ' + retur.supplier + ' (retur tukar barang)',
                             jumlah: Math.abs(selisih),
                             status: 'approved',
+                            akunTujuanId: 'cash',
                             jenisArusKas: 'retur_supplier',
                             referenceId: id,
                             inputOleh: window.currentUserName || 'Admin',

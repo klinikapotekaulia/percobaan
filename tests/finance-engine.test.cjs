@@ -166,6 +166,7 @@ const openingValid = engine.createOpeningBook({
 });
 assert.equal(openingValid.valid,true);
 assert.equal(engine.createOpeningBook({effectiveDate:'2026-99-99',cash:0,qris:0,bankAccounts:[],coaBalances:{'1-1100':{debit:0},'1-1200':{debit:0}}}).valid,false);
+assert.equal(engine.createOpeningBook({effectiveDate:'2026-12-31',cash:0,qris:0,bankAccounts:[],coaBalances:{'1-1100':{debit:0},'1-1200':{debit:0}}}).valid,false);
 assert.equal(engine.createOpeningBook({effectiveDate:'2027-01-01',qris:0,bankAccounts:[],coaBalances:{'1-1100':{debit:0},'1-1200':{debit:0}}}).valid,false);
 
 assert.equal(openingValid.record.rekeningBank['bca-01'],4000);

@@ -65,3 +65,29 @@ Kode penghapusan pembelian memeriksa `kasKeluar.referenceId == purchaseId` dan m
 - Tidak boleh ada dokumen `kasKeluar` yang dihapus sebelum dipastikan bukan pembayaran faktur KEEP atau transaksi retur yang mendukung saldo supplier.
 - Semua operasi dry-run hanya membaca data dan menghasilkan laporan; tidak boleh membuat, memperbarui, atau menghapus dokumen.
 - Modul reset lama harus dinonaktifkan atau diganti dengan alur arsip terkontrol sebelum tersedia untuk operator.
+
+## Temuan jalur pelunasan supplier dan dry-run classifier
+
+### Jalur pelunasan hutang yang ditemukan
+- `js/laporan/hutang.js` memuat seluruh dokumen `pembelian` dan menampilkan faktur berdasarkan `metodePembayaran === 'kredit'` atau adanya `statusPelunasan`.
+- Pengajuan pembayaran hanya mengubah faktur menjadi `menunggu_approve` dan menyimpan pengaju, waktu pengajuan, rekening tujuan, serta catatan. Itu belum merupakan pembayaran dan belum membuat `kasKeluar`.
+- Persetujuan pembayaran saat ini melunasi seluruh `totalHarga` sekaligus: faktur diperbarui menjadi `lunas`, lalu satu dokumen `kasKeluar` dibuat dengan `status: 'approved'`, `tipeArusKas: 'pelunasan_hutang'`, `referenceId: <id faktur>`, `jumlah: totalHarga`, dan `sumberKas`/akun kas.
+- Tidak ditemukan jalur pembayaran sebagian yang resmi pada modul hutang yang diperiksa. Status `sebagian` tetap mungkin ada dari histori/import/perubahan manual; jangan mengasumsikan nominalnya.
+- Status `ditolak` hanya menandai pengajuan pembayaran ditolak. Itu bukan bukti bahwa kewajiban supplier sudah lunas atau dihapus; masuk REVIEW.
+- `js/laporan/pengeluaran.js` mengizinkan pengeditan dan penghapusan dokumen `kasKeluar`. Karena catatan pelunasan supplier berada di koleksi yang sama, integritas referensi `referenceId` perlu dicek dan tidak boleh mengandalkan status faktur saja.
+
+### Dampak retur
+- Retur barang tukar yang dikonfirmasi mengubah stok/HPP dalam transaksi Firestore yang sama.
+- Selisih positif dapat membuat pengajuan `kasKeluar` pending yang mereferensikan ID retur, atau membuat faktur kredit baru di `pembelian` dengan `sumber: 'retur_tukar_barang'` dan `returId`.
+- Pilihan potong hutang mengubah `totalHarga` faktur existing dan menambahkan `riwayatPenyesuaian`; retur dengan uang kembali dapat membuat `kasMasuk` approved dengan `referenceId` retur.
+- Dengan demikian, faktur yang memiliki `riwayatPenyesuaian`, `returId`, sumber retur, atau relasi retur langsung tidak boleh diputuskan hanya dari nominal kas keluar. Semua masuk REVIEW sampai saldo supplier diverifikasi.
+
+### Implementasi dry-run saat ini
+- Ditambahkan `js/keuangan/financeResetDryRun.js`, fungsi murni tanpa Firebase yang menerima snapshot dokumen dan mengeluarkan kategori KEEP / ARCHIVE / REVIEW beserta alasan dan jumlah per kategori.
+- Ditambahkan tes sintetis `tests/finance-reset-dry-run.test.cjs`, perintah `npm run test:reset-dry-run`, dan langkah CI khusus untuk menjalankannya.
+- Faktur belum lunas/menunggu/sebagian -> KEEP; status ditolak/tidak dikenal -> REVIEW.
+- Faktur kredit lunas hanya menjadi kandidat ARCHIVE jika bukti kas keluar approved yang terhubung ada dan jumlahnya sama persis dengan total faktur, tanpa pembayaran pending, retur, atau penyesuaian yang terdeteksi. Faktur tunai/non-kredit lunas dapat menjadi kandidat ARCHIVE bila tidak ada retur/penyesuaian yang terdeteksi.
+- Retur terkonfirmasi dan catatan kas yang terkait dengannya -> KEEP; retur belum terkonfirmasi -> REVIEW. Bukti pembayaran faktur KEEP juga KEEP. Bukti pembayaran faktur ARCHIVE dapat diarsipkan bersama faktur hanya bila approved.
+- Pengeluaran/kas masuk approved tanpa relasi yang dikenal dapat menjadi kandidat ARCHIVE; relasi asing, status pending/rejected, dan kasus ambigu masuk REVIEW.
+
+**Batas penting:** ini baru classifier atas snapshot yang diberikan, bukan pembaca Firestore, bukan backup, bukan arsip, dan bukan tombol reset. Belum ada inventaris data produksi aktual yang dijalankan dengan classifier ini. Hasilnya tidak boleh dipakai untuk menghapus dokumen. Kandidat ARCHIVE berarti pindahkan ke arsip terverifikasi pada tahap implementasi berikutnya, bukan delete.

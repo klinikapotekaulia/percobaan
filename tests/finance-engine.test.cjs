@@ -13,7 +13,7 @@ const result = engine.calculate({
  {tanggal:'2026-12-03',jumlah:700,status:'approved',akunDebit:'bank'},
  {tanggal:'2026-12-03',jumlah:300,status:'pending',akunDebit:'cash'}],
  transfers:[{tanggal:'2026-12-03',nominal:500,dariId:'cash',keId:'bank'}],
- startDate:'2026-12-01',endDate:'2026-12-03',sourcesComplete:true
+ startDate:'2026-12-01',endDate:'2027-01-03',sourcesComplete:true
 });
 assert.deepEqual(result.balances,{cash:700,qris:600,bank:5600});
 assert.equal(result.total,6900);
@@ -275,11 +275,11 @@ const exactAccountMapping = engine.calculateLedgerBalances({
   {id:'qris-aulia',nama:'QRIS Aulia',tipe:'qris',aktif:true}
  ],
  income:[
-  {id:'return-cash',tanggal:'2026-12-02',jumlah:100,akunTujuanId:'cash'},
-  {id:'qris-income',tanggal:'2026-12-02',jumlah:200,akunTujuanId:'qris-aulia'},
-  {id:'bca-income',tanggal:'2026-12-02',jumlah:300,sumberKas:'Bank BCA'}
+  {id:'return-cash',tanggal:'2027-01-02',jumlah:100,akunTujuanId:'cash'},
+  {id:'qris-income',tanggal:'2027-01-02',jumlah:200,akunTujuanId:'qris-aulia'},
+  {id:'bca-income',tanggal:'2027-01-02',jumlah:300,sumberKas:'Bank BCA'}
  ],
- expenses:[{tanggal:'2026-12-03',jumlah:50,status:'approved',sumberKas:'Bank Mandiri'}],
+ expenses:[{tanggal:'2027-01-03',jumlah:50,status:'approved',sumberKas:'Bank Mandiri'}],
  endDate:'2026-12-03',sourcesComplete:true
 });
 assert.equal(exactAccountMapping.verified,true);

@@ -35,6 +35,20 @@
     var key = dateKey(value);
     return !!key && (!startDate || key >= startDate) && (!endDate || key <= endDate);
   }
+  // Ringkas jurnal hanya untuk satu periode laporan. Saldo pembukaan tidak
+  // dimasukkan ke laba rugi; fungsi ini hanya menjumlahkan mutasi jurnal periode.
+  function summarizeJournal(rows, chart, startDate, endDate) {
+    var balances = {};
+    Object.keys(chart || {}).forEach(function (code) {
+      balances[code] = { debit: 0, kredit: 0 };
+    });
+    safeArray(rows).forEach(function (row) {
+      if (!inRange(row && row.tanggal, startDate, endDate)) return;
+      if (row.akunDebit && balances[row.akunDebit]) balances[row.akunDebit].debit += amount(row.debit);
+      if (row.akunKredit && balances[row.akunKredit]) balances[row.akunKredit].kredit += amount(row.kredit);
+    });
+    return balances;
+  }
   function paymentAccount(value) {
     var method = String(value || '').trim().toLowerCase();
     if (['cash', 'tunai', 'kontan', 'kas', '1-1100'].includes(method)) return 'cash';
@@ -662,6 +676,7 @@
     amount: amount,
     dateKey: dateKey,
     inRange: inRange,
+    summarizeJournal: summarizeJournal,
     periodEndDate: periodEndDate,
     paymentAccount: paymentAccount,
     normalizeSale: normalizeSale,

@@ -29,6 +29,29 @@ assert.equal(engine.periodEndDate('2026-02'),'2026-02-28');
 assert.equal(engine.periodEndDate('2024-02'),'2024-02-29');
 assert.equal(engine.periodEndDate('2026-13'),null);
 assert.equal(engine.periodEndDate('not-a-month'),null);
+
+const supplierLiability = engine.calculateSupplierLiability({
+ opening:{
+  tanggalEfektif:'2027-01-01',
+  coaBalances:{'2-1100':{debit:0,credit:1000}}
+ },
+ purchases:[
+  {id:'old-invoice',tanggal:'2026-12-20',totalHarga:500,statusPelunasan:'belum_lunas'},
+  {id:'new-invoice',tanggal:'2027-01-05',totalHarga:800,statusPelunasan:'belum_lunas'},
+  {id:'new-paid',tanggal:'2027-01-10',totalHarga:300,statusPelunasan:'lunas'}
+ ],
+ payments:[
+  {tanggal:'2027-01-12',jumlah:200,status:'approved',kategori:'Hutang Usaha',referenceId:'old-invoice'},
+  {tanggal:'2027-01-15',jumlah:300,status:'approved',kategori:'Hutang Usaha',referenceId:'new-invoice'}
+ ],
+ endDate:'2027-01-31'
+});
+assert.equal(supplierLiability.openingBalance,1000);
+assert.equal(supplierLiability.newPurchases,1100);
+assert.equal(supplierLiability.payments,500);
+assert.equal(supplierLiability.unlinkedPayments,300);
+assert.equal(supplierLiability.balance,1300);
+
 const journalPeriod = engine.summarizeJournal([
  {tanggal:'2026-12-31',akunKredit:'4-1100',kredit:900},
  {tanggal:'2027-01-01',akunKredit:'4-1100',kredit:100},

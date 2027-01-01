@@ -151,27 +151,38 @@ window.AppKeuanganDashboardKeuangan = {
                     row.jenis === 'pembukaan_buku' && row.status === 'posted';
             }) || null;
 
-            // Hindari menghitung dua kali pembayaran pembelian yang sudah memiliki
-            // kasKeluar tertaut ke ID faktur pembelian.
-            var linkedPurchaseIds = {};
-            kasKeluar.forEach(function(row) {
-                if (row.referenceId) linkedPurchaseIds[String(row.referenceId)] = true;
-            });
+            // Kas keluar tertaut adalah bukti arus kas aktual. Kurangi nominalnya dari
+            // nilai pembayaran faktur; jangan menghilangkan seluruh faktur hanya karena
+            // satu kasKeluar ditemukan (faktur dapat dibayar bertahap).
             var expenses = kasKeluar.slice();
-            purchases.forEach(function(row) {
-                if (linkedPurchaseIds[String(row.id)]) return;
-                var purchase = MesinKeuangan.normalizePurchase(row);
-                if (purchase.paidAmount > 0 && purchase.paidAccount) {
-                    expenses.push({
-                        tanggal: purchase.date,
-                        jumlah: purchase.paidAmount,
-                        status: 'approved',
-                        akunSumberId: row.akunSumberId || row.rekeningId || purchase.paidAccount
-                    });
-                }
+            var purchaseReconciliation = MesinKeuangan.reconcilePurchasePayments(purchases, kasKeluar);
+            purchaseReconciliation.forEach(function(payment) {
+                if (payment.unlinkedPaidAmount <= 0) return;
+                expenses.push({
+                    tanggal: payment.date,
+                    jumlah: payment.unlinkedPaidAmount,
+                    status: 'approved',
+                    akunSumberId: payment.accountId || null,
+                    referenceId: payment.purchaseId || null,
+                    sumberRekonsiliasi: 'sisa_pembayaran_faktur'
+                });
             });
 
-            var income = sales.concat(otherIncome, kasMasuk);
+            // kasMasuk dari retur supplier adalah arus kas, bukan pendapatan usaha.
+            // Hindari duplikasi jika sebuah kas masuk juga direferensikan oleh sumber income lain.
+            var knownIncomeIds = {};
+            sales.concat(otherIncome).forEach(function(row) {
+                if (row.id) knownIncomeIds[String(row.id)] = true;
+            });
+            var seenCashReceipts = {};
+            var approvedCashReceipts = kasMasuk.filter(function(row) {
+                if (row.status && row.status !== 'approved') return false;
+                var reference = row.referenceId ? String(row.referenceId) : '';
+                if (reference && (knownIncomeIds[reference] || seenCashReceipts[reference])) return false;
+                if (reference) seenCashReceipts[reference] = true;
+                return true;
+            });
+            var income = sales.concat(otherIncome, approvedCashReceipts);
             var sourcesComplete = results.every(function(item) { return item.ok; }) && !!opening;
             var reason = !opening
                 ? 'Saldo belum terverifikasi: pembukaan buku bertanggal efektif belum tersedia.'

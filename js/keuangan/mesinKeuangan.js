@@ -358,10 +358,13 @@
       return sum + ((!input.startDate && !input.endDate || inRange(row.tanggal || row.createdAt, input.startDate, input.endDate)) ? firstAmount(row, ['jumlah', 'nominal', 'totalAkhir']) : 0);
     }, 0);
     var cashIncome = safeArray(input.cashIncome).reduce(function (sum, row) {
-      return sum + ((!input.startDate && !input.endDate || inRange(row.tanggal || row.createdAt, input.startDate, input.endDate)) ? firstAmount(row, ['jumlah', 'nominal', 'totalAkhir']) : 0);
+      var approved = !row.status || String(row.status).toLowerCase() === 'approved';
+      var inPeriod = !input.startDate && !input.endDate || inRange(row.tanggal || row.createdAt, input.startDate, input.endDate);
+      return sum + (approved && inPeriod ? firstAmount(row, ['jumlah', 'nominal', 'totalAkhir']) : 0);
     }, 0);
     var cashIncomeForProfit = safeArray(input.cashIncome).reduce(function (sum, row) {
-      var included = row.jenisArusKas !== 'retur_supplier' && (!input.startDate && !input.endDate || inRange(row.tanggal || row.createdAt, input.startDate, input.endDate));
+      var approved = !row.status || String(row.status).toLowerCase() === 'approved';
+      var included = approved && row.jenisArusKas !== 'retur_supplier' && (!input.startDate && !input.endDate || inRange(row.tanggal || row.createdAt, input.startDate, input.endDate));
       return sum + (included ? firstAmount(row, ['jumlah', 'nominal', 'totalAkhir']) : 0);
     }, 0);
     var operationalExpense = 0, debtPayments = 0, payrollCash = 0, thrCash = 0, assetPurchases = 0;

@@ -119,7 +119,7 @@ window.AppKeuanganAkuntansi = {
         // agar ikut dijurnal otomatis ke akun 4-1500 Pendapatan Lain-lain, bukan hanya tersimpan
         // di halamannya sendiri.
         var pPendapatanLain = db.collection('pendapatanLain').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
-        var pMutasi = db.collection('mutasiRekening').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function() { return []; });
+        var pMutasi = db.collection('mutasiSaldo').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function() { return []; });
         var pTHRPenyisihan = db.collection('thrPenyisihan').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function() { return []; });
         var pTHRPembayaran = db.collection('thrPembayaranHistory').where('createdAt', '>=', firebase.firestore.Timestamp.fromDate(new Date(startDate + 'T00:00:00'))).where('createdAt', '<=', firebase.firestore.Timestamp.fromDate(new Date(endDate + 'T23:59:59'))).get().catch(function() { return []; });
         var pStockOpname = db.collection('stockOpnameHistory').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function() { return []; });
@@ -468,18 +468,12 @@ window.AppKeuanganAkuntansi = {
             if (results[7] && results[7].forEach) {
                 results[7].forEach(function(doc) {
                     var m = doc.data();
-                    var nominal = m.jumlah || 0;
-                    if (nominal <= 0) return;
+                    var transfer = MesinKeuangan.normalizeTransfer(m);
+                    if (transfer.amount <= 0 || !transfer.date || transfer.fromCode === transfer.toCode) return;
 
-                    var dari = (m.dariAkun || '').toLowerCase();
-                    var ke = (m.keAkun || '').toLowerCase();
-
-                    var akunDebit = (ke.indexOf('kas') !== -1 && ke.indexOf('bank') === -1) ? '1-1100' : '1-1200';
-                    var akunKredit = (dari.indexOf('kas') !== -1 && dari.indexOf('bank') === -1) ? '1-1100' : '1-1200';
-
-                    var ket = 'Mutasi: ' + (m.dariAkun || 'Kas/Bank') + ' -> ' + (m.keAkun || 'Kas/Bank') + (m.keterangan ? ' (' + m.keterangan + ')' : '');
-                    self.dataJurnal.push({ tanggal: m.tanggal, keterangan: ket, akunDebit: akunDebit, akunKredit: '', debit: nominal, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
-                    self.dataJurnal.push({ tanggal: m.tanggal, keterangan: ket, akunDebit: '', akunKredit: akunKredit, debit: 0, kredit: nominal, isManual: false, tipeJurnal: 'Otomatis' });
+                    var ket = 'Mutasi: ' + transfer.fromName + ' -> ' + transfer.toName + (m.keterangan ? ' (' + m.keterangan + ')' : '');
+                    self.dataJurnal.push({ tanggal: transfer.date, keterangan: ket, akunDebit: transfer.toCode, akunKredit: '', debit: transfer.amount, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
+                    self.dataJurnal.push({ tanggal: transfer.date, keterangan: ket, akunDebit: '', akunKredit: transfer.fromCode, debit: 0, kredit: transfer.amount, isManual: false, tipeJurnal: 'Otomatis' });
                 });
             }
 

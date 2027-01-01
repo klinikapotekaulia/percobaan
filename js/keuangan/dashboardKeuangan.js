@@ -83,8 +83,9 @@ window.AppKeuanganDashboardKeuangan = {
         var pPiutang = db.collection('piutangKaryawan').get();
         // INTEGRASI: pendapatan non-operasional (modul Pendapatan Lain - sewa, bunga bank, komisi, dll)
         var pPendapatanLain = db.collection('pendapatanLain').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
+        var pKasMasuk = db.collection('kasMasuk').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
 
-        Promise.all([pTrx, pKasKeluarBulan, pKasKeluarSemua, pKasKeluarPending, pBeliStok, pBeliSemua, pGaji, pPiutang, pPendapatanLain])
+        Promise.all([pTrx, pKasKeluarBulan, pKasKeluarSemua, pKasKeluarPending, pBeliStok, pBeliSemua, pGaji, pPiutang, pPendapatanLain, pKasMasuk])
             .then(function(results) {
                 self.raw = {
                     trx: self._toArr(results[0]),
@@ -96,6 +97,7 @@ window.AppKeuanganDashboardKeuangan = {
                     gaji: self._toArr(results[6]),
                     piutang: self._toArr(results[7]),
                     pendapatanLain: self._toArr(results[8]),
+                    kasMasuk: self._toArr(results[9]),
                     startDate: startDate,
                     endDate: endDate,
                     bulan: bulan
@@ -245,6 +247,7 @@ window.AppKeuanganDashboardKeuangan = {
             purchases: r.beliBulan,
             payroll: r.gaji,
             otherIncome: r.pendapatanLain,
+            cashIncome: r.kasMasuk,
             startDate: r.startDate,
             endDate: r.endDate,
             missingSources: ['kasMasuk', 'retur', 'saldo awal efektif'],
@@ -331,6 +334,7 @@ window.AppKeuanganDashboardKeuangan = {
                 expenses: r.kasKeluarBulan,
                 purchases: r.beliBulan,
                 otherIncome: r.pendapatanLain,
+                cashIncome: r.kasMasuk,
                 startDate: date,
                 endDate: date
             });

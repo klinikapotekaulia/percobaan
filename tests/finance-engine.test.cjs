@@ -214,8 +214,8 @@ assert.equal(beforeOpening.verified,false);
 
 const afterCutoff=engine.calculateLedgerBalances({
  opening:openingValid.record,
- income:[{tanggal:'2026-12-05',jumlah:999,akunTujuanId:'bca-01'}],
- endDate:'2026-12-04',sourcesComplete:true
+ income:[{tanggal:'2027-01-05',jumlah:999,akunTujuanId:'bca-01'}],
+ endDate:'2027-01-04',sourcesComplete:true
 });
 assert.equal(afterCutoff.balances['bca-01'],4000);
 

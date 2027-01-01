@@ -210,7 +210,7 @@
     var payment = paymentAccount(row.metodePembayaran || row.metodeBayar);
     var paymentMethod = String(row.metodePembayaran || row.metodeBayar || '').trim().toLowerCase();
     var status = String(row.statusPelunasan || row.status || '').toLowerCase();
-    var unpaid = ['belum_lunas', 'belum', 'menunggu_approve', 'kredit'].indexOf(status) >= 0 || payment === null || status === 'ditolak';
+    var unpaid = status !== 'lunas' && (['belum_lunas', 'belum', 'menunggu_approve', 'kredit'].indexOf(status) >= 0 || payment === null || status === 'ditolak');
     var paidAmountKnown = ['jumlahDibayar', 'totalDibayar', 'nominalDibayar'].some(function (key) { return hasValue(row, key); });
     // Ditolak adalah status permintaan pembayaran, bukan pelunasan faktur.
     // Jika nominal pembayaran aktual tercatat, tetap akui hanya sebesar nominal tersebut.

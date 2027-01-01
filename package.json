@@ -12,7 +12,8 @@
     "test:finance": "node tests/finance-engine.test.cjs",
     "test:rules": "node tests/run-emulator.cjs rules",
     "test:browser": "node tests/run-emulator.cjs browser",
-    "lint": "echo 'No lint script configured'"
+    "lint": "echo 'No lint script configured'",
+    "test:reset-dry-run": "node tests/finance-reset-dry-run.test.cjs"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^6.0.0",

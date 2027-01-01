@@ -41,6 +41,9 @@ jobs:
         if: hashFiles('tests/finance-engine.test.cjs') != ''
         run: npm run test:finance
 
+      - name: Finance reset dry-run classifier tests
+        run: npm run test:reset-dry-run
+
       - name: Firestore Rules emulator tests
         if: hashFiles('tests/run-emulator.cjs') != ''
         run: npm run test:rules

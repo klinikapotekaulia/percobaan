@@ -489,6 +489,16 @@
         if (type === 'qris') return 'qris';
         if (type === 'bank' && Object.prototype.hasOwnProperty.call(balances, row.id)) return row.id;
       }
+      // Resolve a human-readable source label only on an exact, unique account-name match.
+      // Never guess which bank account a generic 'transfer' or 'Bank' label means.
+      var label = String(value || '').trim().toLowerCase();
+      var named = accounts.filter(function (account) {
+        return account && account.aktif !== false &&
+          String(account.nama || account.bank || '').trim().toLowerCase() === label &&
+          Object.prototype.hasOwnProperty.call(balances, account.id);
+      });
+      if (named.length === 1) return named[0].id;
+      if (named.length > 1) return null;
       var category = paymentAccount(value);
       if (category === 'bank') {
         var activeBanks = accounts.filter(function (account) { return account && account.tipe === 'bank' && account.aktif !== false && Object.prototype.hasOwnProperty.call(balances, account.id); });
@@ -502,8 +512,8 @@
         var date = row.tanggal || row.date || row.createdAt;
         if (!inRange(date, effectiveDate, endDate)) return;
         var rawAccount = kind === 'income'
-          ? (row.akunTujuanId || row.rekeningId || row.akunKas || row.metodeBayar || row.metodePembayaran || row.sumberDana)
-          : (row.akunSumberId || row.accountId || row.akunKas || row.akunDebit || row.sumberDana);
+          ? (row.akunTujuanId || row.rekeningId || row.accountId || row.sumberKas || row.akunKas || row.metodeBayar || row.metodePembayaran || row.sumberDana)
+          : (row.akunSumberId || row.rekeningId || row.accountId || row.sumberKas || row.akunKas || row.akunDebit || row.sumberDana);
         var key = resolve(rawAccount);
         if (!key) { warnings.push('Akun ' + kind + ' tidak dapat dipetakan: ' + String(rawAccount || 'kosong')); return; }
         var value = firstAmount(row, ['jumlah', 'nominal', 'totalAkhir', 'total']);

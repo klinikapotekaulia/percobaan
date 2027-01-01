@@ -53,6 +53,27 @@ assert.equal(supplierLiability.payments,500);
 assert.equal(supplierLiability.unlinkedPayments,300);
 assert.equal(supplierLiability.supplierCredits,100);
 assert.equal(supplierLiability.balance,1200);
+const supplierBeforeOpening = engine.calculateSupplierLiability({
+ opening:{tanggalEfektif:'2027-01-01',coaBalances:{'2-1100':{debit:0,credit:5000}}},
+ purchases:[],payments:[],returns:[],endDate:'2026-12-31'
+});
+assert.equal(supplierBeforeOpening.verified,false);
+assert.equal(supplierBeforeOpening.balance,null);
+
+const employeeReceivables = engine.summarizeEmployeeReceivables([
+ {tanggal:'2026-12-20',jumlah:500,status:'belum_lunas'},
+ {tanggal:'2026-12-22',jumlah:300,status:'lunas',tanggalLunas:'2027-01-10'},
+ {tanggal:'2026-12-25',jumlah:200,status:'lunas',tanggalLunas:'2026-12-30'},
+ {tanggal:'2027-01-05',jumlah:700,status:'belum_lunas'}
+], '2026-12-31');
+assert.equal(employeeReceivables.verified,true);
+assert.equal(employeeReceivables.balance,800);
+assert.equal(employeeReceivables.count,2);
+const employeeReceivablesMissingDate = engine.summarizeEmployeeReceivables([
+ {tanggal:'2026-12-20',jumlah:500,status:'lunas'}
+], '2026-12-31');
+assert.equal(employeeReceivablesMissingDate.verified,false);
+assert.equal(employeeReceivablesMissingDate.balance,null);
 
 const journalPeriod = engine.summarizeJournal([
  {tanggal:'2026-12-31',akunKredit:'4-1100',kredit:900},

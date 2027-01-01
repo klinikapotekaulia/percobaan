@@ -29,6 +29,24 @@ assert.equal(engine.periodEndDate('2026-02'),'2026-02-28');
 assert.equal(engine.periodEndDate('2024-02'),'2024-02-29');
 assert.equal(engine.periodEndDate('2026-13'),null);
 assert.equal(engine.periodEndDate('not-a-month'),null);
+const journalPeriod = engine.summarizeJournal([
+ {tanggal:'2026-12-31',akunKredit:'4-1100',kredit:900},
+ {tanggal:'2027-01-01',akunKredit:'4-1100',kredit:100},
+ {tanggal:'2027-01-15',akunDebit:'5-2100',debit:40},
+ {tanggal:'2027-02-01',akunKredit:'4-1100',kredit:700}
+], {
+ '4-1100':{nama:'Pendapatan'},
+ '5-2100':{nama:'Beban'}
+}, '2027-01-01', '2027-01-31');
+assert.deepEqual(journalPeriod, {
+ '4-1100':{debit:0,kredit:100},
+ '5-2100':{debit:40,kredit:0}
+});
+const journalCutoffMidMonth = engine.summarizeJournal([
+ {tanggal:'2027-01-10',akunKredit:'4-1100',kredit:500},
+ {tanggal:'2027-01-16',akunKredit:'4-1100',kredit:200}
+], {'4-1100':{nama:'Pendapatan'}}, '2027-01-15', '2027-01-31');
+assert.equal(journalCutoffMidMonth['4-1100'].kredit, 200);
 assert.equal(engine.effectivePpnRate('2020-03-02'),0.10);
 assert.equal(engine.effectivePpnRate('2026-12-01'),0.11);
 assert.equal(engine.normalizeSale({tanggal:'2020-03-02',tipe:'obat_bebas',totalAkhir:110,items:[{qty:1,hargaJual:110,hargaBeli:55,isPPN:true}],tindakanItems:[]}).outputTax,10);

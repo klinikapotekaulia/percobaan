@@ -24,6 +24,13 @@
     }
     return null;
   }
+  function periodEndDate(period) {
+    var match = String(period || '').match(/^(\\d{4})-(\\d{2})$/);
+    if (!match) return null;
+    var year = Number(match[1]), month = Number(match[2]);
+    if (month < 1 || month > 12) return null;
+    return match[1] + '-' + match[2] + '-' + String(new Date(year, month, 0).getDate()).padStart(2, '0');
+  }
   function inRange(value, startDate, endDate) {
     var key = dateKey(value);
     return !!key && (!startDate || key >= startDate) && (!endDate || key <= endDate);
@@ -654,7 +661,7 @@
   root.MesinKeuangan = Object.freeze({
     amount: amount,
     dateKey: dateKey,
-    inRange: inRange,
+    inRange: inRange,\n    periodEndDate: periodEndDate,
     paymentAccount: paymentAccount,
     normalizeSale: normalizeSale,
     summarizeSales: summarizeSales,

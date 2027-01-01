@@ -85,8 +85,9 @@ window.AppKeuanganDashboardKeuangan = {
         var pPendapatanLain = db.collection('pendapatanLain').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         var pKasMasuk = db.collection('kasMasuk').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         var pSaldoAwal = db.collection('saldoAwal').get();
+        var pReturHutang = db.collection('retur').where('status', '==', 'dikonfirmasi').where('tanggal', '>=', '2027-01-01').where('tanggal', '<=', endDate).get().catch(function() { return { docs: [] }; });
 
-        Promise.all([pTrx, pKasKeluarBulan, pKasKeluarSemua, pKasKeluarPending, pBeliStok, pBeliSemua, pGaji, pPiutang, pPendapatanLain, pKasMasuk, pSaldoAwal])
+        Promise.all([pTrx, pKasKeluarBulan, pKasKeluarSemua, pKasKeluarPending, pBeliStok, pBeliSemua, pGaji, pPiutang, pPendapatanLain, pKasMasuk, pSaldoAwal, pReturHutang])
             .then(function(results) {
                 self.raw = {
                     trx: self._toArr(results[0]),
@@ -100,6 +101,7 @@ window.AppKeuanganDashboardKeuangan = {
                     pendapatanLain: self._toArr(results[8]),
                     kasMasuk: self._toArr(results[9]),
                     saldoAwal: self._toArr(results[10]),
+                    returHutang: self._toArr(results[11]),
                     startDate: startDate,
                     endDate: endDate,
                     bulan: bulan
@@ -291,6 +293,7 @@ window.AppKeuanganDashboardKeuangan = {
             opening: openingBook || {},
             purchases: r.beliSemua,
             payments: r.kasKeluarSemua,
+            returns: r.returHutang,
             endDate: r.endDate
         });
         var hutangBelumLunas = supplierLiability.verified ? supplierLiability.balance : 0;

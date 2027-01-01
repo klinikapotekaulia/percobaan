@@ -2,23 +2,23 @@ const assert = require('node:assert/strict');
 require('../js/keuangan/mesinKeuangan.js');
 const engine = globalThis.MesinKeuangan;
 const result = engine.calculate({
- opening:{cash:1000,qris:200,bank:5000,effectiveDate:'2026-12-01'},
+ opening:{cash:1000,qris:200,bank:5000,effectiveDate:'2027-01-01'},
  income:[
- {tanggal:'2026-12-01',totalAkhir:300,metodeBayar:'tunai'},
- {tanggal:'2026-12-02',jumlah:'400',metodePembayaran:'qris'},
- {tanggal:'2026-12-03',jumlah:800,sumberDana:'transfer'},
- {tanggal:'2026-12-04',jumlah:999,metodeBayar:'cash'}],
+ {tanggal:'2027-01-01',totalAkhir:300,metodeBayar:'tunai'},
+ {tanggal:'2027-01-02',jumlah:'400',metodePembayaran:'qris'},
+ {tanggal:'2027-01-03',jumlah:800,sumberDana:'transfer'},
+ {tanggal:'2027-01-04',jumlah:999,metodeBayar:'cash'}],
  expenses:[
- {tanggal:'2026-12-02',jumlah:100,status:'approved',akunDebit:'cash'},
- {tanggal:'2026-12-03',jumlah:700,status:'approved',akunDebit:'bank'},
- {tanggal:'2026-12-03',jumlah:300,status:'pending',akunDebit:'cash'}],
- transfers:[{tanggal:'2026-12-03',nominal:500,dariId:'cash',keId:'bank'}],
- startDate:'2026-12-01',endDate:'2026-12-03',sourcesComplete:true
+ {tanggal:'2027-01-02',jumlah:100,status:'approved',akunDebit:'cash'},
+ {tanggal:'2027-01-03',jumlah:700,status:'approved',akunDebit:'bank'},
+ {tanggal:'2027-01-03',jumlah:300,status:'pending',akunDebit:'cash'}],
+ transfers:[{tanggal:'2027-01-03',nominal:500,dariId:'cash',keId:'bank'}],
+ startDate:'2027-01-01',endDate:'2027-01-04',sourcesComplete:true
 });
-assert.deepEqual(result.balances,{cash:700,qris:600,bank:5600});
-assert.equal(result.total,6900);
+assert.deepEqual(result.balances,{cash:1699,qris:600,bank:5600});
+assert.equal(result.total,7899);
 assert.equal(result.verified,true);
-assert.equal(result.movementRows,6);
+assert.equal(result.movementRows,7);
 const oldSale=engine.normalizeSale({tanggal:'2026-12-01',tipe:'resep_apotek',totalAkhir:222,items:[{jumlah:2,hargaJual:111,hargaBeli:55,isPPN:false}],tindakanItems:[]});
 assert.equal(oldSale.revenueGross,222);
 assert.equal(oldSale.hpp,110);
@@ -154,7 +154,7 @@ assert.deepEqual(historical.balances,{cash:975,qris:200,bank:5075});
 assert.equal(historical.asOf,'2026-12-05');
 
 const openingValid = engine.createOpeningBook({
- effectiveDate:'2026-12-01',cash:1000,qris:250,
+ effectiveDate:'2027-01-01',cash:1000,qris:250,
  bankAccounts:[{id:'bca-01',amount:4000},{id:'mandiri-02',amount:1500}],
  coaBalances:{
   '1-1100':{debit:1000,credit:0},
@@ -166,27 +166,28 @@ const openingValid = engine.createOpeningBook({
 });
 assert.equal(openingValid.valid,true);
 assert.equal(engine.createOpeningBook({effectiveDate:'2026-99-99',cash:0,qris:0,bankAccounts:[],coaBalances:{'1-1100':{debit:0},'1-1200':{debit:0}}}).valid,false);
-assert.equal(engine.createOpeningBook({effectiveDate:'2026-12-01',qris:0,bankAccounts:[],coaBalances:{'1-1100':{debit:0},'1-1200':{debit:0}}}).valid,false);
+assert.equal(engine.createOpeningBook({effectiveDate:'2026-12-31',cash:0,qris:0,bankAccounts:[],coaBalances:{'1-1100':{debit:0},'1-1200':{debit:0}}}).valid,false);
+assert.equal(engine.createOpeningBook({effectiveDate:'2027-01-01',qris:0,bankAccounts:[],coaBalances:{'1-1100':{debit:0},'1-1200':{debit:0}}}).valid,false);
 
 assert.equal(openingValid.record.rekeningBank['bca-01'],4000);
-assert.equal(openingValid.record.tanggalEfektif,'2026-12-01');
+assert.equal(openingValid.record.tanggalEfektif,'2027-01-01');
 assert.equal(engine.createOpeningBook({
- effectiveDate:'2026-12-01',cash:1000,qris:250,
+ effectiveDate:'2027-01-01',cash:1000,qris:250,
  bankAccounts:[{id:'bca-01',amount:4000},{id:'bca-01',amount:1}],
  coaBalances:{'1-1100':{debit:1000},'1-1200':{debit:5750},'3-1000':{credit:6750}}
 }).valid,false);
 assert.equal(engine.createOpeningBook({
- effectiveDate:'2026-12-01',cash:999,qris:250,
+ effectiveDate:'2027-01-01',cash:999,qris:250,
  bankAccounts:[{id:'bca-01',amount:4000}],
  coaBalances:{'1-1100':{debit:1000},'1-1200':{debit:4250},'3-1000':{credit:5250}}
 }).valid,false);
 const accountLedger=engine.calculateLedgerBalances({
  opening:openingValid.record,
  accounts:[{id:'bca-01',tipe:'bank'},{id:'mandiri-02',tipe:'bank'}],
- income:[{tanggal:'2026-12-02',jumlah:500,akunTujuanId:'bca-01'}],
- expenses:[{tanggal:'2026-12-03',jumlah:200,status:'approved',akunSumberId:'mandiri-02'}],
- transfers:[{tanggal:'2026-12-04',nominal:300,dariId:'bca-01',keId:'qris'}],
- endDate:'2026-12-04',sourcesComplete:true
+ income:[{tanggal:'2027-01-02',jumlah:500,akunTujuanId:'bca-01'}],
+ expenses:[{tanggal:'2027-01-03',jumlah:200,status:'approved',akunSumberId:'mandiri-02'}],
+ transfers:[{tanggal:'2027-01-04',nominal:300,dariId:'bca-01',keId:'qris'}],
+ endDate:'2027-01-04',sourcesComplete:true
 });
 assert.equal(accountLedger.verified,true);
 assert.deepEqual(accountLedger.balances,{cash:1000,qris:550,'bca-01':4200,'mandiri-02':1300});
@@ -194,15 +195,15 @@ assert.equal(accountLedger.total,7050);
 
 const singleBank = engine.calculateLedgerBalances({
  opening:openingValid.record,accounts:[{id:'bca-01',tipe:'bank',aktif:true},{id:'mandiri-02',tipe:'bank',aktif:false}],
- income:[{tanggal:'2026-12-02',jumlah:100,metodeBayar:'transfer'}],
- endDate:'2026-12-02',sourcesComplete:true
+ income:[{tanggal:'2027-01-02',jumlah:100,metodeBayar:'transfer'}],
+ endDate:'2027-01-02',sourcesComplete:true
 });
 assert.equal(singleBank.verified,true);
 assert.equal(singleBank.balances['bca-01'],4100);
 const ambiguousBank = engine.calculateLedgerBalances({
  opening:openingValid.record,accounts:[{id:'bca-01',tipe:'bank',aktif:true},{id:'mandiri-02',tipe:'bank',aktif:true}],
- income:[{tanggal:'2026-12-02',jumlah:100,metodeBayar:'transfer'}],
- endDate:'2026-12-02',sourcesComplete:true
+ income:[{tanggal:'2027-01-02',jumlah:100,metodeBayar:'transfer'}],
+ endDate:'2027-01-02',sourcesComplete:true
 });
 assert.equal(ambiguousBank.verified,false);
 assert.match(ambiguousBank.warnings.join(' '),/tidak dapat dipetakan/);
@@ -213,8 +214,8 @@ assert.equal(beforeOpening.verified,false);
 
 const afterCutoff=engine.calculateLedgerBalances({
  opening:openingValid.record,
- income:[{tanggal:'2026-12-05',jumlah:999,akunTujuanId:'bca-01'}],
- endDate:'2026-12-04',sourcesComplete:true
+ income:[{tanggal:'2027-01-05',jumlah:999,akunTujuanId:'bca-01'}],
+ endDate:'2027-01-04',sourcesComplete:true
 });
 assert.equal(afterCutoff.balances['bca-01'],4000);
 
@@ -274,12 +275,12 @@ const exactAccountMapping = engine.calculateLedgerBalances({
   {id:'qris-aulia',nama:'QRIS Aulia',tipe:'qris',aktif:true}
  ],
  income:[
-  {id:'return-cash',tanggal:'2026-12-02',jumlah:100,akunTujuanId:'cash'},
-  {id:'qris-income',tanggal:'2026-12-02',jumlah:200,akunTujuanId:'qris-aulia'},
-  {id:'bca-income',tanggal:'2026-12-02',jumlah:300,sumberKas:'Bank BCA'}
+  {id:'return-cash',tanggal:'2027-01-02',jumlah:100,akunTujuanId:'cash'},
+  {id:'qris-income',tanggal:'2027-01-02',jumlah:200,akunTujuanId:'qris-aulia'},
+  {id:'bca-income',tanggal:'2027-01-02',jumlah:300,sumberKas:'Bank BCA'}
  ],
- expenses:[{tanggal:'2026-12-03',jumlah:50,status:'approved',sumberKas:'Bank Mandiri'}],
- endDate:'2026-12-03',sourcesComplete:true
+ expenses:[{tanggal:'2027-01-03',jumlah:50,status:'approved',sumberKas:'Bank Mandiri'}],
+ endDate:'2027-01-03',sourcesComplete:true
 });
 assert.equal(exactAccountMapping.verified,true);
 assert.equal(exactAccountMapping.balances.cash,1100);

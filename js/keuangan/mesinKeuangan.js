@@ -468,6 +468,7 @@
     var errors = [];
     var parsedDate = date ? new Date(date + 'T00:00:00Z') : null;
     if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !parsedDate || !Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0,10) !== date) errors.push('Tanggal efektif wajib diisi dengan tanggal kalender yang valid.');
+    else if (date !== '2027-01-01') errors.push('Tanggal efektif pembukuan baru Apotek Aulia harus 1 Januari 2027.');
     var cash = Number(input.cash);
     var qris = Number(input.qris);
     if (!hasValue(input, 'cash') || !Number.isFinite(cash) || cash < 0) errors.push('Saldo kas harus berupa angka nol atau lebih.');

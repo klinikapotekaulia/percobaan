@@ -94,7 +94,9 @@ window.AppKeuanganAkuntansi = {
         if (!monthInput) return;
         this.currentMonth = monthInput.value;
         var bulan = this.currentMonth;
-        var startDate = bulan + '-01';
+        // Buku baru dimulai pada cutoff 1 Januari 2027. Neraca dan buku besar
+        // perlu seluruh mutasi sejak cutoff sampai akhir bulan laporan.
+        var startDate = '2027-01-01';
         
         // FIX #1: Tanggal akhir bulan dinamis
         var parts = bulan.split('-');
@@ -113,7 +115,7 @@ window.AppKeuanganAkuntansi = {
         // BUG FIX PENTING: modul Payroll (js/keuangan/payroll.js) menyimpan tiap karyawan sebagai
         // dokumen terpisah di collection 'payrollHistory' (field 'bulan'), BUKAN di 'penggajian'
         // dengan struktur array 'dataPenggajian'. Sebelumnya beban gaji TIDAK PERNAH masuk jurnal.
-        var pGaji = db.collection('payrollHistory').where('bulan', '==', bulan).get();
+        var pGaji = db.collection('payrollHistory').where('bulan', '>=', '2027-01').where('bulan', '<=', bulan).get();
         var pJurnalManual = db.collection('jurnalManual').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         // Schema aktual lama berisi kasUtama/rekeningBank dan tidak memiliki periode.
         // Baca semua dokumen, tetapi jangan mengarang tanggal efektifnya.
@@ -133,7 +135,7 @@ window.AppKeuanganAkuntansi = {
             // Laba Rugi bisa menampilkan estimasi modal/bahan tindakan sebagai catatan kaki --
             // lihat penjelasan di renderLabaRugi().
             self.dataTransaksiBulanIni = [];
-            results[0].forEach(function(doc) { var d = doc.data(); self.dataTransaksiBulanIni.push(d); });
+            results[0].forEach(function(doc) { var d = doc.data(); if (String(d.tanggal || '').slice(0, 7) === bulan) self.dataTransaksiBulanIni.push(d); });
 
             // FIX #2: Saldo Awal dipisah, tidak masuk dataJurnal
             results[5].forEach(function(doc) {

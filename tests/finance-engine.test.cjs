@@ -212,6 +212,9 @@ const transferBankToBank = engine.normalizeTransfer({
  dariNama:'BCA',keNama:'Mandiri'
 });
 assert.equal(transferBankToBank.fromCode,transferBankToBank.toCode);
+assert.equal(transferBankToBank.fromAccountId,'bca-01');
+assert.equal(transferBankToBank.toAccountId,'mandiri-02');
+assert.equal(transferBankToBank.fromAccountType,'bank');
 
 
 

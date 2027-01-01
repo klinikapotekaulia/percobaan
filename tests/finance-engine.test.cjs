@@ -2,23 +2,23 @@ const assert = require('node:assert/strict');
 require('../js/keuangan/mesinKeuangan.js');
 const engine = globalThis.MesinKeuangan;
 const result = engine.calculate({
- opening:{cash:1000,qris:200,bank:5000,effectiveDate:'2026-12-01'},
+ opening:{cash:1000,qris:200,bank:5000,effectiveDate:'2027-01-01'},
  income:[
- {tanggal:'2026-12-01',totalAkhir:300,metodeBayar:'tunai'},
- {tanggal:'2026-12-02',jumlah:'400',metodePembayaran:'qris'},
- {tanggal:'2026-12-03',jumlah:800,sumberDana:'transfer'},
- {tanggal:'2026-12-04',jumlah:999,metodeBayar:'cash'}],
+ {tanggal:'2027-01-01',totalAkhir:300,metodeBayar:'tunai'},
+ {tanggal:'2027-01-02',jumlah:'400',metodePembayaran:'qris'},
+ {tanggal:'2027-01-03',jumlah:800,sumberDana:'transfer'},
+ {tanggal:'2027-01-04',jumlah:999,metodeBayar:'cash'}],
  expenses:[
  {tanggal:'2026-12-02',jumlah:100,status:'approved',akunDebit:'cash'},
  {tanggal:'2026-12-03',jumlah:700,status:'approved',akunDebit:'bank'},
  {tanggal:'2026-12-03',jumlah:300,status:'pending',akunDebit:'cash'}],
  transfers:[{tanggal:'2026-12-03',nominal:500,dariId:'cash',keId:'bank'}],
- startDate:'2026-12-01',endDate:'2027-01-03',sourcesComplete:true
+ startDate:'2027-01-01',endDate:'2027-01-04',sourcesComplete:true
 });
-assert.deepEqual(result.balances,{cash:700,qris:600,bank:5600});
-assert.equal(result.total,6900);
+assert.deepEqual(result.balances,{cash:1699,qris:600,bank:5600});
+assert.equal(result.total,7899);
 assert.equal(result.verified,true);
-assert.equal(result.movementRows,6);
+assert.equal(result.movementRows,7);
 const oldSale=engine.normalizeSale({tanggal:'2026-12-01',tipe:'resep_apotek',totalAkhir:222,items:[{jumlah:2,hargaJual:111,hargaBeli:55,isPPN:false}],tindakanItems:[]});
 assert.equal(oldSale.revenueGross,222);
 assert.equal(oldSale.hpp,110);

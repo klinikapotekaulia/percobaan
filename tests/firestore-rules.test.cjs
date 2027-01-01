@@ -133,6 +133,24 @@ async function main() {
       ...openingRecord, coaBalances: { ...openingRecord.coaBalances, '9-9999': { debit: 1, credit: 0 } }
     }));
 
+    const snapshotRecord = {
+      tanggal: '2026-01-02', totalItem: 1, totalQty: 5,
+      totalNilaiPersediaan: 500, metodePenilaian: 'Moving Average Perpetual',
+      sumber: 'Snapshot manual dari master obat oleh Keuangan/PSA',
+      items: [{ obatId: 'obat-demo', stok: 5, hpp: 100, nilaiPersediaan: 500 }],
+      createdAt: now, createdByUid: 'finance', createdByNama: 'Keuangan Sintetis'
+    };
+    await assertSucceeds(setDoc(doc(finance, 'persediaanSnapshot/2026-01-02'), snapshotRecord));
+    await assertFails(updateDoc(doc(finance, 'persediaanSnapshot/2026-01-02'), { totalNilaiPersediaan: 1 }));
+    await assertFails(deleteDoc(doc(finance, 'persediaanSnapshot/2026-01-02')));
+    await assertFails(setDoc(doc(finance, 'persediaanSnapshot/2026-01-03'), {
+      ...snapshotRecord, tanggal: '2026-01-03', createdByUid: 'alice'
+    }));
+    await assertFails(setDoc(doc(finance, 'persediaanSnapshot/not-a-date'), {
+      ...snapshotRecord, tanggal: '2026-99-99'
+    }));
+    await assertFails(setDoc(doc(finance, 'persediaanSnapshot/2026-01-02'), snapshotRecord));
+
     await assertSucceeds(getDoc(doc(finance, 'rekeningSaldo/rekening-demo')));
     await assertSucceeds(getDoc(doc(finance, 'mutasiSaldo/mutasi-demo')));
     await assertSucceeds(getDoc(doc(finance, 'jurnalManual/jurnal-demo')));
@@ -232,13 +250,14 @@ async function main() {
       jurnalManual: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
       kasMasuk: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
       mutasiRekening: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
+      persediaanSnapshot: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
       groupChat: { admin: true, finance: true, psa: true, alice: true, clinic: true, doctor: true, developer: false },
       pengaturanGaji: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false }
     };
     const syntheticIds = {
       transaksi: 'transaksi-demo', pembelian: 'pembelian-demo', pasien: 'pasien-demo',
       rekamMedis: 'rekam-demo', kasKeluar: 'kas-demo', kasMasuk: 'kasmasuk-demo', payrollHistory: 'payroll-demo',
-      rekeningSaldo: 'rekening-demo', mutasiSaldo: 'mutasi-demo', auditLog: 'audit-demo',
+      rekeningSaldo: 'rekening-demo', mutasiSaldo: 'mutasi-demo', auditLog: 'audit-demo', persediaanSnapshot: '2026-01-02',
       groupChat: 'chat-demo', pengaturanGaji: 'settings-demo', jurnalManual: 'jurnal-demo', mutasiRekening: 'mutasi-rekening-demo'
     };
     for (const [collectionName, allowedByRole] of Object.entries(readMatrix)) {

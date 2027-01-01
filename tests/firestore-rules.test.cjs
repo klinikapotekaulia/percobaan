@@ -81,6 +81,7 @@ async function main() {
       await setDoc(doc(db, 'payrollHistory/payroll-demo'), { label: 'Payroll sintetis' });
       await setDoc(doc(db, 'jurnalManual/jurnal-demo'), { tanggal: '2026-01-01', keterangan: 'Jurnal sintetis' });
       await setDoc(doc(db, 'kasMasuk/kasmasuk-demo'), { tanggal: '2026-01-01', jumlah: 100, status: 'approved' });
+      await setDoc(doc(db, 'mutasiRekening/mutasi-rekening-demo'), { tanggal: '2026-01-01', nominal: 100 });
       await setDoc(doc(db, 'auditLog/audit-demo'), { label: 'Audit sintetis' });
       await setDoc(doc(db, 'groupChat/chat-demo'), { label: 'Chat sintetis', senderId: 'alice' });
       await setDoc(doc(db, 'pengaturanGaji/settings-demo'), { label: 'Pengaturan sintetis' });
@@ -216,6 +217,7 @@ async function main() {
       auditLog: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
       jurnalManual: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
       kasMasuk: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
+      mutasiRekening: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
       groupChat: { admin: true, finance: true, psa: true, alice: true, clinic: true, doctor: true, developer: false },
       pengaturanGaji: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false }
     };
@@ -223,7 +225,7 @@ async function main() {
       transaksi: 'transaksi-demo', pembelian: 'pembelian-demo', pasien: 'pasien-demo',
       rekamMedis: 'rekam-demo', kasKeluar: 'kas-demo', kasMasuk: 'kasmasuk-demo', payrollHistory: 'payroll-demo',
       rekeningSaldo: 'rekening-demo', mutasiSaldo: 'mutasi-demo', auditLog: 'audit-demo',
-      groupChat: 'chat-demo', pengaturanGaji: 'settings-demo', jurnalManual: 'jurnal-demo'
+      groupChat: 'chat-demo', pengaturanGaji: 'settings-demo', jurnalManual: 'jurnal-demo', mutasiRekening: 'mutasi-rekening-demo'
     };
     for (const [collectionName, allowedByRole] of Object.entries(readMatrix)) {
       for (const [role, allowed] of Object.entries(allowedByRole)) {
@@ -247,6 +249,9 @@ async function main() {
     await assertSucceeds(setDoc(doc(finance, 'payrollHistory/payroll-created'), { label: 'payroll sintetis' }));
     await assertFails(setDoc(doc(psa, 'rekeningSaldo/rekening-psa'), { nama: 'Dilarang', tipe: 'bank', saldoAwal: 1, aktif: true }));
     await assertFails(updateDoc(doc(finance, 'mutasiSaldo/mutasi-demo'), { nominal: 30 }));
+    await assertFails(setDoc(doc(finance, 'mutasiRekening/mutasi-rekening-new'), { tanggal: '2026-01-02', nominal: 50 }));
+    await assertFails(updateDoc(doc(psa, 'mutasiRekening/mutasi-rekening-demo'), { nominal: 200 }));
+    await assertFails(deleteDoc(doc(admin, 'mutasiRekening/mutasi-rekening-demo')));
     await assertFails(updateDoc(doc(developer, 'users/developer'), { role: 'admin' }));
     await assertFails(setDoc(doc(env.authenticatedContext('missing-profile').firestore(), 'transaksi/missing'), { label: 'tanpa profil' }));
 

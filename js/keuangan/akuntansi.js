@@ -54,9 +54,12 @@ window.AppKeuanganAkuntansi = {
         html += '  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">';
         html += '    <div><h2 class="text-xl font-bold text-gray-800 dark:text-white">Akuntansi & Keuangan</h2>';
         html += '    <p class="text-sm text-slate-500 dark:text-slate-400">Sistem pencatatan double-entry standar SAK</p></div>';
-        html += '    <div class="flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-1">';
+        html += '    <div class="flex items-center gap-2 flex-wrap">';
+        html += '      <button onclick="AppKeuanganAkuntansi.buatSnapshotPersediaan()" class="bg-emerald-600 text-white text-sm px-3 py-1.5 rounded-md font-medium">Catat Snapshot Stok</button>';
+        html += '      <div class="flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-1">';
         html += '      <input type="month" id="filter-bulan-akuntansi" value="' + this.currentMonth + '" class="px-3 py-1.5 bg-transparent dark:text-white text-sm rounded-md outline-none">';
         html += '      <button onclick="AppKeuanganAkuntansi.init()" class="bg-primary-600 text-white text-sm px-4 py-1.5 rounded-md font-medium">Tampilkan</button>';
+        html += '      </div>';
         html += '    </div>';
         html += '  </div>';
         
@@ -487,6 +490,58 @@ window.AppKeuanganAkuntansi = {
         }).catch(function(err) {
             Utils.toast('Gagal memuat data akuntansi: ' + err.message, 'error');
             console.error(err);
+        });
+    },
+
+
+    // Snapshot persediaan dibuat hanya atas tindakan eksplisit Keuangan/PSA,
+    // bukan sebagai side-effect setiap kali halaman akuntansi dibuka.
+    buatSnapshotPersediaan: function() {
+        var role = window.currentRole || '';
+        if (role !== 'keuangan' && role !== 'psa') {
+            Utils.toast('Akses snapshot persediaan hanya untuk Keuangan/PSA.', 'error');
+            return;
+        }
+        var tanggal = Utils.today();
+        db.collection('obat').get().then(function(snapshot) {
+            var items = [], totalNilai = 0;
+            snapshot.forEach(function(doc) {
+                var obat = doc.data() || {};
+                var stok = parseFloat(obat.stok) || 0;
+                var hpp = parseFloat(obat.hpp) || 0;
+                var nilai = stok * hpp;
+                if (stok !== 0 || hpp !== 0) {
+                    items.push({
+                        obatId: doc.id, kodeObat: obat.kodeObat || '',
+                        namaObat: obat.namaObat || '-', isPPN: obat.isPPN !== false,
+                        stok: stok, hpp: hpp, nilaiPersediaan: Math.round(nilai * 100) / 100
+                    });
+                    totalNilai += nilai;
+                }
+            });
+            var ref = db.collection('persediaanSnapshot').doc(tanggal);
+            return db.runTransaction(function(tx) {
+                return tx.get(ref).then(function(existing) {
+                    if (existing.exists) return false;
+                    tx.set(ref, {
+                        tanggal: tanggal,
+                        totalItem: items.length,
+                        totalQty: items.reduce(function(sum, item) { return sum + item.stok; }, 0),
+                        totalNilaiPersediaan: Math.round(totalNilai * 100) / 100,
+                        metodePenilaian: 'Moving Average Perpetual',
+                        sumber: 'Snapshot manual dari master obat oleh Keuangan/PSA',
+                        items: items,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        updatedBy: window.currentUserName || 'Keuangan'
+                    });
+                    return true;
+                });
+            }).then(function(created) {
+                if (created) Utils.toast('Snapshot persediaan ' + tanggal + ' berhasil dicatat.', 'success');
+                else Utils.toast('Snapshot tanggal ini sudah ada dan tidak ditimpa.', 'info');
+            });
+        }).catch(function(error) {
+            Utils.toast('Gagal mencatat snapshot persediaan: ' + error.message, 'error');
         });
     },
 

@@ -79,6 +79,7 @@ async function main() {
       await setDoc(doc(db, 'pembelian/pembelian-demo'), { label: 'Pembelian sintetis' });
       await setDoc(doc(db, 'kasKeluar/kas-demo'), { label: 'Kas sintetis' });
       await setDoc(doc(db, 'payrollHistory/payroll-demo'), { label: 'Payroll sintetis' });
+      await setDoc(doc(db, 'jurnalManual/jurnal-demo'), { tanggal: '2026-01-01', keterangan: 'Jurnal sintetis' });
       await setDoc(doc(db, 'auditLog/audit-demo'), { label: 'Audit sintetis' });
       await setDoc(doc(db, 'groupChat/chat-demo'), { label: 'Chat sintetis', senderId: 'alice' });
       await setDoc(doc(db, 'pengaturanGaji/settings-demo'), { label: 'Pengaturan sintetis' });
@@ -132,6 +133,8 @@ async function main() {
 
     await assertSucceeds(getDoc(doc(finance, 'rekeningSaldo/rekening-demo')));
     await assertSucceeds(getDoc(doc(finance, 'mutasiSaldo/mutasi-demo')));
+    await assertSucceeds(getDoc(doc(finance, 'jurnalManual/jurnal-demo')));
+    await assertSucceeds(setDoc(doc(finance, 'jurnalManual/jurnal-finance'), { tanggal: '2026-01-02', keterangan: 'Jurnal keuangan' }));
     const mutationRecord = {
       tipe: 'transfer_internal', dariId: 'kas', dariNama: 'Kas', keId: 'rekening-demo',
       keNama: 'Rekening Sintetis', nominal: 10, tanggal: '2026-01-02',
@@ -156,6 +159,8 @@ async function main() {
     await expectPermissionDenied(() => setDoc(doc(psa, 'saldoAwal/pembukaan-psa'), openingRecord), 'PSA opening book create');
     await assertSucceeds(getDoc(doc(psa, 'rekeningSaldo/rekening-demo')));
     await assertSucceeds(getDoc(doc(psa, 'mutasiSaldo/mutasi-demo')));
+    await assertSucceeds(getDoc(doc(psa, 'jurnalManual/jurnal-demo')));
+    await assertFails(setDoc(doc(psa, 'jurnalManual/jurnal-psa'), { tanggal: '2026-01-02', keterangan: 'Tidak boleh menulis' }));
     await assertFails(setDoc(doc(psa, 'mutasiSaldo/mutasi-psa'), {
       tipe: 'transfer_internal', dariId: 'kas', keId: 'rekening-demo', nominal: 10, tanggal: '2026-01-02'
     }));
@@ -194,6 +199,7 @@ async function main() {
       rekeningSaldo: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
       mutasiSaldo: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
       auditLog: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
+      jurnalManual: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
       groupChat: { admin: true, finance: true, psa: true, alice: true, clinic: true, doctor: true, developer: false },
       pengaturanGaji: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false }
     };
@@ -201,7 +207,7 @@ async function main() {
       transaksi: 'transaksi-demo', pembelian: 'pembelian-demo', pasien: 'pasien-demo',
       rekamMedis: 'rekam-demo', kasKeluar: 'kas-demo', payrollHistory: 'payroll-demo',
       rekeningSaldo: 'rekening-demo', mutasiSaldo: 'mutasi-demo', auditLog: 'audit-demo',
-      groupChat: 'chat-demo', pengaturanGaji: 'settings-demo'
+      groupChat: 'chat-demo', pengaturanGaji: 'settings-demo', jurnalManual: 'jurnal-demo'
     };
     for (const [collectionName, allowedByRole] of Object.entries(readMatrix)) {
       for (const [role, allowed] of Object.entries(allowedByRole)) {

@@ -94,7 +94,9 @@ window.AppKeuanganAkuntansi = {
         if (!monthInput) return;
         this.currentMonth = monthInput.value;
         var bulan = this.currentMonth;
-        var startDate = bulan + '-01';
+        // Buku baru dimulai pada cutoff 1 Januari 2027. Neraca dan buku besar
+        // perlu seluruh mutasi sejak cutoff sampai akhir bulan laporan.
+        var startDate = '2027-01-01';
         
         // FIX #1: Tanggal akhir bulan dinamis
         var parts = bulan.split('-');
@@ -113,7 +115,7 @@ window.AppKeuanganAkuntansi = {
         // BUG FIX PENTING: modul Payroll (js/keuangan/payroll.js) menyimpan tiap karyawan sebagai
         // dokumen terpisah di collection 'payrollHistory' (field 'bulan'), BUKAN di 'penggajian'
         // dengan struktur array 'dataPenggajian'. Sebelumnya beban gaji TIDAK PERNAH masuk jurnal.
-        var pGaji = db.collection('payrollHistory').where('bulan', '==', bulan).get();
+        var pGaji = db.collection('payrollHistory').where('bulan', '>=', '2027-01').where('bulan', '<=', bulan).get();
         var pJurnalManual = db.collection('jurnalManual').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         // Schema aktual lama berisi kasUtama/rekeningBank dan tidak memiliki periode.
         // Baca semua dokumen, tetapi jangan mengarang tanggal efektifnya.
@@ -133,7 +135,7 @@ window.AppKeuanganAkuntansi = {
             // Laba Rugi bisa menampilkan estimasi modal/bahan tindakan sebagai catatan kaki --
             // lihat penjelasan di renderLabaRugi().
             self.dataTransaksiBulanIni = [];
-            results[0].forEach(function(doc) { var d = doc.data(); self.dataTransaksiBulanIni.push(d); });
+            results[0].forEach(function(doc) { var d = doc.data(); if (String(d.tanggal || '').slice(0, 7) === bulan) self.dataTransaksiBulanIni.push(d); });
 
             // FIX #2: Saldo Awal dipisah, tidak masuk dataJurnal
             results[5].forEach(function(doc) {
@@ -388,38 +390,36 @@ window.AppKeuanganAkuntansi = {
                 self.dataJurnal.push({ tanggal: p.tanggal, keterangan: 'Kas Keluar', akunDebit: '', akunKredit: akunKreditKas, debit: 0, kredit: p.jumlah || 0, isManual: false, tipeJurnal: 'Otomatis' });
             });
 
-            // Jurnal Otomatis Penggajian            // Jurnal Otomatis Penggajian
-            // FIX STRUKTUR DATA: payrollHistory menyimpan SATU dokumen per karyawan per bulan
-            // (field: gajiPokok, totalGaji, dst — bukan array 'dataPenggajian'). Tanggal jurnal
-            // dipakai tanggal terakhir bulan tsb karena payrollHistory tidak menyimpan field 'tanggal'.
-            var tglPenggajian = endDate;
-            var totalGajiPokokBulan = 0, totalTunjanganJasaBulan = 0, totalKasPayrollBulan = 0, totalTHRTerbentukBulan = 0;
-            var totalPotKasbonBulan = 0, totalPotWisataBulan = 0;
+            // Jurnal payroll dikelompokkan menurut periode pada dokumen, bukan
+            // menurut bulan yang sedang dipilih. Ini mencegah payroll historis
+            // salah ditempatkan di akhir bulan laporan saat cakupan query diperluas.
+            var payrollByMonth = {};
             results[3].forEach(function(doc) {
                 var g = doc.data();
+                var payrollMonth = String(g.bulan || g.periode || bulan).slice(0, 7);
+                if (!/^\d{4}-\d{2}$/.test(payrollMonth) || !MesinKeuangan.periodEndDate(payrollMonth)) return;
+                var bucket = payrollByMonth[payrollMonth] || (payrollByMonth[payrollMonth] = {
+                    gajiPokok: 0, tunjanganJasa: 0, kasPayroll: 0, potKasbon: 0, potWisata: 0, thr: 0
+                });
                 var gajiPokok = g.gajiPokok || 0;
                 var normalizedPayroll = MesinKeuangan.normalizePayroll(g);
-                var netPay = normalizedPayroll.cashPaid;
-                var potKasbon = g.potKasbon || 0;
-                var potWisata = g.potWisata || 0;
-                // Beban payroll harus gross. Potongan tidak mengurangi beban:
-                // kasbon mengurangi piutang karyawan, wisata menjadi titipan/kewajiban.
-                var grossPayroll = normalizedPayroll.grossExpense;
-                var tunjanganJasa = grossPayroll - gajiPokok;
-
-                totalGajiPokokBulan += gajiPokok;
-                if (tunjanganJasa > 0) totalTunjanganJasaBulan += tunjanganJasa;
-                totalKasPayrollBulan += netPay;
-                totalPotKasbonBulan += potKasbon;
-                totalPotWisataBulan += potWisata;
-                totalTHRTerbentukBulan += g.thrBulanIni || 0;
+                bucket.gajiPokok += gajiPokok;
+                bucket.tunjanganJasa += Math.max(0, normalizedPayroll.grossExpense - gajiPokok);
+                bucket.kasPayroll += normalizedPayroll.cashPaid;
+                bucket.potKasbon += g.potKasbon || 0;
+                bucket.potWisata += g.potWisata || 0;
+                bucket.thr += g.thrBulanIni || 0;
             });
-            if (totalGajiPokokBulan > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Beban Gaji Pokok Karyawan (' + bulan + ')', akunDebit: '5-2100', akunKredit: '', debit: totalGajiPokokBulan, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
-            if (totalTunjanganJasaBulan > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Beban Tunjangan & Jasa Pembagian Hasil (' + bulan + ')', akunDebit: '5-2200', akunKredit: '', debit: totalTunjanganJasaBulan, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
-            if (totalKasPayrollBulan > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Kas Keluar Pembayaran Payroll Neto (' + bulan + ')', akunDebit: '', akunKredit: '1-1100', debit: 0, kredit: totalKasPayrollBulan, isManual: false, tipeJurnal: 'Otomatis' });
-            if (totalPotKasbonBulan > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Potongan Kasbon - Piutang Karyawan (' + bulan + ')', akunDebit: '', akunKredit: '1-1310', debit: 0, kredit: totalPotKasbonBulan, isManual: false, tipeJurnal: 'Otomatis' });
-            if (totalPotWisataBulan > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Potongan Wisata - Titipan Karyawan (' + bulan + ')', akunDebit: '', akunKredit: '2-1410', debit: 0, kredit: totalPotWisataBulan, isManual: false, tipeJurnal: 'Otomatis' });
-            if (totalTHRTerbentukBulan > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Pembentukan Kewajiban THR (' + bulan + ')', akunDebit: '5-2200', akunKredit: '2-1500', debit: totalTHRTerbentukBulan, kredit: totalTHRTerbentukBulan, isManual: false, tipeJurnal: 'Otomatis' });
+            Object.keys(payrollByMonth).sort().forEach(function(payrollMonth) {
+                var bucket = payrollByMonth[payrollMonth];
+                var tglPenggajian = MesinKeuangan.periodEndDate(payrollMonth);
+                if (bucket.gajiPokok > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Beban Gaji Pokok Karyawan (' + payrollMonth + ')', akunDebit: '5-2100', akunKredit: '', debit: bucket.gajiPokok, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
+                if (bucket.tunjanganJasa > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Beban Tunjangan & Jasa Pembagian Hasil (' + payrollMonth + ')', akunDebit: '5-2200', akunKredit: '', debit: bucket.tunjanganJasa, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
+                if (bucket.kasPayroll > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Kas Keluar Pembayaran Payroll Neto (' + payrollMonth + ')', akunDebit: '', akunKredit: '1-1100', debit: 0, kredit: bucket.kasPayroll, isManual: false, tipeJurnal: 'Otomatis' });
+                if (bucket.potKasbon > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Potongan Kasbon - Piutang Karyawan (' + payrollMonth + ')', akunDebit: '', akunKredit: '1-1310', debit: 0, kredit: bucket.potKasbon, isManual: false, tipeJurnal: 'Otomatis' });
+                if (bucket.potWisata > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Potongan Wisata - Titipan Karyawan (' + payrollMonth + ')', akunDebit: '', akunKredit: '2-1410', debit: 0, kredit: bucket.potWisata, isManual: false, tipeJurnal: 'Otomatis' });
+                if (bucket.thr > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Pembentukan Kewajiban THR (' + payrollMonth + ')', akunDebit: '5-2200', akunKredit: '2-1500', debit: bucket.thr, kredit: bucket.thr, isManual: false, tipeJurnal: 'Otomatis' });
+            });
 
             // Mutasi Dana THR: penyisihan menambah aset 1-1600, pembayaran menguranginya.
             // Penyisihan = Debit Dana THR, Kredit Kas/Bank.
@@ -696,12 +696,18 @@ window.AppKeuanganAkuntansi = {
         var akun = this.COA[akunId];
         var saldo = 0;
         
-        // FIX #9: Saldo awal dihitung terpisah dan benar
-        this.dataSaldoAwal.forEach(function(sa) {
-            if (sa.akunId === akunId) {
-                saldo = (sa.tipe === 'debit') ? sa.nominal : -sa.nominal;
-            }
+        // Saldo awal dari pembukaan buku v2 adalah titik awal buku besar.
+        var opening = this.dataSaldoAwal.find(function(sa) {
+            return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted';
         });
+        if (opening && opening.coaBalances && opening.coaBalances[akunId]) {
+            var openingRow = opening.coaBalances[akunId];
+            saldo = (Number(openingRow.debit) || 0) - (Number(openingRow.credit) || 0);
+        } else {
+            this.dataSaldoAwal.forEach(function(sa) {
+                if (sa.akunId === akunId) saldo = (sa.tipe === 'debit') ? sa.nominal : -sa.nominal;
+            });
+        }
 
         var html = '<table class="w-full text-xs"><thead><tr class="bg-slate-50 dark:bg-slate-900 text-slate-500 uppercase">';
         html += '<th class="px-3 py-3 text-left">Tanggal</th><th class="px-3 py-3 text-left">Keterangan</th><th class="px-3 py-3 text-right">Debit</th><th class="px-3 py-3 text-right">Kredit</th><th class="px-3 py-3 text-right">Saldo</th>';
@@ -764,7 +770,7 @@ window.AppKeuanganAkuntansi = {
     // ========== TAB 4: LAPORAN LABA RUGI ==========
     renderLabaRugi: function() {
         var container = document.getElementById('akuntansi-content');
-        var saldos = this.hitungSaldoAkun();
+        var saldos = this.hitungSaldoAkunPeriode();
 
         var penjNonPPN = saldos['4-1100'].kredit;
         var penjPPN = saldos['4-1200'].kredit;
@@ -877,7 +883,7 @@ window.AppKeuanganAkuntansi = {
         var html = '<div class="flex justify-end mb-4"><button onclick="AppKeuanganAkuntansi.exportPDF(\'neraca\')" class="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i> Export PDF</button></div>';
         html += '<div class="bg-white dark:bg-slate-800 rounded-xl border p-6 max-w-4xl mx-auto">';
         html += '<h3 class="text-center font-bold text-lg mb-1">Neraca (Balance Sheet)</h3>';
-        html += '<p class="text-center text-sm text-slate-500 mb-6">Per ' + new Date().toLocaleDateString('id-ID') + '</p>';
+        html += '<p class="text-center text-sm text-slate-500 mb-6">Per ' + new Date(MesinKeuangan.periodEndDate(this.currentMonth) + 'T00:00:00').toLocaleDateString('id-ID') + '</p>';
         html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-8">';
         
         var totalAset = 0;
@@ -1166,6 +1172,19 @@ window.AppKeuanganAkuntansi = {
         return saldos;
     },
 
+    // Laba rugi harus memakai mutasi pada bulan terpilih saja. Neraca dan
+    // neraca saldo tetap memakai saldo pembukaan + seluruh jurnal sejak cutoff.
+    hitungSaldoAkunPeriode: function() {
+        var startDate = this.currentMonth + '-01';
+        var endDate = MesinKeuangan.periodEndDate(this.currentMonth);
+        var opening = this.dataSaldoAwal.find(function(sa) {
+            return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted';
+        });
+        var openingDate = opening ? MesinKeuangan.dateKey(opening.tanggalEfektif) : null;
+        if (openingDate && openingDate > startDate) startDate = openingDate;
+        return MesinKeuangan.summarizeJournal(this.dataJurnal, this.COA, startDate, endDate);
+    },
+
     // FIX #10: Export Excel Jurnal menampilkan Tipe Jurnal
     exportJurnalExcel: function() {
         var data = [['Tanggal', 'Keterangan', 'Akun', 'Debit', 'Kredit', 'Tipe Jurnal']];
@@ -1187,7 +1206,7 @@ window.AppKeuanganAkuntansi = {
     exportPDF: function(tipe) {
         const { jsPDF } = window.jspdf;
         var doc = new jsPDF();
-        var saldos = this.hitungSaldoAkun();
+        var saldos = tipe === 'labaRugi' ? this.hitungSaldoAkunPeriode() : this.hitungSaldoAkun();
 
         if (tipe === 'labaRugi') {
             doc.text("Laporan Laba Rugi - Aulia Apotek Klinik", 105, 15, { align: 'center' });
@@ -1271,7 +1290,15 @@ window.AppKeuanganAkuntansi = {
         if (!akunId) { Utils.toast('Pilih akun terlebih dahulu.', 'error'); return; }
         var akun = this.COA[akunId];
         var saldo = 0;
-        this.dataSaldoAwal.forEach(function(sa) { if (sa.akunId === akunId) saldo = (sa.tipe === 'debit') ? sa.nominal : -sa.nominal; });
+        var opening = this.dataSaldoAwal.find(function(sa) {
+            return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted';
+        });
+        if (opening && opening.coaBalances && opening.coaBalances[akunId]) {
+            var openingRow = opening.coaBalances[akunId];
+            saldo = (Number(openingRow.debit) || 0) - (Number(openingRow.credit) || 0);
+        } else {
+            this.dataSaldoAwal.forEach(function(sa) { if (sa.akunId === akunId) saldo = (sa.tipe === 'debit') ? sa.nominal : -sa.nominal; });
+        }
 
         var data = [['Buku Besar: ' + akunId + ' - ' + akun.nama], ['Periode: ' + this.currentMonth], [], ['Tanggal', 'Keterangan', 'Debit', 'Kredit', 'Saldo']];
         data.push(['', 'Saldo Awal', '', '', (saldo >= 0 ? saldo : -saldo) + ' (' + (saldo >= 0 ? 'D' : 'K') + ')']);

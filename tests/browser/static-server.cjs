@@ -3,7 +3,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '../..');
-const port = Number(process.env.PW_TEST_PORT || 43019);
+// Keep this calculation in sync with playwright.config.cjs. GitHub Actions
+// runs receive a unique port; PW_TEST_PORT remains available for local runs.
+const runId = Number(process.env.GITHUB_RUN_ID || 0);
+const runAttempt = Number(process.env.GITHUB_RUN_ATTEMPT || 1);
+const defaultPort = runId
+  ? 40000 + ((runId + runAttempt * 997) % 20000)
+  : 43019;
+const port = Number(process.env.PW_TEST_PORT || defaultPort);
 const mime = {
   '.css': 'text/css',
   '.html': 'text/html',
@@ -23,7 +30,7 @@ const server = http.createServer((req, res) => {
     server.close();
     return;
   }
-  const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
   const file = path.resolve(root, relative);
   if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
     res.writeHead(404).end('Not Found');

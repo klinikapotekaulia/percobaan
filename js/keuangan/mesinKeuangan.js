@@ -24,9 +24,30 @@
     }
     return null;
   }
+  function periodEndDate(period) {
+    var match = String(period || '').match(/^(\d{4})-(\d{2})$/);
+    if (!match) return null;
+    var year = Number(match[1]), month = Number(match[2]);
+    if (month < 1 || month > 12) return null;
+    return match[1] + '-' + match[2] + '-' + String(new Date(year, month, 0).getDate()).padStart(2, '0');
+  }
   function inRange(value, startDate, endDate) {
     var key = dateKey(value);
     return !!key && (!startDate || key >= startDate) && (!endDate || key <= endDate);
+  }
+  // Ringkas jurnal hanya untuk satu periode laporan. Saldo pembukaan tidak
+  // dimasukkan ke laba rugi; fungsi ini hanya menjumlahkan mutasi jurnal periode.
+  function summarizeJournal(rows, chart, startDate, endDate) {
+    var balances = {};
+    Object.keys(chart || {}).forEach(function (code) {
+      balances[code] = { debit: 0, kredit: 0 };
+    });
+    safeArray(rows).forEach(function (row) {
+      if (!inRange(row && row.tanggal, startDate, endDate)) return;
+      if (row.akunDebit && balances[row.akunDebit]) balances[row.akunDebit].debit += amount(row.debit);
+      if (row.akunKredit && balances[row.akunKredit]) balances[row.akunKredit].kredit += amount(row.kredit);
+    });
+    return balances;
   }
   function paymentAccount(value) {
     var method = String(value || '').trim().toLowerCase();
@@ -498,6 +519,65 @@
     };
   }
 
+  // Saldo utang pemasok buku baru = utang saat pembukaan + faktur baru - pembayaran
+  // setelah cutoff. Pembayaran faktur tertaut dihitung sekali; pembayaran yang sudah
+  // tercatat pada faktur tetapi belum punya kasKeluar dihitung sebagai unlinked payment.
+  function calculateSupplierLiability(input) {
+    input = input || {};
+    var opening = input.opening || {};
+    var effectiveDate = dateKey(opening.tanggalEfektif || opening.effectiveDate);
+    var endDate = dateKey(input.endDate);
+    var openingRow = (opening.coaBalances || {})['2-1100'] || {};
+    var openingBalance = Math.max(0, amount(openingRow.credit) - amount(openingRow.debit));
+    var linked = {};
+    var paymentTotal = 0;
+    safeArray(input.payments).forEach(function(row) {
+      if (row.status && row.status !== 'approved') return;
+      var date = dateKey(row.tanggal || row.createdAt);
+      if (!inRange(date, effectiveDate, endDate)) return;
+      var category = String(row.kategori || '').toLowerCase();
+      var type = String(row.tipeArusKas || '').toLowerCase();
+      if (category !== 'hutang usaha' && type !== 'pelunasan_hutang') return;
+      var value = firstAmount(row, ['jumlah', 'nominal', 'total']);
+      paymentTotal += value;
+      var id = row.referenceId || row.pembelianId || row.purchaseId || row.fakturId;
+      if (id) linked[String(id)] = (linked[String(id)] || 0) + value;
+    });
+    var supplierCredits = 0;
+    safeArray(input.returns).forEach(function(row) {
+      if (String(row.status || '').toLowerCase() !== 'dikonfirmasi') return;
+      var date = dateKey(row.tanggal || row.createdAt);
+      if (!inRange(date, effectiveDate, endDate)) return;
+      if (row.jenisRetur === 'uang') supplierCredits += firstAmount(row, ['totalNilai', 'jumlah', 'nominal']);
+      else if (row.jenisRetur === 'barang') {
+        var normalizedReturn = normalizeReturn(row);
+        supplierCredits += normalizedReturn.inventoryOut + normalizedReturn.outputTax;
+      }
+    });
+    var newPurchases = 0, unlinkedPayments = 0, purchaseCount = 0;
+    safeArray(input.purchases).forEach(function(row) {
+      var normalized = normalizePurchase(row);
+      if (!normalized.date || !inRange(normalized.date, effectiveDate, endDate) || normalized.liabilityStatus === 'ditolak' || normalized.liabilityStatus === 'menunggu_approve') return;
+      newPurchases += normalized.amount;
+      purchaseCount++;
+      var id = String(row.id || row.purchaseId || '');
+      var linkedAmount = linked[id] || 0;
+      unlinkedPayments += Math.max(0, normalized.paidAmount - linkedAmount);
+    });
+    var balance = openingBalance + newPurchases - paymentTotal - unlinkedPayments - supplierCredits;
+    return {
+      asOf: endDate,
+      openingBalance: openingBalance,
+      newPurchases: newPurchases,
+      payments: paymentTotal,
+      unlinkedPayments: unlinkedPayments,
+      supplierCredits: supplierCredits,
+      purchaseCount: purchaseCount,
+      balance: Math.max(0, balance),
+      verified: !!effectiveDate && !!endDate
+    };
+  }
+
   function calculateLedgerBalances(input) {
     input = input || {};
     var opening = input.opening || {};
@@ -655,6 +735,8 @@
     amount: amount,
     dateKey: dateKey,
     inRange: inRange,
+    summarizeJournal: summarizeJournal,
+    periodEndDate: periodEndDate,
     paymentAccount: paymentAccount,
     normalizeSale: normalizeSale,
     summarizeSales: summarizeSales,
@@ -668,6 +750,7 @@
     summarizeFinancial: summarizeFinancial,
     openingFromActualSaldoAwal: openingFromActualSaldoAwal,
     createOpeningBook: createOpeningBook,
+    calculateSupplierLiability: calculateSupplierLiability,
     calculateLedgerBalances: calculateLedgerBalances,
     calculateBalances: calculateBalances,
     calculate: calculateBalances

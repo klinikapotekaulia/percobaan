@@ -80,6 +80,7 @@ async function main() {
       await setDoc(doc(db, 'kasKeluar/kas-demo'), { label: 'Kas sintetis' });
       await setDoc(doc(db, 'payrollHistory/payroll-demo'), { label: 'Payroll sintetis' });
       await setDoc(doc(db, 'jurnalManual/jurnal-demo'), { tanggal: '2026-01-01', keterangan: 'Jurnal sintetis' });
+      await setDoc(doc(db, 'kasMasuk/kasmasuk-demo'), { tanggal: '2026-01-01', jumlah: 100, status: 'approved' });
       await setDoc(doc(db, 'auditLog/audit-demo'), { label: 'Audit sintetis' });
       await setDoc(doc(db, 'groupChat/chat-demo'), { label: 'Chat sintetis', senderId: 'alice' });
       await setDoc(doc(db, 'pengaturanGaji/settings-demo'), { label: 'Pengaturan sintetis' });
@@ -134,6 +135,10 @@ async function main() {
     await assertSucceeds(getDoc(doc(finance, 'rekeningSaldo/rekening-demo')));
     await assertSucceeds(getDoc(doc(finance, 'mutasiSaldo/mutasi-demo')));
     await assertSucceeds(getDoc(doc(finance, 'jurnalManual/jurnal-demo')));
+    await assertSucceeds(getDoc(doc(finance, 'kasMasuk/kasmasuk-demo')));
+    await assertSucceeds(setDoc(doc(finance, 'kasMasuk/kasmasuk-finance'), { tanggal: '2026-01-02', jumlah: 100, status: 'approved' }));
+    await assertFails(updateDoc(doc(finance, 'kasMasuk/kasmasuk-demo'), { jumlah: 200 }));
+    await assertFails(deleteDoc(doc(finance, 'kasMasuk/kasmasuk-demo')));
     await assertSucceeds(setDoc(doc(finance, 'jurnalManual/jurnal-finance'), { tanggal: '2026-01-02', keterangan: 'Jurnal keuangan' }));
     const mutationRecord = {
       tipe: 'transfer_internal', dariId: 'kas', dariNama: 'Kas', keId: 'rekening-demo',
@@ -160,6 +165,8 @@ async function main() {
     await assertSucceeds(getDoc(doc(psa, 'rekeningSaldo/rekening-demo')));
     await assertSucceeds(getDoc(doc(psa, 'mutasiSaldo/mutasi-demo')));
     await assertSucceeds(getDoc(doc(psa, 'jurnalManual/jurnal-demo')));
+    await assertSucceeds(getDoc(doc(psa, 'kasMasuk/kasmasuk-demo')));
+    await assertFails(setDoc(doc(psa, 'kasMasuk/kasmasuk-psa'), { tanggal: '2026-01-02', jumlah: 100, status: 'approved' }));
     await assertFails(setDoc(doc(psa, 'jurnalManual/jurnal-psa'), { tanggal: '2026-01-02', keterangan: 'Tidak boleh menulis' }));
     await assertFails(setDoc(doc(psa, 'mutasiSaldo/mutasi-psa'), {
       tipe: 'transfer_internal', dariId: 'kas', keId: 'rekening-demo', nominal: 10, tanggal: '2026-01-02'
@@ -200,12 +207,13 @@ async function main() {
       mutasiSaldo: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
       auditLog: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
       jurnalManual: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
+      kasMasuk: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false },
       groupChat: { admin: true, finance: true, psa: true, alice: true, clinic: true, doctor: true, developer: false },
       pengaturanGaji: { admin: true, finance: true, psa: true, alice: false, clinic: false, doctor: false, developer: false }
     };
     const syntheticIds = {
       transaksi: 'transaksi-demo', pembelian: 'pembelian-demo', pasien: 'pasien-demo',
-      rekamMedis: 'rekam-demo', kasKeluar: 'kas-demo', payrollHistory: 'payroll-demo',
+      rekamMedis: 'rekam-demo', kasKeluar: 'kas-demo', kasMasuk: 'kasmasuk-demo', payrollHistory: 'payroll-demo',
       rekeningSaldo: 'rekening-demo', mutasiSaldo: 'mutasi-demo', auditLog: 'audit-demo',
       groupChat: 'chat-demo', pengaturanGaji: 'settings-demo', jurnalManual: 'jurnal-demo'
     };

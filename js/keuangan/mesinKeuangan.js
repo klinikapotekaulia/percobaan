@@ -95,8 +95,9 @@
     var itemHppKnown = lines.every(function (item) { return item.validForHpp; });
     var actions = safeArray(row.tindakanItems);
     var actionRevenue = hasValue(row, 'totalTindakan') ? amount(row.totalTindakan) : actions.reduce(function (sum, item) { return sum + amount(item.hargaJual); }, 0);
-    var actionCostKnown = actions.every(function (item) { return hasValue(item, 'modal'); });
+    var actionCostKnown = actionRevenue <= 0 || (actions.length > 0 && actions.every(function (item) { return hasValue(item, 'modal'); }));
     var actionCost = actions.reduce(function (sum, item) { return sum + amount(item.modal); }, 0);
+    if (actionRevenue > 0 && !actionCostKnown) warnings.push('Modal tindakan belum dapat diverifikasi: rincian tindakan atau nilai modal belum tersedia.');
     var unit = String(row.unitUsaha || row.departemen || row.tipe || '').toLowerCase();
     var clinic = unit.indexOf('klinik') >= 0 || unit.indexOf('tindakan') >= 0;
     var apotek = unit.indexOf('apotek') >= 0 || unit.indexOf('resep_') >= 0;
@@ -209,9 +210,11 @@
     var payment = paymentAccount(row.metodePembayaran || row.metodeBayar);
     var paymentMethod = String(row.metodePembayaran || row.metodeBayar || '').trim().toLowerCase();
     var status = String(row.statusPelunasan || row.status || '').toLowerCase();
-    var unpaid = ['ditolak', 'belum_lunas', 'belum', 'menunggu_approve', 'kredit'].indexOf(status) >= 0 || payment === null;
+    var unpaid = ['belum_lunas', 'belum', 'menunggu_approve', 'kredit'].indexOf(status) >= 0 || payment === null || status === 'ditolak';
     var paidAmountKnown = ['jumlahDibayar', 'totalDibayar', 'nominalDibayar'].some(function (key) { return hasValue(row, key); });
-    var paidAmount = unpaid ? 0 : (paidAmountKnown ? firstAmount(row, ['jumlahDibayar', 'totalDibayar', 'nominalDibayar']) : (status === 'sebagian' ? 0 : firstAmount(row, ['totalHarga', 'nominal'])));
+    // Ditolak adalah status permintaan pembayaran, bukan pelunasan faktur.
+    // Jika nominal pembayaran aktual tercatat, tetap akui hanya sebesar nominal tersebut.
+    var paidAmount = paidAmountKnown ? Math.min(firstAmount(row, ['jumlahDibayar', 'totalDibayar', 'nominalDibayar']), firstAmount(row, ['totalHarga', 'nominal'])) : (unpaid || status === 'sebagian' ? 0 : firstAmount(row, ['totalHarga', 'nominal']));
     if (status === 'sebagian' && !paidAmountKnown) warnings.push('Nominal pembayaran sebagian pembelian historis tidak tersedia.');
     return {
       date: dateKey(row.tanggal || row.createdAt),
@@ -227,7 +230,7 @@
       paidFromCash: payment === 'cash' && paidAmount > 0,
       paidAmount: paidAmount,
       paidAccount: paidAmount > 0 ? payment : null,
-      unpaidAmount: status === 'lunas' || status === 'ditolak' ? 0 : Math.max(0, firstAmount(row, ['totalHarga', 'nominal']) - paidAmount),
+      unpaidAmount: status === 'lunas' ? 0 : Math.max(0, firstAmount(row, ['totalHarga', 'nominal']) - paidAmount),
       liabilityStatus: status,
       warnings: warnings
     };
@@ -239,12 +242,34 @@
     var gross = hasValue(row, 'grossPayroll') ? amount(row.grossPayroll) : firstAmount(row, ['totalGaji']) + firstAmount(row, ['potKasbon']) + firstAmount(row, ['potWisata']);
     var cash = hasValue(row, 'netPay') ? amount(row.netPay) : firstAmount(row, ['totalGaji']);
     return {
+      // Periode bulan menentukan beban akrual; tanggalBayar tetap disimpan terpisah
+      // untuk arus kas dan rekonsiliasi pembayaran.
       date: dateKey(row.tanggalBayar || row.tanggal || row.createdAt),
       period: row.bulan || row.periode || null,
+      expenseDate: (row.bulan || row.periode) ? String(row.bulan || row.periode).slice(0, 7) + '-01' : dateKey(row.tanggalBayar || row.tanggal || row.createdAt),
       grossExpense: gross,
       cashPaid: cash,
       grossKnown: grossKnown,
       warning: hasValue(row, 'grossPayroll') ? null : 'Payroll memakai field historis totalGaji sebagai fallback.'
+    };
+  }
+
+
+  function normalizeTransfer(row) {
+    row = row || {};
+    function code(id, name) {
+      var key = String(id || '').toLowerCase();
+      var label = String(name || '').toLowerCase();
+      if (['cash', 'kas', 'tunai'].indexOf(key) >= 0 || label.indexOf('kas') >= 0 || label.indexOf('tunai') >= 0) return '1-1100';
+      return '1-1200'; // QRIS dan seluruh rekening bank berada pada akun aset lancar yang sama.
+    }
+    return {
+      date: dateKey(row.tanggal || row.createdAt),
+      amount: firstAmount(row, ['nominal', 'jumlah']),
+      fromCode: code(row.dariId || row.dari, row.dariNama || row.dariAkun),
+      toCode: code(row.keId || row.ke, row.keNama || row.keAkun),
+      fromName: row.dariNama || row.dariAkun || row.dariId || 'Kas/Bank',
+      toName: row.keNama || row.keAkun || row.keId || 'Kas/Bank'
     };
   }
 
@@ -277,13 +302,13 @@
     input = input || {};
     var sales = summarizeSales(input.sales || [], { startDate: input.startDate, endDate: input.endDate });
     var purchases = safeArray(input.purchases).map(normalizePurchase).filter(function (row) {
-      return row.liabilityStatus !== 'ditolak' && (!input.startDate && !input.endDate || inRange(row.date, input.startDate, input.endDate));
+      return (!input.startDate && !input.endDate || inRange(row.date, input.startDate, input.endDate));
     });
     var expenses = safeArray(input.expenses).map(classifyExpense).filter(function (row) {
       return (!row.status || row.status === 'approved') && ((!input.startDate && !input.endDate) || inRange(row.date, input.startDate, input.endDate));
     });
     var payroll = safeArray(input.payroll).map(normalizePayroll).filter(function (row) {
-      return (!input.startDate && !input.endDate) || (row.date ? inRange(row.date, input.startDate, input.endDate) : row.period === String(input.startDate || '').slice(0, 7));
+      return (!input.startDate && !input.endDate) || (row.period ? String(row.period).slice(0, 7) === String(input.startDate || '').slice(0, 7) : inRange(row.date, input.startDate, input.endDate));
     });
     var otherIncome = safeArray(input.otherIncome).reduce(function (sum, row) {
       return sum + ((!input.startDate && !input.endDate || inRange(row.tanggal || row.createdAt, input.startDate, input.endDate)) ? firstAmount(row, ['jumlah', 'nominal', 'totalAkhir']) : 0);
@@ -555,6 +580,7 @@
     normalizePurchase: normalizePurchase,
     effectivePpnRate: effectivePpnRate,
     normalizePayroll: normalizePayroll,
+    normalizeTransfer: normalizeTransfer,
     normalizeReturn: normalizeReturn,
     classifyExpense: classifyExpense,
     summarizeFinancial: summarizeFinancial,

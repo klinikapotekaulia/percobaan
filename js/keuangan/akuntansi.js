@@ -1290,20 +1290,27 @@ window.AppKeuanganAkuntansi = {
         if (!akunId) { Utils.toast('Pilih akun terlebih dahulu.', 'error'); return; }
         var akun = this.COA[akunId];
         var saldo = 0;
+        var reportEndDate = MesinKeuangan.periodEndDate(this.currentMonth);
         var opening = this.dataSaldoAwal.find(function(sa) {
             return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted';
         });
-        if (opening && opening.coaBalances && opening.coaBalances[akunId]) {
+        var openingDate = opening ? MesinKeuangan.dateKey(opening.tanggalEfektif) : null;
+        if (opening && openingDate && reportEndDate && openingDate <= reportEndDate && opening.coaBalances && opening.coaBalances[akunId]) {
             var openingRow = opening.coaBalances[akunId];
             saldo = (Number(openingRow.debit) || 0) - (Number(openingRow.credit) || 0);
-        } else {
+        } else if (!opening) {
             this.dataSaldoAwal.forEach(function(sa) { if (sa.akunId === akunId) saldo = (sa.tipe === 'debit') ? sa.nominal : -sa.nominal; });
         }
 
         var data = [['Buku Besar: ' + akunId + ' - ' + akun.nama], ['Periode: ' + this.currentMonth], [], ['Tanggal', 'Keterangan', 'Debit', 'Kredit', 'Saldo']];
         data.push(['', 'Saldo Awal', '', '', (saldo >= 0 ? saldo : -saldo) + ' (' + (saldo >= 0 ? 'D' : 'K') + ')']);
 
-        this.dataJurnal.filter(function(j) { return j.akunDebit === akunId || j.akunKredit === akunId; })
+        this.dataJurnal.filter(function(j) {
+            var journalDate = MesinKeuangan.dateKey(j.tanggal);
+            return (j.akunDebit === akunId || j.akunKredit === akunId) &&
+                !!journalDate && !!reportEndDate && journalDate <= reportEndDate &&
+                (!openingDate || journalDate >= openingDate);
+        })
             .sort(function(a, b) { return (a.tanggal || '').localeCompare(b.tanggal || ''); })
             .forEach(function(j) {
                 var debit = j.akunDebit === akunId ? (j.debit || 0) : 0;

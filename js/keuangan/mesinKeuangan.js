@@ -354,17 +354,32 @@
     var payroll = safeArray(input.payroll).map(normalizePayroll).filter(function (row) {
       return (!input.startDate && !input.endDate) || (row.period ? String(row.period).slice(0, 7) === String(input.startDate || '').slice(0, 7) : inRange(row.date, input.startDate, input.endDate));
     });
-    var otherIncome = safeArray(input.otherIncome).reduce(function (sum, row) {
+    var otherIncomeRows = safeArray(input.otherIncome);
+    var otherIncomeIds = {};
+    otherIncomeRows.forEach(function (row) {
+      if (row.id) otherIncomeIds[String(row.id)] = true;
+      if (row.referenceId) otherIncomeIds[String(row.referenceId)] = true;
+    });
+    var otherIncome = otherIncomeRows.reduce(function (sum, row) {
       return sum + ((!input.startDate && !input.endDate || inRange(row.tanggal || row.createdAt, input.startDate, input.endDate)) ? firstAmount(row, ['jumlah', 'nominal', 'totalAkhir']) : 0);
     }, 0);
-    var cashIncome = safeArray(input.cashIncome).reduce(function (sum, row) {
-      var approved = !row.status || String(row.status).toLowerCase() === 'approved';
+    // A supplier return can be represented by a return document and its linked cash
+    // receipt. Only the cash receipt belongs in cash flow; never turn it into income.
+    // De-duplicate cash receipts by referenceId and against already-listed income IDs.
+    var seenCashReferences = {};
+    var cashIncomeRows = safeArray(input.cashIncome).filter(function (row) {
+      if (row.status && String(row.status).toLowerCase() !== 'approved') return false;
+      var reference = row.referenceId ? String(row.referenceId) : '';
+      if (reference && (otherIncomeIds[reference] || seenCashReferences[reference])) return false;
+      if (reference) seenCashReferences[reference] = true;
+      return true;
+    });
+    var cashIncome = cashIncomeRows.reduce(function (sum, row) {
       var inPeriod = !input.startDate && !input.endDate || inRange(row.tanggal || row.createdAt, input.startDate, input.endDate);
-      return sum + (approved && inPeriod ? firstAmount(row, ['jumlah', 'nominal', 'totalAkhir']) : 0);
+      return sum + (inPeriod ? firstAmount(row, ['jumlah', 'nominal', 'totalAkhir']) : 0);
     }, 0);
-    var cashIncomeForProfit = safeArray(input.cashIncome).reduce(function (sum, row) {
-      var approved = !row.status || String(row.status).toLowerCase() === 'approved';
-      var included = approved && row.jenisArusKas !== 'retur_supplier' && (!input.startDate && !input.endDate || inRange(row.tanggal || row.createdAt, input.startDate, input.endDate));
+    var cashIncomeForProfit = cashIncomeRows.reduce(function (sum, row) {
+      var included = row.jenisArusKas !== 'retur_supplier' && (!input.startDate && !input.endDate || inRange(row.tanggal || row.createdAt, input.startDate, input.endDate));
       return sum + (included ? firstAmount(row, ['jumlah', 'nominal', 'totalAkhir']) : 0);
     }, 0);
     var operationalExpense = 0, debtPayments = 0, payrollCash = 0, thrCash = 0, assetPurchases = 0;

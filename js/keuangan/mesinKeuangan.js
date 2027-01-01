@@ -361,10 +361,19 @@
     var payrollExpense = payroll.reduce(function (sum, row) { return sum + row.grossExpense; }, 0);
     var thrExpense = payroll.reduce(function (sum, row) { return sum + firstAmount(row, ['thrBulanIni']); }, 0);
     var purchaseRows = purchases.reduce(function (sum, row) { return sum + row.amount; }, 0);
-    var cashPurchases = purchases.filter(function (row) { return row.paidAccount === 'cash'; }).reduce(function (sum, row) { return sum + row.paidAmount; }, 0);
-    var qrisPurchases = purchases.filter(function (row) { return row.paidAccount === 'qris'; }).reduce(function (sum, row) { return sum + row.paidAmount; }, 0);
-    var bankPurchases = purchases.filter(function (row) { return row.paidAccount === 'bank'; }).reduce(function (sum, row) { return sum + row.paidAmount; }, 0);
+    var purchasePaymentReconciliation = reconcilePurchasePayments(input.purchases || [], input.expenses || []);
+    var unlinkedPaidPurchases = 0, cashPurchases = 0, qrisPurchases = 0, bankPurchases = 0;
+    purchasePaymentReconciliation.forEach(function (payment, index) {
+      var residual = payment.unlinkedPaidAmount;
+      var normalized = purchases[index];
+      unlinkedPaidPurchases += residual;
+      if (normalized && normalized.paidAccount === 'cash') cashPurchases += residual;
+      else if (normalized && normalized.paidAccount === 'qris') qrisPurchases += residual;
+      else if (normalized && normalized.paidAccount === 'bank') bankPurchases += residual;
+    });
     var creditPurchases = purchases.filter(function (row) { return row.isCredit; }).reduce(function (sum, row) { return sum + row.amount; }, 0);
+    // Invoice paid total remains the full amount; cash flow uses only the part not
+    // already represented by linked approved kasKeluar documents.
     var paidPurchases = purchases.reduce(function (sum, row) { return sum + row.paidAmount; }, 0);
     var grossProfit = sales.revenueNet - sales.hpp - sales.actionCost;
     var cashInflow = sales.receipts.cash + sales.receipts.qris + sales.receipts.bank + cashIncome + otherIncome;
@@ -381,8 +390,8 @@
       grossProfit: grossProfit,
       netProfit: grossProfit - operationalExpense - payrollExpense - thrExpense + otherIncome + cashIncomeForProfit,
       cashInflow: cashInflow,
-      cashOutflow: paidPurchases + operationalExpense + debtPayments + payrollCash + thrCash + assetPurchases,
-      cashFlow: cashInflow - paidPurchases - operationalExpense - debtPayments - payrollCash - thrCash - assetPurchases,
+      cashOutflow: unlinkedPaidPurchases + operationalExpense + debtPayments + payrollCash + thrCash + assetPurchases,
+      cashFlow: cashInflow - unlinkedPaidPurchases - operationalExpense - debtPayments - payrollCash - thrCash - assetPurchases,
       verified: input.sourcesComplete === true && warnings.length === 0 && sales.verifiedHpp && sales.verifiedTax && purchases.every(function (row) { return row.taxKnown; }) && payroll.every(function (row) { return row.grossKnown; }),
       warnings: warnings
     };

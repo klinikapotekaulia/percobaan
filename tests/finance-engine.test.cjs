@@ -252,5 +252,16 @@ assert.equal(purchasePayments[1].linkedPaymentAmount,300);
 assert.equal(purchasePayments[1].unlinkedPaidAmount,700);
 assert.equal(purchasePayments[2].unlinkedPaidAmount,500);
 
+
+const linkedDebtCashFlow = engine.summarizeFinancial({
+ sales:[],expenses:[{tanggal:'2026-12-15',jumlah:1000,status:'approved',kategori:'Hutang Usaha',referenceId:'inv-debt'}],
+ purchases:[{id:'inv-debt',tanggal:'2026-12-01',totalHarga:1000,totalPPN:0,metodePembayaran:'kredit',statusPelunasan:'lunas'}],
+ payroll:[],otherIncome:[],cashIncome:[],startDate:'2026-12-01',endDate:'2026-12-31'
+});
+assert.equal(linkedDebtCashFlow.purchases.paid,1000);
+assert.equal(linkedDebtCashFlow.expenses.debtPayments,1000);
+assert.equal(linkedDebtCashFlow.cashOutflow,1000);
+assert.equal(linkedDebtCashFlow.cashFlow,-1000);
+
 console.log('finance engine: all synthetic assertions passed');
 

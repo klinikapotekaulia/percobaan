@@ -44,13 +44,15 @@ const supplierLiability = engine.calculateSupplierLiability({
   {tanggal:'2027-01-12',jumlah:200,status:'approved',kategori:'Hutang Usaha',referenceId:'old-invoice'},
   {tanggal:'2027-01-15',jumlah:300,status:'approved',kategori:'Hutang Usaha',referenceId:'new-invoice'}
  ],
+ returns:[{tanggal:'2027-01-20',status:'dikonfirmasi',jenisRetur:'uang',totalNilai:100}],
  endDate:'2027-01-31'
 });
 assert.equal(supplierLiability.openingBalance,1000);
 assert.equal(supplierLiability.newPurchases,1100);
 assert.equal(supplierLiability.payments,500);
 assert.equal(supplierLiability.unlinkedPayments,300);
-assert.equal(supplierLiability.balance,1300);
+assert.equal(supplierLiability.supplierCredits,100);
+assert.equal(supplierLiability.balance,1200);
 
 const journalPeriod = engine.summarizeJournal([
  {tanggal:'2026-12-31',akunKredit:'4-1100',kredit:900},

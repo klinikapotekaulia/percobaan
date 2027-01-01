@@ -203,6 +203,7 @@ async function main() {
       status: 'aktif', tema: 'default', createdAt: now
     }));
     await assertFails(updateDoc(doc(finance, 'users/alice'), { role: 'psa' }));
+    await assertSucceeds(updateDoc(doc(finance, 'users/psa'), { nama: 'Pemilik Diperbarui', role: 'psa', status: 'aktif', tema: 'default', createdAt: now }));
     await assertSucceeds(setDoc(doc(admin, 'users/psa-created'), {
       nama: 'Pemilik Baru', email: 'owner@example.invalid', role: 'psa',
       status: 'aktif', tema: 'default', createdAt: now

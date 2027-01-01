@@ -9,10 +9,10 @@ const result = engine.calculate({
  {tanggal:'2027-01-03',jumlah:800,sumberDana:'transfer'},
  {tanggal:'2027-01-04',jumlah:999,metodeBayar:'cash'}],
  expenses:[
- {tanggal:'2026-12-02',jumlah:100,status:'approved',akunDebit:'cash'},
- {tanggal:'2026-12-03',jumlah:700,status:'approved',akunDebit:'bank'},
- {tanggal:'2026-12-03',jumlah:300,status:'pending',akunDebit:'cash'}],
- transfers:[{tanggal:'2026-12-03',nominal:500,dariId:'cash',keId:'bank'}],
+ {tanggal:'2027-01-02',jumlah:100,status:'approved',akunDebit:'cash'},
+ {tanggal:'2027-01-03',jumlah:700,status:'approved',akunDebit:'bank'},
+ {tanggal:'2027-01-03',jumlah:300,status:'pending',akunDebit:'cash'}],
+ transfers:[{tanggal:'2027-01-03',nominal:500,dariId:'cash',keId:'bank'}],
  startDate:'2027-01-01',endDate:'2027-01-04',sourcesComplete:true
 });
 assert.deepEqual(result.balances,{cash:1699,qris:600,bank:5600});

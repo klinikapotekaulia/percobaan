@@ -170,5 +170,48 @@ const afterCutoff=engine.calculateLedgerBalances({
 });
 assert.equal(afterCutoff.balances['bca-01'],4000);
 
+
+const rejectedPayment = engine.normalizePurchase({
+ tanggal:'2026-12-12',totalHarga:1000,metodePembayaran:'kredit',
+ statusPelunasan:'ditolak'
+});
+assert.equal(rejectedPayment.paidAmount,0);
+assert.equal(rejectedPayment.unpaidAmount,1000);
+const rejectedWithRecordedPayment = engine.normalizePurchase({
+ tanggal:'2026-12-12',totalHarga:1000,metodePembayaran:'transfer',
+ statusPelunasan:'ditolak',jumlahDibayar:250
+});
+assert.equal(rejectedWithRecordedPayment.paidAmount,250);
+assert.equal(rejectedWithRecordedPayment.unpaidAmount,750);
+const actionCostMissing = engine.normalizeSale({
+ tanggal:'2026-12-12',tipe:'resep_klinik',totalAkhir:500,totalTindakan:500,
+ items:[],tindakanItems:[]
+});
+assert.equal(actionCostMissing.actionCostKnown,false);
+assert.match(actionCostMissing.warnings.join(' '),/Modal tindakan belum dapat diverifikasi/);
+const payrollPaidNextMonth = engine.normalizePayroll({
+ bulan:'2026-12',tanggalBayar:'2027-01-02',grossPayroll:1200,netPay:1000
+});
+assert.equal(payrollPaidNextMonth.period,'2026-12');
+const payrollPeriodSummary = engine.summarizeFinancial({
+ sales:[],expenses:[],purchases:[],
+ payroll:[{bulan:'2026-12',tanggalBayar:'2027-01-02',grossPayroll:1200,netPay:1000}],
+ startDate:'2026-12-01',endDate:'2026-12-31'
+});
+assert.equal(payrollPeriodSummary.payroll.expense,1200);
+assert.equal(payrollPeriodSummary.netProfit,-1200);
+const transferCashToBank = engine.normalizeTransfer({
+ tanggal:'2026-12-15',nominal:750,dariId:'cash',keId:'bca-01',
+ dariNama:'Kas Tunai',keNama:'BCA'
+});
+assert.equal(transferCashToBank.fromCode,'1-1100');
+assert.equal(transferCashToBank.toCode,'1-1200');
+assert.equal(transferCashToBank.amount,750);
+const transferBankToBank = engine.normalizeTransfer({
+ tanggal:'2026-12-15',nominal:750,dariId:'bca-01',keId:'mandiri-02',
+ dariNama:'BCA',keNama:'Mandiri'
+});
+assert.equal(transferBankToBank.fromCode,transferBankToBank.toCode);
+
 console.log('finance engine: all synthetic assertions passed');
 

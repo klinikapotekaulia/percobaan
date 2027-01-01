@@ -5,6 +5,7 @@ const result = dryRun.classify({
   pembelian: [
     {id:'p-open', metodePembayaran:'kredit', statusPelunasan:'belum_lunas', totalHarga:1000},
     {id:'p-paid', metodePembayaran:'kredit', statusPelunasan:'lunas', totalHarga:500},
+    {id:'p-paid-clean', metodePembayaran:'kredit', statusPelunasan:'lunas', totalHarga:450},
     {id:'p-partial', metodePembayaran:'kredit', statusPelunasan:'sebagian', totalHarga:700},
     {id:'p-rejected', metodePembayaran:'kredit', statusPelunasan:'ditolak', totalHarga:800},
     {id:'p-cash', metodePembayaran:'tunai', statusPelunasan:'lunas', totalHarga:300},
@@ -13,8 +14,9 @@ const result = dryRun.classify({
   ],
   kasKeluar: [
     {id:'ko-paid', referenceId:'p-paid', status:'approved', jumlah:500},
+    {id:'ko-paid-pending', referenceId:'p-paid', status:'pending', jumlah:10},
+    {id:'ko-paid-clean', referenceId:'p-paid-clean', status:'approved', jumlah:450},
     {id:'ko-open', referenceId:'p-open', status:'approved', jumlah:100},
-    {id:'ko-pending', referenceId:'p-paid', status:'pending', jumlah:10},
     {id:'ko-unlinked', status:'approved', jumlah:50}
   ],
   kasMasuk: [{id:'ki-return', referenceId:'r1', status:'approved', jumlah:20}],
@@ -28,13 +30,17 @@ assert.equal(result.readOnly, true);
 assert.equal(byId('pembelian','p-open').category, 'KEEP');
 assert.equal(byId('pembelian','p-partial').category, 'KEEP');
 assert.equal(byId('pembelian','p-rejected').category, 'REVIEW');
-assert.equal(byId('pembelian','p-paid').category, 'ARCHIVE');
+// A pending payment alongside an approved full payment is ambiguous and must be reviewed.
+assert.equal(byId('pembelian','p-paid').category, 'REVIEW');
+assert.equal(byId('kasKeluar','ko-paid').category, 'REVIEW');
+assert.equal(byId('kasKeluar','ko-paid-pending').category, 'REVIEW');
+// A clean, fully matched approved payment is an archive candidate.
+assert.equal(byId('pembelian','p-paid-clean').category, 'ARCHIVE');
+assert.equal(byId('kasKeluar','ko-paid-clean').category, 'ARCHIVE');
 assert.equal(byId('pembelian','p-cash').category, 'ARCHIVE');
 assert.equal(byId('pembelian','p-unknown').category, 'REVIEW');
 assert.equal(byId('pembelian','p-return').category, 'REVIEW');
-assert.equal(byId('kasKeluar','ko-paid').category, 'ARCHIVE');
 assert.equal(byId('kasKeluar','ko-open').category, 'KEEP');
-assert.equal(byId('kasKeluar','ko-pending').category, 'REVIEW');
 assert.equal(byId('kasKeluar','ko-unlinked').category, 'ARCHIVE');
 assert.equal(byId('kasMasuk','ki-return').category, 'KEEP');
 assert.equal(byId('retur','r1').category, 'KEEP');

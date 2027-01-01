@@ -180,7 +180,11 @@ service cloud.firestore {
       allow update, delete: if hasRole(['keuangan']);
     }
 
-    match /jurnalManual/{id} { allow read, write: if isAdminKeuangan(); }
+    match /jurnalManual/{id} {
+      // PSA diizinkan membaca laporan akuntansi; perubahan jurnal tetap Admin/Keuangan.
+      allow read: if isAdminKeuangan() || hasRole(['psa']);
+      allow create, update, delete: if isAdminKeuangan();
+    }
     match /kasKeluar/{id} {
       allow read, create: if isApotekStaff();
       allow update, delete: if isAdminKeuangan() || hasRole(['psa']);

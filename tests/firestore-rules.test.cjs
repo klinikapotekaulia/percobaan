@@ -187,7 +187,15 @@ async function main() {
     await assertSucceeds(getDoc(doc(admin, 'mutasiSaldo/mutasi-demo')));
     await assertSucceeds(setDoc(doc(admin, 'users/bob'), {
       nama: 'Bob Sintetis', email: 'bob@example.invalid', role: 'klinik',
-      status: 'aktif', tema: 'default', createdAt: now
+      status: 'aktif', tema: 'default', createdAt: now, karyawanId: 'karyawan-bob'
+    }));
+    await assertSucceeds(setDoc(doc(finance, 'users/finance-created'), {
+      nama: 'Staf Baru', email: 'staf@example.invalid', role: 'apotek',
+      status: 'aktif', tema: 'default', createdAt: now, karyawanId: null
+    }));
+    await assertSucceeds(updateDoc(doc(finance, 'users/alice'), {
+      nama: 'Pengguna Diperbarui', role: 'apotek', status: 'aktif', tema: 'default',
+      karyawanId: 'karyawan-alice', updatedAt: now
     }));
     await assertFails(setDoc(doc(admin, 'users/invalid'), {
       nama: 'Role Tidak Valid', email: 'bad@example.invalid', role: 'owner',

@@ -543,6 +543,17 @@
       var id = row.referenceId || row.pembelianId || row.purchaseId || row.fakturId;
       if (id) linked[String(id)] = (linked[String(id)] || 0) + value;
     });
+    var supplierCredits = 0;
+    safeArray(input.returns).forEach(function(row) {
+      if (String(row.status || '').toLowerCase() !== 'dikonfirmasi') return;
+      var date = dateKey(row.tanggal || row.createdAt);
+      if (!inRange(date, effectiveDate, endDate)) return;
+      if (row.jenisRetur === 'uang') supplierCredits += firstAmount(row, ['totalNilai', 'jumlah', 'nominal']);
+      else if (row.jenisRetur === 'barang') {
+        var normalizedReturn = normalizeReturn(row);
+        supplierCredits += normalizedReturn.inventoryOut + normalizedReturn.outputTax;
+      }
+    });
     var newPurchases = 0, unlinkedPayments = 0, purchaseCount = 0;
     safeArray(input.purchases).forEach(function(row) {
       var normalized = normalizePurchase(row);
@@ -553,13 +564,14 @@
       var linkedAmount = linked[id] || 0;
       unlinkedPayments += Math.max(0, normalized.paidAmount - linkedAmount);
     });
-    var balance = openingBalance + newPurchases - paymentTotal - unlinkedPayments;
+    var balance = openingBalance + newPurchases - paymentTotal - unlinkedPayments - supplierCredits;
     return {
       asOf: endDate,
       openingBalance: openingBalance,
       newPurchases: newPurchases,
       payments: paymentTotal,
       unlinkedPayments: unlinkedPayments,
+      supplierCredits: supplierCredits,
       purchaseCount: purchaseCount,
       balance: Math.max(0, balance),
       verified: !!effectiveDate && !!endDate

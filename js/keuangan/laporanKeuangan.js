@@ -51,8 +51,10 @@ window.AppKeuanganLaporanKeuangan = {
         
         var bulan = monthInput.value; // Format: YYYY-MM
         var startDate = bulan + '-01';
-        var endDate = bulan + '-31';
-        this.endDate = endDate; // dipakai lagi di renderReport() utk filter Hutang Jatuh Tempo
+        var monthParts = bulan.split('-');
+        var lastDay = new Date(parseInt(monthParts[0], 10), parseInt(monthParts[1], 10), 0).getDate();
+        var endDate = bulan + '-' + String(lastDay).padStart(2, '0');
+        this.endDate = endDate; // batas tanggal valid utk filter laporan dan hutang jatuh tempo
 
         // Helper untuk menangani query error secara mandiri agar tidak menggagalkan seluruh laporan
         function wrapPromise(promise, fallback) {
@@ -85,7 +87,12 @@ window.AppKeuanganLaporanKeuangan = {
         // FIX/FITUR BARU: sertakan beban payroll (sebelumnya tidak ikut dihitung sama sekali di laporan ini,
         // sehingga "Laba Bersih" terlihat lebih besar dari kondisi riil).
         var pPayroll = wrapPromise(db.collection('payrollHistory').where('bulan', '==', bulan).get());
-        var pTrxPrev = wrapPromise(db.collection('transaksi').where('tanggal', '>=', prevBulan + '-01').where('tanggal', '<=', prevBulan + '-31').get());
+        // Jangan bandingkan bulan sebelum tanggal pembukaan buku 2027-01-01.
+        // Perbandingan baru aktif setelah tersedia bulan sebelumnya di buku yang sama.
+        this.hasComparablePreviousMonth = prevBulan >= '2027-01';
+        var pTrxPrev = this.hasComparablePreviousMonth
+            ? wrapPromise(db.collection('transaksi').where('tanggal', '>=', prevBulan + '-01').where('tanggal', '<=', MesinKeuangan.periodEndDate(prevBulan)).get())
+            : Promise.resolve({ forEach: function() {} });
 
         // FITUR BARU (Laporan Bayangan): data tambahan utk hitung Payroll REAL-TIME (akrual, pakai
         // formula sama seperti js/keuangan/payroll.js tapi jendelanya dipatok ke bulan kalender
@@ -134,7 +141,15 @@ window.AppKeuanganLaporanKeuangan = {
             self.configGaji = results[7].exists ? results[7].data() : { apotek: [], klinik: [] };
             self.configPembagian = results[8].exists ? results[8].data() : {};
             self.dataHutangBelumLunas = [];
-            results[9].forEach(function(doc) { var d = doc.data(); d.id = doc.id; self.dataHutangBelumLunas.push(d); });
+            results[9].forEach(function(doc) {
+                var d = doc.data();
+                d.id = doc.id;
+                var normalized = MesinKeuangan.normalizePurchase(d);
+                if (normalized.date && normalized.date >= '2027-01-01' && normalized.unpaidAmount > 0) {
+                    d.sisaHutang = normalized.unpaidAmount;
+                    self.dataHutangBelumLunas.push(d);
+                }
+            });
 
             // INTEGRASI: pendapatan non-operasional dari modul Pendapatan Lain
             self.dataPendapatanLain = [];
@@ -411,10 +426,13 @@ window.AppKeuanganLaporanKeuangan = {
 
         // FITUR BARU: perbandingan omzet dengan bulan sebelumnya (pertumbuhan)
         var omzetBulanLalu = 0;
-        this.dataTransaksiPrev.forEach(function(t) {
-            omzetBulanLalu += MesinKeuangan.normalizeSale(t).revenueGross;
-        });
-        var pertumbuhanOmzet = omzetBulanLalu > 0 ? ((totalOmzet - omzetBulanLalu) / omzetBulanLalu) * 100 : null;
+        if (this.hasComparablePreviousMonth) {
+            this.dataTransaksiPrev.forEach(function(t) {
+                omzetBulanLalu += MesinKeuangan.normalizeSale(t).revenueGross;
+            });
+        }
+        var pertumbuhanOmzet = this.hasComparablePreviousMonth && omzetBulanLalu > 0
+            ? ((totalOmzet - omzetBulanLalu) / omzetBulanLalu) * 100 : null;
 
         // FITUR BARU: rasio keuangan dasar
         var marginLabaKotor = totalPendapatanNet > 0 ? (totalLabaKotor / totalPendapatanNet) * 100 : 0;
@@ -437,7 +455,7 @@ window.AppKeuanganLaporanKeuangan = {
         var daftarHutangJatuhTempo = (this.dataHutangBelumLunas || []).filter(function(h) {
             return h.jatuhTempo && h.jatuhTempo <= self.endDate;
         });
-        daftarHutangJatuhTempo.forEach(function(h) { hutangJatuhTempoBulanIni += h.totalHarga || 0; });
+        daftarHutangJatuhTempo.forEach(function(h) { hutangJatuhTempoBulanIni += h.sisaHutang || 0; });
 
         var bebanTHRBayanganLegacy = totalTHRTerbentuk > 0 ? 0 : totalTHRPembayaran;
         var labaBersihBayangan = totalLabaKotor - totalOperasional - payrollRealtime.total - bebanTHRBayanganLegacy + finance.cashIncomeForProfit + totalPendapatanLain;
@@ -486,7 +504,7 @@ window.AppKeuanganLaporanKeuangan = {
         html += '<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">';
         html += '  <div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4"><p class="text-xs text-slate-400 mb-1">Margin Laba Kotor</p><p class="text-xl font-bold text-primary-600">' + marginLabaKotor.toFixed(1) + '%</p></div>';
         html += '  <div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4"><p class="text-xs text-slate-400 mb-1">Margin Laba Bersih</p><p class="text-xl font-bold ' + (marginLabaBersih >= 0 ? 'text-emerald-600' : 'text-red-600') + '">' + marginLabaBersih.toFixed(1) + '%</p></div>';
-        html += '  <div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4"><p class="text-xs text-slate-400 mb-1">Pertumbuhan Omzet vs Bulan Lalu</p><p class="text-xl font-bold ' + (pertumbuhanOmzet === null ? 'text-slate-400' : (pertumbuhanOmzet >= 0 ? 'text-emerald-600' : 'text-red-600')) + '">' + (pertumbuhanOmzet === null ? 'N/A' : (pertumbuhanOmzet >= 0 ? '+' : '') + pertumbuhanOmzet.toFixed(1) + '%') + '</p></div>';
+        html += '  <div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4"><p class="text-xs text-slate-400 mb-1">Pertumbuhan Omzet vs Bulan Lalu</p><p class="text-xl font-bold ' + (pertumbuhanOmzet === null ? 'text-slate-400' : (pertumbuhanOmzet >= 0 ? 'text-emerald-600' : 'text-red-600')) + '">' + (pertumbuhanOmzet === null ? 'N/A' : (pertumbuhanOmzet >= 0 ? '+' : '') + pertumbuhanOmzet.toFixed(1) + '%') + '</p>' + (!this.hasComparablePreviousMonth ? '<p class="text-[11px] text-slate-400 mt-1">Belum ada bulan pembanding dalam buku baru.</p>' : '') + '</div>';
         html += '</div>';
 
         html += '<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">';
@@ -732,7 +750,7 @@ window.AppKeuanganLaporanKeuangan = {
             ['RASIO', ''],
             ['Margin Laba Kotor', s.marginLabaKotor.toFixed(1) + '%'],
             ['Margin Laba Bersih', s.marginLabaBersih.toFixed(1) + '%'],
-            ['Pertumbuhan Omzet vs Bulan Lalu', s.pertumbuhanOmzet === null ? 'N/A' : s.pertumbuhanOmzet.toFixed(1) + '%']
+            ['Pertumbuhan Omzet vs Bulan Lalu', s.pertumbuhanOmzet === null ? 'N/A (belum ada bulan pembanding)' : s.pertumbuhanOmzet.toFixed(1) + '%']
         ];
         XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ringkasan), 'Ringkasan');
 
@@ -786,7 +804,7 @@ window.AppKeuanganLaporanKeuangan = {
         if (s.daftarHutangJatuhTempo && s.daftarHutangJatuhTempo.length > 0) {
             var hutangRows = [['No. Faktur', 'Supplier', 'Jatuh Tempo', 'Status', 'Total Hutang']];
             s.daftarHutangJatuhTempo.forEach(function(h) {
-                hutangRows.push([h.noFaktur || '-', h.supplier || '-', h.jatuhTempo || '-', h.statusPelunasan || '-', h.totalHarga || 0]);
+                hutangRows.push([h.noFaktur || '-', h.supplier || '-', h.jatuhTempo || '-', h.statusPelunasan || '-', h.sisaHutang || 0]);
             });
             XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(hutangRows), 'Hutang Jatuh Tempo');
         }

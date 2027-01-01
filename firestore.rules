@@ -31,6 +31,11 @@ service cloud.firestore {
         && (!('updatedAt' in data) || data.updatedAt is timestamp);
     }
 
+    // Keuangan dapat mengelola akun operasional, tetapi tidak boleh memberikan hak Admin/PSA.
+    function validManagedUser(data) {
+      return validUser(data) && (hasRole(['admin']) || data.role in ['keuangan', 'apotek', 'klinik', 'dokter']);
+    }
+
     function validOpeningBook(data) {
       return data.keys().hasAll([
           'schemaVersion', 'jenis', 'status', 'tanggalEfektif', 'kas', 'qris',
@@ -88,7 +93,7 @@ service cloud.firestore {
     match /users/{uid} {
       allow get: if isSignedIn() && (request.auth.uid == uid || isAdminKeuanganPSA());
       allow list: if isAdminKeuanganPSA();
-      allow create: if hasRole(['admin', 'keuangan']) && validUser(request.resource.data);
+      allow create: if hasRole(['admin', 'keuangan']) && validManagedUser(request.resource.data);
       allow update: if hasRole(['admin', 'keuangan']) && validUser(request.resource.data)
                     && request.resource.data.createdAt == resource.data.createdAt;
       allow update: if isSignedIn() && request.auth.uid == uid

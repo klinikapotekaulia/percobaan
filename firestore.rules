@@ -214,7 +214,7 @@ service cloud.firestore {
       allow create: if isAdminKeuangan();
       allow update, delete: if false;
     }
-    match /mutasiRekening/{id} { allow read, write: if isAdminKeuanganPSA(); }
+    match /mutasiRekening/{id} { allow read: if isAdminKeuanganPSA(); allow create, update, delete: if false; }
 
     match /rekeningSaldo/{id} {
       allow read: if hasRole(['admin', 'keuangan', 'psa']);

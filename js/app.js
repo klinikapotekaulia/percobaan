@@ -11,16 +11,35 @@
 
 // ============================================================
 // 1. FIREBASE CONFIG
-//    Ganti nilai di bawah dengan konfigurasi project Firebase Anda.
+//    Production dan Testing dipilih berdasarkan hostname.
+//    Host lokal/preview yang tidak dikenal tetap memakai Testing.
 // ============================================================
-const firebaseConfig = {
-  apiKey: "AIzaSyCuK8fZRlrU7296U8gmZZ73EdPtODxsNKA",
-  authDomain: "apotek-aulia-d0667.firebaseapp.com",
-  projectId: "apotek-aulia-d0667",
-  storageBucket: "apotek-aulia-d0667.firebasestorage.app",
-  messagingSenderId: "994675867657",
-  appId: "1:994675867657:web:61579147786fc683caf8d8"
+const firebaseConfigs = {
+  production: {
+    apiKey: "AIzaSyDXuiTRwHttekv5iy6rk8RJA_pVL25v-U4",
+    authDomain: "klinikapotekaulia-61641.firebaseapp.com",
+    projectId: "klinikapotekaulia-61641",
+    storageBucket: "klinikapotekaulia-61641.firebasestorage.app",
+    messagingSenderId: "857781555251",
+    appId: "1:857781555251:web:33dbb41f292026f9ef9346"
+  },
+  testing: {
+    apiKey: "AIzaSyCuK8fZRlrU7296U8gmZZ73EdPtODxsNKA",
+    authDomain: "apotek-aulia-d0667.firebaseapp.com",
+    projectId: "apotek-aulia-d0667",
+    storageBucket: "apotek-aulia-d0667.firebasestorage.app",
+    messagingSenderId: "994675867657",
+    appId: "1:994675867657:web:61579147786fc683caf8d8"
+  }
 };
+
+const productionHosts = [
+  "apotekaulia.haybike.id",
+  "klinikapotekaulia-61641.web.app"
+];
+const firebaseConfig = productionHosts.includes(window.location.hostname)
+  ? { ...firebaseConfigs.production }
+  : { ...firebaseConfigs.testing };
 
 // Browser regression mode is available only on loopback and uses demo project
 // IDs plus local emulators. Ordinary app URLs retain the configured Firebase project.

@@ -32,8 +32,8 @@ service cloud.firestore {
     }
 
     // Keuangan dapat mengelola akun operasional, tetapi tidak boleh memberikan hak Admin/PSA.
-    function validManagedUser(data) {
-      return validUser(data) && (hasRole(['admin']) || data.role in ['keuangan', 'apotek', 'klinik', 'dokter']);
+    function validManagedUser(data, previousRole) {
+      return validUser(data) && (hasRole(['admin']) || (hasRole(['keuangan']) && (data.role == previousRole || data.role in ['keuangan', 'apotek', 'klinik', 'dokter'])));
     }
 
     function validOpeningBook(data) {

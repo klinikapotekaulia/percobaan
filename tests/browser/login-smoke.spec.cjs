@@ -28,8 +28,14 @@ test('login sintetis dan dashboard berjalan pada emulator lokal', async ({ page 
     }
   });
 
+  const runId = Number(process.env.GITHUB_RUN_ID || 0);
+  const runAttempt = Number(process.env.GITHUB_RUN_ATTEMPT || 1);
+  const defaultPort = runId
+    ? 40000 + ((runId + runAttempt * 997) % 20000)
+    : 43019;
+  const browserPort = Number(process.env.PW_TEST_PORT || defaultPort);
   const localOrigins = new Set([
-    `http://127.0.0.1:${process.env.PW_TEST_PORT || 43019}`,
+    `http://127.0.0.1:${browserPort}`,
     'http://127.0.0.1:8189',
     'ws://127.0.0.1:8189',
     'http://127.0.0.1:9199'

@@ -486,10 +486,9 @@ window.AppKeuanganPayroll = {
         this.dataTransaksi.forEach(function(t) {
             if (!t.tanggal || t.tanggal < mulaiTgl || t.tanggal > sampaiTgl) return;
 
-            var omzetObat = t.items ? t.items.reduce(function(s, i) { return s + ((i.jumlah || 0) * (i.hargaJual || 0)); }, 0) : 0;
-            var hppObat = t.items ? t.items.reduce(function(s, i) { return s + ((i.jumlah || 0) * (i.hargaBeli || 0)); }, 0) : 0;
-            totalLabaObat += (omzetObat - hppObat);
-            totalPembulatan += (t.pembulatan || 0);
+            var sale = MesinKeuangan.normalizeSale(t);
+            totalLabaObat += sale.itemsRevenue - sale.outputTax - sale.hpp;
+            totalPembulatan += sale.rounding;
 
             if (t.racikanItems && t.racikanItems.length > 0) {
                 totalNilaiRacik += (t.racikanItems.length * nilaiRacikConfig);

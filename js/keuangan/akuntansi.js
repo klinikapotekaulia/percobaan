@@ -54,9 +54,12 @@ window.AppKeuanganAkuntansi = {
         html += '  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">';
         html += '    <div><h2 class="text-xl font-bold text-gray-800 dark:text-white">Akuntansi & Keuangan</h2>';
         html += '    <p class="text-sm text-slate-500 dark:text-slate-400">Sistem pencatatan double-entry standar SAK</p></div>';
-        html += '    <div class="flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-1">';
+        html += '    <div class="flex items-center gap-2 flex-wrap">';
+        html += '      <button onclick="AppKeuanganAkuntansi.buatSnapshotPersediaan()" class="bg-emerald-600 text-white text-sm px-3 py-1.5 rounded-md font-medium">Catat Snapshot Stok</button>';
+        html += '      <div class="flex items-center gap-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-1">';
         html += '      <input type="month" id="filter-bulan-akuntansi" value="' + this.currentMonth + '" class="px-3 py-1.5 bg-transparent dark:text-white text-sm rounded-md outline-none">';
         html += '      <button onclick="AppKeuanganAkuntansi.init()" class="bg-primary-600 text-white text-sm px-4 py-1.5 rounded-md font-medium">Tampilkan</button>';
+        html += '      </div>';
         html += '    </div>';
         html += '  </div>';
         
@@ -112,19 +115,18 @@ window.AppKeuanganAkuntansi = {
         // dengan struktur array 'dataPenggajian'. Sebelumnya beban gaji TIDAK PERNAH masuk jurnal.
         var pGaji = db.collection('payrollHistory').where('bulan', '==', bulan).get();
         var pJurnalManual = db.collection('jurnalManual').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
-        var pSaldoAwal = db.collection('saldoAwal').where('periode', '<=', bulan).get();
+        // Schema aktual lama berisi kasUtama/rekeningBank dan tidak memiliki periode.
+        // Baca semua dokumen, tetapi jangan mengarang tanggal efektifnya.
+        var pSaldoAwal = db.collection('saldoAwal').get();
         // INTEGRASI: pendapatan non-operasional (modul Pendapatan Lain - sewa, bunga bank, komisi, dll)
         // agar ikut dijurnal otomatis ke akun 4-1500 Pendapatan Lain-lain, bukan hanya tersimpan
         // di halamannya sendiri.
         var pPendapatanLain = db.collection('pendapatanLain').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
-        var pMutasi = db.collection('mutasiRekening').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function() { return []; });
+        var pMutasi = db.collection('mutasiSaldo').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function() { return []; });
         var pTHRPenyisihan = db.collection('thrPenyisihan').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function() { return []; });
         var pTHRPembayaran = db.collection('thrPembayaranHistory').where('createdAt', '>=', firebase.firestore.Timestamp.fromDate(new Date(startDate + 'T00:00:00'))).where('createdAt', '<=', firebase.firestore.Timestamp.fromDate(new Date(endDate + 'T23:59:59'))).get().catch(function() { return []; });
         var pStockOpname = db.collection('stockOpnameHistory').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function() { return []; });
-        // Snapshot nilai seluruh aset obat yang sedang berada di stok.
-        var pObatMaster = db.collection('obat').get().catch(function() { return []; });
-
-        Promise.all([pTrx, pKasKeluar, pBeliStok, pGaji, pJurnalManual, pSaldoAwal, pPendapatanLain, pMutasi, pTHRPembayaran, pTHRPenyisihan, pRetur, pStockOpname, pObatMaster]).then(function(results) {
+        Promise.all([pTrx, pKasKeluar, pBeliStok, pGaji, pJurnalManual, pSaldoAwal, pPendapatanLain, pMutasi, pTHRPembayaran, pTHRPenyisihan, pRetur, pStockOpname]).then(function(results) {
             self.dataJurnal = [];
             self.dataSaldoAwal = [];
             // MEMO (bukan bagian jurnal resmi): simpan transaksi mentah bulan berjalan supaya
@@ -132,47 +134,6 @@ window.AppKeuanganAkuntansi = {
             // lihat penjelasan di renderLabaRugi().
             self.dataTransaksiBulanIni = [];
             results[0].forEach(function(doc) { var d = doc.data(); self.dataTransaksiBulanIni.push(d); });
-
-            // CATATAN ASET PERSEDIAAN OBAT:
-            // Satu dokumen per hari menyimpan seluruh detail obat, stok, HPP moving-average,
-            // dan nilai aset stok. Ini menjadi titik rekonsiliasi stok fisik -> nilai persediaan.
-            if (results[12] && results[12].forEach) {
-                var snapshotItems = [];
-                var totalNilaiPersediaanObat = 0;
-                results[12].forEach(function(doc) {
-                    var o = doc.data();
-                    var stok = parseFloat(o.stok) || 0;
-                    var hpp = parseFloat(o.hpp) || 0;
-                    var nilai = stok * hpp;
-                    if (stok !== 0 || hpp !== 0) {
-                        snapshotItems.push({
-                            obatId: doc.id,
-                            kodeObat: o.kodeObat || '',
-                            namaObat: o.namaObat || '-',
-                            isPPN: o.isPPN !== false,
-                            stok: stok,
-                            hpp: hpp,
-                            nilaiPersediaan: Math.round(nilai * 100) / 100
-                        });
-                        totalNilaiPersediaanObat += nilai;
-                    }
-                });
-
-                var tanggalSnapshot = Utils.today();
-                db.collection('persediaanSnapshot').doc(tanggalSnapshot).set({
-                    tanggal: tanggalSnapshot,
-                    totalItem: snapshotItems.length,
-                    totalQty: snapshotItems.reduce(function(sum, i) { return sum + i.stok; }, 0),
-                    totalNilaiPersediaan: Math.round(totalNilaiPersediaanObat * 100) / 100,
-                    metodePenilaian: 'Moving Average Perpetual',
-                    sumber: 'Master obat saat modul Akuntansi dimuat',
-                    items: snapshotItems,
-                    updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-                    updatedBy: window.currentUserName || 'Keuangan'
-                }, { merge: true }).catch(function(err) {
-                    console.warn('Gagal mencatat snapshot persediaan:', err);
-                });
-            }
 
             // FIX #2: Saldo Awal dipisah, tidak masuk dataJurnal
             results[5].forEach(function(doc) {
@@ -183,23 +144,15 @@ window.AppKeuanganAkuntansi = {
             // Jurnal Otomatis Transaksi Penjualan
             results[0].forEach(function(doc) {
                 var t = doc.data();
-                var omzetNonPPN = 0, omzetPPNGross = 0, hppNonPPN = 0, hppPPN = 0;
-                
-                if (t.items) {
-                    t.items.forEach(function(it) {
-                        var subJual = it.jumlah * it.hargaJual;
-                        var subBeliGross = it.jumlah * (it.hargaBeli || 0);
-                        var subBeliPPN = it.isPPN ? Math.round(subBeliGross - (subBeliGross / 1.11)) : 0;
-                        var subBeli = subBeliGross - subBeliPPN;
-                        if (it.isPPN) { omzetPPNGross += subJual; hppPPN += subBeli; } 
-                        else { omzetNonPPN += subJual; hppNonPPN += subBeli; }
-                    });
-                }
-
-                var ppnKeluaran = t.totalPPN !== undefined ? (parseFloat(t.totalPPN) || 0) : Math.round(omzetPPNGross - (omzetPPNGross / 1.11));
+                var sale = MesinKeuangan.normalizeSale(t);
+                var omzetNonPPN = sale.nontaxableSales;
+                var omzetPPNGross = sale.taxableSales;
+                var hppNonPPN = sale.nontaxableHpp;
+                var hppPPN = sale.taxableHpp;
+                var ppnKeluaran = sale.outputTax;
                 var omzetPPNNeto = omzetPPNGross - ppnKeluaran;
                 var pendapatanJasa = (t.totalTindakan || 0) + (t.totalRacik || 0) + (t.jasaResep || 0);
-                var kasBank = t.metodeBayar === 'cash' ? '1-1100' : '1-1200';
+                var kasBank = sale.payment === 'cash' ? '1-1100' : '1-1200';
 
                 self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Penjualan ' + t.tipe, akunDebit: kasBank, akunKredit: '', debit: t.totalAkhir || 0, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
                 if (omzetNonPPN > 0) self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Penjualan Obat Non-PPN', akunDebit: '', akunKredit: '4-1100', debit: 0, kredit: omzetNonPPN, isManual: false, tipeJurnal: 'Otomatis' });
@@ -300,17 +253,11 @@ window.AppKeuanganAkuntansi = {
                     if (r.jenisRetur !== 'barang') return;
 
                     var ket = 'Retur Tukar Barang - ' + (r.supplier || '-');
-                    var nilaiKeluar = parseFloat(r.totalNilaiPersediaanKeluar) || 0;
-                    var nilaiMasuk = parseFloat(r.totalNilaiPersediaanMasuk) || 0;
-                    var ppnKeluar = 0;
-                    var ppnMasuk = 0;
-                    (r.barangKeluar || []).forEach(function(i) {
-                        var gross = (parseFloat(i.qty) || 0) * (parseFloat(i.harga) || 0);
-                        if (i.isPPN !== false) ppnKeluar += Math.round(gross - (gross / 1.11));
-                    });
-                    (r.barangMasuk || []).forEach(function(i) {
-                        ppnMasuk += parseFloat(i.ppnMasuk) || 0;
-                    });
+                    var normalizedReturn = MesinKeuangan.normalizeReturn(r);
+                    var nilaiKeluar = normalizedReturn.inventoryOut;
+                    var nilaiMasuk = normalizedReturn.inventoryIn;
+                    var ppnKeluar = normalizedReturn.outputTax;
+                    var ppnMasuk = normalizedReturn.replacementInputTax;
 
                     // Klaim atas barang yang dikembalikan mengurangi hutang supplier.
                     var totalKreditPersediaanKeluar = nilaiKeluar + ppnKeluar;
@@ -382,20 +329,11 @@ window.AppKeuanganAkuntansi = {
             // Jurnal Otomatis Pembelian Stok
             results[2].forEach(function(doc) {
                 var b = doc.data();
-                var valNonPPN = 0, valPPNGross = 0;
-                if (b.items) {
-                    b.items.forEach(function(it) {
-                        var qty = it.jumlah !== undefined ? it.jumlah : (it.qty !== undefined ? it.qty : 0);
-                        if (it.isPPN) valPPNGross += (qty * it.hargaBeli);
-                        else valNonPPN += (qty * it.hargaBeli);
-                    });
-                }
-                
-                // Gunakan PPN yang tersimpan di faktur pembelian agar pembulatan konsisten.
-                var ppnMasukan = b.totalPPN !== undefined
-                    ? (parseFloat(b.totalPPN) || 0)
-                    : Math.round(valPPNGross - (valPPNGross / 1.11));
-                var valPersediaanPPN = valPPNGross - ppnMasukan;
+                var purchase = MesinKeuangan.normalizePurchase(b);
+                var valNonPPN = purchase.nontaxableValue;
+                var valPPNGross = purchase.taxableGross;
+                var ppnMasukan = purchase.inputTax;
+                var valPersediaanPPN = purchase.taxableNet;
 
                 if (b.sumberHutang === 'manual') {
                     var akunDebitManual = b.akunDebitHutang || '5-2300';
@@ -460,14 +398,13 @@ window.AppKeuanganAkuntansi = {
             results[3].forEach(function(doc) {
                 var g = doc.data();
                 var gajiPokok = g.gajiPokok || 0;
-                var netPay = g.netPay !== undefined ? g.netPay : (g.totalGaji || 0);
+                var normalizedPayroll = MesinKeuangan.normalizePayroll(g);
+                var netPay = normalizedPayroll.cashPaid;
                 var potKasbon = g.potKasbon || 0;
                 var potWisata = g.potWisata || 0;
                 // Beban payroll harus gross. Potongan tidak mengurangi beban:
                 // kasbon mengurangi piutang karyawan, wisata menjadi titipan/kewajiban.
-                var grossPayroll = g.grossPayroll !== undefined
-                    ? g.grossPayroll
-                    : (netPay + potKasbon + potWisata);
+                var grossPayroll = normalizedPayroll.grossExpense;
                 var tunjanganJasa = grossPayroll - gajiPokok;
 
                 totalGajiPokokBulan += gajiPokok;
@@ -534,18 +471,12 @@ window.AppKeuanganAkuntansi = {
             if (results[7] && results[7].forEach) {
                 results[7].forEach(function(doc) {
                     var m = doc.data();
-                    var nominal = m.jumlah || 0;
-                    if (nominal <= 0) return;
+                    var transfer = MesinKeuangan.normalizeTransfer(m);
+                    if (transfer.amount <= 0 || !transfer.date || transfer.fromCode === transfer.toCode) return;
 
-                    var dari = (m.dariAkun || '').toLowerCase();
-                    var ke = (m.keAkun || '').toLowerCase();
-
-                    var akunDebit = (ke.indexOf('kas') !== -1 && ke.indexOf('bank') === -1) ? '1-1100' : '1-1200';
-                    var akunKredit = (dari.indexOf('kas') !== -1 && dari.indexOf('bank') === -1) ? '1-1100' : '1-1200';
-
-                    var ket = 'Mutasi: ' + (m.dariAkun || 'Kas/Bank') + ' -> ' + (m.keAkun || 'Kas/Bank') + (m.keterangan ? ' (' + m.keterangan + ')' : '');
-                    self.dataJurnal.push({ tanggal: m.tanggal, keterangan: ket, akunDebit: akunDebit, akunKredit: '', debit: nominal, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
-                    self.dataJurnal.push({ tanggal: m.tanggal, keterangan: ket, akunDebit: '', akunKredit: akunKredit, debit: 0, kredit: nominal, isManual: false, tipeJurnal: 'Otomatis' });
+                    var ket = 'Mutasi: ' + transfer.fromName + ' -> ' + transfer.toName + (m.keterangan ? ' (' + m.keterangan + ')' : '');
+                    self.dataJurnal.push({ tanggal: transfer.date, keterangan: ket, akunDebit: transfer.toCode, akunKredit: '', debit: transfer.amount, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
+                    self.dataJurnal.push({ tanggal: transfer.date, keterangan: ket, akunDebit: '', akunKredit: transfer.fromCode, debit: 0, kredit: transfer.amount, isManual: false, tipeJurnal: 'Otomatis' });
                 });
             }
 
@@ -559,6 +490,59 @@ window.AppKeuanganAkuntansi = {
         }).catch(function(err) {
             Utils.toast('Gagal memuat data akuntansi: ' + err.message, 'error');
             console.error(err);
+        });
+    },
+
+
+    // Snapshot persediaan dibuat hanya atas tindakan eksplisit Keuangan/PSA,
+    // bukan sebagai side-effect setiap kali halaman akuntansi dibuka.
+    buatSnapshotPersediaan: function() {
+        var role = window.currentRole || '';
+        if (role !== 'keuangan' && role !== 'psa') {
+            Utils.toast('Akses snapshot persediaan hanya untuk Keuangan/PSA.', 'error');
+            return;
+        }
+        var tanggal = Utils.today();
+        db.collection('obat').get().then(function(snapshot) {
+            var items = [], totalNilai = 0;
+            snapshot.forEach(function(doc) {
+                var obat = doc.data() || {};
+                var stok = parseFloat(obat.stok) || 0;
+                var hpp = parseFloat(obat.hpp) || 0;
+                var nilai = stok * hpp;
+                if (stok !== 0 || hpp !== 0) {
+                    items.push({
+                        obatId: doc.id, kodeObat: obat.kodeObat || '',
+                        namaObat: obat.namaObat || '-', isPPN: obat.isPPN !== false,
+                        stok: stok, hpp: hpp, nilaiPersediaan: Math.round(nilai * 100) / 100
+                    });
+                    totalNilai += nilai;
+                }
+            });
+            var ref = db.collection('persediaanSnapshot').doc(tanggal);
+            return db.runTransaction(function(tx) {
+                return tx.get(ref).then(function(existing) {
+                    if (existing.exists) return false;
+                    tx.set(ref, {
+                        tanggal: tanggal,
+                        totalItem: items.length,
+                        totalQty: items.reduce(function(sum, item) { return sum + item.stok; }, 0),
+                        totalNilaiPersediaan: Math.round(totalNilai * 100) / 100,
+                        metodePenilaian: 'Moving Average Perpetual',
+                        sumber: 'Snapshot manual dari master obat oleh Keuangan/PSA',
+                        items: items,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        createdByUid: firebase.auth().currentUser ? firebase.auth().currentUser.uid : '',
+                        createdByNama: window.currentUserName || 'Keuangan'
+                    });
+                    return true;
+                });
+            }).then(function(created) {
+                if (created) Utils.toast('Snapshot persediaan ' + tanggal + ' berhasil dicatat.', 'success');
+                else Utils.toast('Snapshot tanggal ini sudah ada dan tidak ditimpa.', 'info');
+            });
+        }).catch(function(error) {
+            Utils.toast('Gagal mencatat snapshot persediaan: ' + error.message, 'error');
         });
     },
 
@@ -1037,66 +1021,116 @@ window.AppKeuanganAkuntansi = {
         });
     },
 
-    // ========== TAB 7: SALDO AWAL ==========
+    // ========== TAB 7: PEMBUKAAN BUKU ==========
     renderSaldoAwal: function() {
         var container = document.getElementById('akuntansi-content');
-        var html = '<div class="bg-white dark:bg-slate-800 rounded-xl border p-6 max-w-3xl mx-auto">';
-        html += '<div class="flex items-center justify-between mb-2"><h3 class="font-bold text-lg">Input Saldo Awal</h3><button type="button" onclick="AppKeuanganAkuntansi.exportSaldoAwalExcel()" class="bg-green-600 hover:bg-green-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Export Excel</button></div>';
-        html += '<p class="text-sm text-slate-500 mb-4">Masukkan saldo awal untuk semua akun (hanya diisi sekali saat migrasi sistem). Saldo awal akan otomatis terbawa di awal periode bulan ini.</p>';
-        html += '<form id="form-saldo-awal" class="space-y-3">';
-        
-        for (var k in this.COA) {
-            var existing = this.dataSaldoAwal.find(function(sa) { return sa.akunId === k; });
-            var val = existing ? existing.nominal : 0;
-            var tipe = existing ? existing.tipe : (this.COA[k].saldoNormal === 'Debit' ? 'debit' : 'kredit');
-            
-            html += '<div class="flex items-center gap-2">';
-            html += '<span class="font-mono text-xs w-20">' + k + '</span>';
-            html += '<span class="text-sm flex-1">' + this.COA[k].nama + '</span>';
-            html += '<select id="sa-tipe-' + k + '" class="px-2 py-1 border dark:bg-slate-700 dark:text-white rounded text-xs">';
-            html += '<option value="debit" ' + (tipe === 'debit' ? 'selected' : '') + '>Debit</option>';
-            html += '<option value="kredit" ' + (tipe === 'kredit' ? 'selected' : '') + '>Kredit</option></select>';
-            html += '<input type="number" id="sa-nominal-' + k + '" value="' + val + '" class="w-32 px-2 py-1 border dark:bg-slate-700 dark:text-white rounded text-sm text-right">';
-            html += '</div>';
-        }
-        html += '<button type="submit" class="bg-primary-600 text-white font-semibold px-6 py-2.5 rounded-lg text-sm w-full mt-4">Simpan Saldo Awal</button>';
-        html += '</form></div>';
-        
-        container.innerHTML = html;
         var self = this;
-        setTimeout(function() {
-            document.getElementById('form-saldo-awal').addEventListener('submit', function(e) {
-                e.preventDefault();
-                self.simpanSaldoAwal();
+        if (window.currentRole !== 'keuangan') {
+            var saved = this.dataSaldoAwal.find(function(row) { return row && row.schemaVersion === 2 && row.jenis === 'pembukaan_buku'; });
+            container.innerHTML = '<div class="rounded-xl border p-5 max-w-3xl mx-auto"><h3 class="font-bold">Pembukaan Buku</h3><p class="text-sm text-slate-500 mt-2">' + (saved ? 'Pembukaan buku tercatat dengan tanggal efektif ' + Utils.escapeHtml(saved.tanggalEfektif || '-') + '.' : 'Belum ada pembukaan buku yang tercatat.') + '</p><p class="text-xs text-slate-500 mt-2">Akses input dan penyimpanan hanya tersedia untuk role Keuangan.</p></div>';
+            return;
+        }
+        container.innerHTML = '<div class="p-6 text-sm text-slate-500">Memuat rekening untuk pembukaan buku...</div>';
+        db.collection('rekeningSaldo').get().then(function(snapshot) {
+            var accounts = snapshot.docs.map(function(doc) { return Object.assign({id:doc.id}, doc.data() || {}); })
+                .filter(function(account) { return account.id !== 'kas' && account.aktif !== false && account.tipe === 'bank'; });
+            accounts.sort(function(a,b) { return String(a.nama || '').localeCompare(String(b.nama || ''), 'id'); });
+            self._renderOpeningBookForm(container, accounts);
+        }).catch(function(error) {
+            container.innerHTML = '<div class="rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-900"><strong>Daftar rekening belum dapat dibaca.</strong><p class="mt-1">Pembukaan buku belum dapat dilanjutkan karena rincian rekening bank tidak berhasil dimuat. Tidak ada data yang diubah.</p><p class="text-xs mt-2">' + Utils.escapeHtml(error.message || 'Akses rekening ditolak') + '</p></div>';
+        });
+    },
+
+    _renderOpeningBookForm: function(container, accounts) {
+        var self = this;
+        var existing = this.dataSaldoAwal.find(function(row) { return row && row.schemaVersion === 2 && row.jenis === 'pembukaan_buku'; });
+        var html = '<div class="bg-white dark:bg-slate-800 rounded-xl border p-5 md:p-6 max-w-4xl mx-auto space-y-5">';
+        html += '<div><h3 class="font-bold text-lg">Pembukaan Buku — Saldo Awal</h3><p class="text-sm text-slate-500 mt-1">Catat posisi keuangan setelah pembukuan lama ditutup. Tanggal efektif menjadi batas awal perhitungan saldo historis.</p></div>';
+        if (existing) {
+            html += '<div class="rounded-lg border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-900"><strong>Pembukaan buku sudah tercatat.</strong><p class="mt-1">Tanggal efektif: ' + Utils.escapeHtml(existing.tanggalEfektif || '-') + '. Catatan ini bersifat tetap dan tidak dapat ditimpa. Untuk koreksi, buat jurnal penyesuaian yang dapat diaudit.</p></div>';
+            html += '</div>'; container.innerHTML = html; return;
+        }
+        html += '<div class="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900"><strong>Petunjuk pengisian</strong><ul class="list-disc pl-5 mt-2 space-y-1"><li>Isi tanggal efektif sesuai tanggal mulai buku baru.</li><li>Isi kas, QRIS, dan setiap rekening bank berdasarkan hasil hitung fisik/rekonsiliasi.</li><li>Isi saldo akun neraca lainnya pada sisi debit atau kredit.</li><li>Total debit wajib sama dengan total kredit; akun kas dan bank/QRIS wajib cocok dengan rincian sumber dana.</li><li>Jangan mengisi perkiraan. Jika belum menutup buku lama, jangan simpan dahulu.</li></ul></div>';
+        html += '<form id="form-opening-book" class="space-y-5">';
+        html += '<div><label class="block text-sm font-semibold mb-1">Tanggal efektif pembukaan buku</label><input id="ob-date" type="date" required class="w-full max-w-xs px-3 py-2 border rounded-lg dark:bg-slate-700"></div>';
+        html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-3"><div><label class="block text-sm font-semibold mb-1">Saldo kas tunai (Rp)</label><input id="ob-cash" type="number" min="0" step="1" required value="0" class="w-full px-3 py-2 border rounded-lg text-right dark:bg-slate-700"></div><div><label class="block text-sm font-semibold mb-1">Saldo QRIS (Rp)</label><input id="ob-qris" type="number" min="0" step="1" required value="0" class="w-full px-3 py-2 border rounded-lg text-right dark:bg-slate-700"></div></div>';
+        html += '<div><h4 class="font-semibold mb-2">Saldo setiap rekening bank</h4>';
+        if (!accounts.length) html += '<p class="text-sm text-rose-600">Belum ada rekening bank aktif. Tambahkan rekening terlebih dahulu.</p>';
+        accounts.forEach(function(account) {
+            html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-2 items-center border-b py-2"><div><div class="text-sm font-medium">' + Utils.escapeHtml(account.nama || account.bank || account.id) + '</div><div class="text-xs text-slate-500">' + Utils.escapeHtml(account.bank || 'Rekening bank') + ' · ' + Utils.escapeHtml(account.id) + '</div></div><input type="number" min="0" step="1" required value="0" data-ob-bank="' + Utils.escapeHtml(account.id) + '" class="w-full px-3 py-2 border rounded-lg text-right dark:bg-slate-700" aria-label="Saldo ' + Utils.escapeHtml(account.nama || account.id) + '"></div>';
+        });
+        html += '</div><div><h4 class="font-semibold mb-1">Saldo akun neraca lainnya</h4><p class="text-xs text-slate-500 mb-2">Kas (1-1100) dan Bank/QRIS (1-1200) akan diisi otomatis dari rincian di atas.</p>';
+        Object.keys(this.COA).forEach(function(code) {
+            var account = self.COA[code];
+            if (['1-1100','1-1200','3-9000'].includes(code) || !['Aset','Kewajiban','Ekuitas'].includes(account.kategori)) return;
+            html += '<div class="grid grid-cols-1 md:grid-cols-3 gap-2 items-center border-b py-2"><div class="text-sm"><span class="font-mono text-xs text-slate-500">' + code + '</span> ' + Utils.escapeHtml(account.nama) + '</div><input type="number" min="0" step="1" value="0" data-ob-debit="' + code + '" placeholder="Debit" class="px-3 py-2 border rounded-lg text-right dark:bg-slate-700"><input type="number" min="0" step="1" value="0" data-ob-credit="' + code + '" placeholder="Kredit" class="px-3 py-2 border rounded-lg text-right dark:bg-slate-700"></div>';
+        });
+        html += '</div><div id="ob-errors" class="hidden rounded-lg border border-rose-300 bg-rose-50 p-3 text-sm text-rose-800"></div>';
+        html += '<label class="flex items-start gap-2 text-sm"><input id="ob-confirm" type="checkbox" required class="mt-1"><span>Saya sudah menutup buku lama, memeriksa saldo fisik dan rekening, serta memastikan tanggal efektif dan angka yang dimasukkan benar.</span></label>';
+        html += '<button type="submit" class="w-full rounded-lg bg-primary-600 text-white font-semibold py-3">Validasi dan Simpan Pembukaan Buku</button></form>';
+        html += '<p class="text-xs text-slate-500">Penyimpanan menggunakan satu dokumen tetap yang tidak dapat ditimpa atau dihapus melalui formulir ini. Tidak ada saldo yang diisi otomatis dari data lama.</p></div>';
+        container.innerHTML = html;
+        document.getElementById('form-opening-book').addEventListener('submit', function(event) {
+            event.preventDefault();
+            self._saveOpeningBook(accounts);
+        });
+    },
+
+    _saveOpeningBook: function(accounts) {
+        var self = this;
+        var coaBalances = {};
+        Object.keys(this.COA).forEach(function(code) {
+            var debitInput = document.querySelector('[data-ob-debit="' + code + '"]');
+            var creditInput = document.querySelector('[data-ob-credit="' + code + '"]');
+            if (debitInput || creditInput) {
+                coaBalances[code] = {
+                    debit: debitInput ? Number(debitInput.value || 0) : 0,
+                    credit: creditInput ? Number(creditInput.value || 0) : 0
+                };
+            }
+        });
+        var bankInputs = Array.prototype.slice.call(document.querySelectorAll('[data-ob-bank]'));
+        var bankAccounts = accounts.map(function(account) {
+            var input = bankInputs.find(function(node) { return node.getAttribute('data-ob-bank') === account.id; });
+            return {id:account.id, amount:input ? Number(input.value || 0) : NaN};
+        });
+        var cash = Number(document.getElementById('ob-cash').value);
+        var qris = Number(document.getElementById('ob-qris').value);
+        coaBalances['1-1100'] = {debit:cash,credit:0};
+        coaBalances['1-1200'] = {debit:qris + bankAccounts.reduce(function(sum,row){return sum + (Number.isFinite(row.amount) ? row.amount : 0);},0),credit:0};
+        var result = MesinKeuangan.createOpeningBook({
+            effectiveDate:document.getElementById('ob-date').value,
+            cash:cash,qris:qris,bankAccounts:bankAccounts,coaBalances:coaBalances
+        });
+        var errors = document.getElementById('ob-errors');
+        if (!result.valid) {
+            errors.classList.remove('hidden');
+            errors.innerHTML = '<strong>Periksa kembali:</strong><ul class="list-disc pl-5 mt-1">' + result.errors.map(function(message){return '<li>' + Utils.escapeHtml(message) + '</li>';}).join('') + '</ul>';
+            return;
+        }
+        if (!document.getElementById('ob-confirm').checked) return;
+        var ref = db.collection('saldoAwal').doc('pembukaan-buku-v2');
+        db.runTransaction(function(transaction) {
+            return transaction.get(ref).then(function(snapshot) {
+                if (snapshot.exists) throw new Error('Pembukaan buku sudah pernah disimpan. Dokumen lama tidak ditimpa.');
+                var record = Object.assign({}, result.record, {
+                    createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+                    createdBy:firebase.auth().currentUser ? firebase.auth().currentUser.uid : null
+                });
+                delete record.createdAtClient;
+                transaction.set(ref, record);
             });
-        }, 100);
+        }).then(function() {
+            Utils.toast('Pembukaan buku berhasil disimpan dan dikunci.', 'success');
+            self.init();
+        }).catch(function(error) {
+            Utils.toast('Pembukaan buku tidak tersimpan: ' + error.message, 'error');
+        });
     },
 
     simpanSaldoAwal: function() {
-        var self = this;
-        var batch = db.batch();
-        var periode = this.currentMonth;
-
-        // FIX #11: Validasi konfirmasi sebelum hapus/timpa data
-        if (!confirm('PERINGATAN: Data saldo awal periode ' + periode + ' akan ditimpa. Lanjutkan?')) return;
-
-        this.dataSaldoAwal.forEach(function(sa) {
-            if (sa.periode === periode) batch.delete(db.collection('saldoAwal').doc(sa.id));
-        });
-
-        for (var k in this.COA) {
-            var nominal = parseFloat(document.getElementById('sa-nominal-' + k).value) || 0;
-            var tipe = document.getElementById('sa-tipe-' + k).value;
-            if (nominal > 0) {
-                var ref = db.collection('saldoAwal').doc();
-                batch.set(ref, { akunId: k, nominal: nominal, tipe: tipe, periode: periode, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-            }
-        }
-
-        batch.commit().then(function() {
-            Utils.toast('Saldo awal tersimpan!', 'success');
-            self.init();
-        });
+        Utils.toast('Gunakan formulir Pembukaan Buku yang tervalidasi.', 'warning');
+        return Promise.resolve(false);
     },
 
     // ========== HELPER FUNCTIONS ==========
@@ -1105,16 +1139,27 @@ window.AppKeuanganAkuntansi = {
         var saldos = {};
         for (var key in this.COA) saldos[key] = { debit: 0, kredit: 0 };
 
-        // 1. Init dengan Saldo Awal
-        this.dataSaldoAwal.forEach(function(sa) {
-            if (saldos[sa.akunId]) {
-                if (sa.tipe === 'debit') saldos[sa.akunId].debit += sa.nominal;
-                else saldos[sa.akunId].kredit += sa.nominal;
-            }
+        // 1. Saldo pembukaan buku versi 2: satu catatan immutable dengan tanggal efektif.
+        var opening = this.dataSaldoAwal.find(function(sa) {
+            return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted';
         });
+        var openingDate = opening ? MesinKeuangan.dateKey(opening.tanggalEfektif) : null;
+        var monthEnd = this.currentMonth + '-31';
+        var openingApplies = !!(opening && openingDate && openingDate <= monthEnd);
+        if (openingApplies) {
+            Object.keys(opening.coaBalances || {}).forEach(function(code) {
+                if (!saldos[code]) return;
+                var row = opening.coaBalances[code] || {};
+                saldos[code].debit += Number(row.debit) || 0;
+                saldos[code].kredit += Number(row.credit) || 0;
+            });
+        }
 
-        // 2. Tambahkan dengan Jurnal
+        // 2. Data saldo awal legacy hanya ditampilkan; tidak dicampur dengan opening book baru.
+        // 3. Tambahkan jurnal setelah tanggal efektif pembukaan buku agar tidak menghitung
+        //    transaksi sebelum tanggal pembukaan dua kali.
         this.dataJurnal.forEach(function(j) {
+            if (openingApplies && MesinKeuangan.dateKey(j.tanggal) && MesinKeuangan.dateKey(j.tanggal) < openingDate) return;
             if (j.akunDebit && saldos[j.akunDebit]) saldos[j.akunDebit].debit += (j.debit || 0);
             if (j.akunKredit && saldos[j.akunKredit]) saldos[j.akunKredit].kredit += (j.kredit || 0);
         });
@@ -1307,3 +1352,4 @@ window.AppKeuanganAkuntansi = {
         Utils.toast('Excel berhasil diexport!', 'success');
     }
 };
+

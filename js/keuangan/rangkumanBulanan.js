@@ -97,18 +97,19 @@ window.AppKeuanganRangkumanBulanan = {
         var totalQty = 0, totalHpp = 0, totalJual = 0;
 
         this.dataTransaksi.filter(function(t) { return t.tipe === transaksiTipe; }).forEach(function(t) {
-            (t.items || []).forEach(function(it) {
+            var normalized = MesinKeuangan.normalizeSale(t);
+            normalized.lines.forEach(function(it) {
                 var key = it.obatId || it.namaObat;
-                if (!map[key]) map[key] = { namaObat: it.namaObat || '-', jumlah: 0, hargaBeliSatuan: it.hargaBeli || 0, hargaJualSatuan: it.hargaJual || 0, totalHpp: 0, totalJual: 0 };
-                var jml = it.jumlah || 0;
-                var hpp = it.hargaBeli || 0;
-                var jual = it.hargaJual || 0;
+                var jml = it.quantity || 0;
+                var hpp = jml ? it.hpp / jml : 0;
+                var jual = it.unitSale || 0;
+                if (!map[key]) map[key] = { namaObat: it.namaObat || '-', jumlah: 0, hargaBeliSatuan: it.unitCostGross || 0, hargaJualSatuan: jual, totalHpp: 0, totalJual: 0 };
                 map[key].jumlah += jml;
-                map[key].totalHpp += jml * hpp;
-                map[key].totalJual += jml * jual;
+                map[key].totalHpp += it.hpp;
+                map[key].totalJual += it.salesGross;
                 totalQty += jml;
-                totalHpp += jml * hpp;
-                totalJual += jml * jual;
+                totalHpp += it.hpp;
+                totalJual += it.salesGross;
             });
         });
 
@@ -565,3 +566,5 @@ window.AppKeuanganRangkumanBulanan = {
         Utils.toast('Rangkuman berhasil diexport ke Excel!', 'success');
     }
 };
+
+

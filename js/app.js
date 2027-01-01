@@ -22,6 +22,15 @@ const firebaseConfig = {
   appId: "1:857781555251:web:33dbb41f292026f9ef9346"
 };
 
+// Browser regression mode is available only on loopback and uses demo project
+// IDs plus local emulators. Ordinary app URLs retain the configured Firebase project.
+const useLocalFirebaseEmulators = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+  && new URLSearchParams(window.location.search).get('firebaseEmulator') === '1';
+if (useLocalFirebaseEmulators) {
+  firebaseConfig.projectId = 'demo-apotek-aulia-browser';
+  firebaseConfig.apiKey = 'demo-api-key';
+}
+
 firebase.initializeApp(firebaseConfig);
 var db   = firebase.firestore();
 var auth = firebase.auth();
@@ -35,6 +44,12 @@ try {
   });
 } catch (e) {
   console.warn('Gagal mengatur cacheSizeBytes:', e.message);
+}
+
+if (useLocalFirebaseEmulators) {
+  db.useEmulator('127.0.0.1', 8189);
+  auth.useEmulator('http://127.0.0.1:9199', { disableWarnings: true });
+  window.__AULIA_EMULATOR_MODE__ = true;
 }
 
 // PENTING: aktifkan cache lokal (IndexedDB) Firestore.
@@ -1387,34 +1402,11 @@ firebase.auth().onAuthStateChanged(function (user) {
         db.collection('users').doc(user.uid).get()
             .then(function (doc) {
                 if (!doc.exists) {
-                    // Cek apakah database benar-benar kosong (tidak ada user sama sekali).
-                    // Jika kosong, daftarkan user ini otomatis sebagai Admin pertama (bootstrap).
-                    return db.collection('users').limit(1).get()
-                        .then(function (snap) {
-                            if (snap.empty) {
-                                var bootstrapData = {
-                                    nama: (user.displayName || user.email || 'Keuangan Aulia').split('@')[0],
-                                    email: user.email,
-                                    role: 'keuangan',
-                                    status: 'aktif',
-                                    tema: 'default',
-                                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                                };
-                                return db.collection('users').doc(user.uid).set(bootstrapData)
-                                    .then(function () {
-                                        Utils.toast('Database kosong terdeteksi. Akun Anda berhasil di-bootstrap sebagai Keuangan (Owner)!', 'success');
-                                        startApp('keuangan', bootstrapData.nama, 'default');
-                                    });
-                            } else {
-                                Utils.toast('Profil akun tidak ditemukan. Hubungi Admin.', 'error');
-                                firebase.auth().signOut();
-                            }
-                        })
-                        .catch(function (err) {
-                            console.error('[AUTH] Bootstrap check error:', err);
-                            Utils.toast('Profil akun tidak ditemukan. Hubungi Admin.', 'error');
-                            firebase.auth().signOut();
-                        });
+                    // Akun tanpa profil tidak boleh membuat/menentukan role sendiri.
+                    // Provisioning profil harus dilakukan oleh proses admin tepercaya.
+                    Utils.toast('Profil akun tidak ditemukan. Hubungi Admin untuk aktivasi.', 'error');
+                    firebase.auth().signOut();
+                    return;
                 }
                 var data = doc.data();
                 if (data.status === 'nonaktif') {
@@ -1467,3 +1459,4 @@ if (document.readyState === 'loading') {
         window.App.initNetworkStatus();
     }
 }
+

@@ -280,7 +280,7 @@ const exactAccountMapping = engine.calculateLedgerBalances({
   {id:'bca-income',tanggal:'2027-01-02',jumlah:300,sumberKas:'Bank BCA'}
  ],
  expenses:[{tanggal:'2027-01-03',jumlah:50,status:'approved',sumberKas:'Bank Mandiri'}],
- endDate:'2026-12-03',sourcesComplete:true
+ endDate:'2027-01-03',sourcesComplete:true
 });
 assert.equal(exactAccountMapping.verified,true);
 assert.equal(exactAccountMapping.balances.cash,1100);

@@ -230,10 +230,40 @@
       paidFromCash: payment === 'cash' && paidAmount > 0,
       paidAmount: paidAmount,
       paidAccount: paidAmount > 0 ? payment : null,
+      // Prefer an explicit cash/rekening ID; generic methods are only fallback hints.
+      paidAccountId: paidAmount > 0 ? (row.akunSumberId || row.rekeningId || row.accountId || row.sumberKas || row.akunKas || payment) : null,
       unpaidAmount: status === 'lunas' ? 0 : Math.max(0, firstAmount(row, ['totalHarga', 'nominal']) - paidAmount),
       liabilityStatus: status,
       warnings: warnings
     };
+  }
+
+
+  // Rekonsiliasi pembayaran pembelian dengan arus kas keluar yang tertaut ke ID faktur.
+  // Kas keluar tertaut tetap dihitung pada tanggal dan akun pembayaran aktual; hanya
+  // selisih pembayaran yang belum tercatat di kasKeluar yang ditambahkan dari faktur.
+  function reconcilePurchasePayments(purchases, cashOutflows) {
+    var linked = {};
+    safeArray(cashOutflows).forEach(function (row) {
+      if (row.status && row.status !== 'approved') return;
+      var id = row.referenceId || row.pembelianId || row.purchaseId || row.fakturId;
+      if (!id) return;
+      linked[String(id)] = (linked[String(id)] || 0) + firstAmount(row, ['jumlah', 'nominal', 'total']);
+    });
+    return safeArray(purchases).map(function (row) {
+      var normalized = normalizePurchase(row);
+      var linkedAmount = linked[String(row.id || row.purchaseId || '')] || 0;
+      var unlinkedAmount = Math.max(0, normalized.paidAmount - linkedAmount);
+      return {
+        purchaseId: row.id || row.purchaseId || null,
+        date: normalized.date,
+        paidAmount: normalized.paidAmount,
+        linkedPaymentAmount: linkedAmount,
+        unlinkedPaidAmount: unlinkedAmount,
+        accountId: normalized.paidAccountId,
+        warnings: normalized.warnings.slice()
+      };
+    });
   }
 
   function normalizePayroll(row) {
@@ -578,6 +608,7 @@
     normalizeSale: normalizeSale,
     summarizeSales: summarizeSales,
     normalizePurchase: normalizePurchase,
+    reconcilePurchasePayments: reconcilePurchasePayments,
     effectivePpnRate: effectivePpnRate,
     normalizePayroll: normalizePayroll,
     normalizeTransfer: normalizeTransfer,

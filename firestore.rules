@@ -283,4 +283,5 @@ service cloud.firestore {
     }
     match /masterTindakan/{id} { allow read: if isAnyStaff(); allow write: if isAdminKeuangan() || hasRole(['psa']); }
     match /{document=**} { allow read, write: if false; }
-  }}
+   }
+}

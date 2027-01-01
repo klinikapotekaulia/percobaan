@@ -162,7 +162,7 @@ window.AppApotekTransaksi = {
     renderRiwayatView: function() {
         var self = this;
         var role = window.currentRole || 'apotek';
-        var canEditDelete = (role === 'keuangan' || role === 'admin' || role === 'psa');
+        var canEditDelete = (role === 'keuangan' || role === 'psa');
 
         var filtered = this.riwayatData.filter(function(t) {
             if (self.riwayatFilterTipe !== 'semua' && t.tipe !== self.riwayatFilterTipe) return false;

@@ -206,7 +206,12 @@ service cloud.firestore {
     match /thrRekonsiliasi/{id} { allow read, write: if isAdminKeuangan() || hasRole(['psa']); }
     match /thrPenyisihan/{id} { allow read, write: if isAdminKeuangan() || hasRole(['psa']); }
     match /persediaanSnapshot/{id} { allow read, write: if isAdminKeuangan() || hasRole(['psa']); }
-    match /kasMasuk/{id} { allow read, write: if isAdminKeuanganPSA(); }
+    match /kasMasuk/{id} {
+      // Pemasukan retur tunai dibuat saat Admin/Keuangan mengonfirmasi retur.
+      allow read: if isAdminKeuanganPSA();
+      allow create: if isAdminKeuangan();
+      allow update, delete: if false;
+    }
     match /mutasiRekening/{id} { allow read, write: if isAdminKeuanganPSA(); }
 
     match /rekeningSaldo/{id} {

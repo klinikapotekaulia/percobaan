@@ -293,13 +293,27 @@
       if (['cash', 'kas', 'tunai'].indexOf(key) >= 0 || label.indexOf('kas') >= 0 || label.indexOf('tunai') >= 0) return '1-1100';
       return '1-1200'; // QRIS dan seluruh rekening bank berada pada akun aset lancar yang sama.
     }
+    var fromId = row.dariId || row.dari || row.akunAsal || row.akunSumberId || null;
+    var toId = row.keId || row.ke || row.akunTujuan || row.akunTujuanId || null;
+    function type(id, name) {
+      var key = String(id || '').toLowerCase();
+      var label = String(name || '').toLowerCase();
+      if (['cash', 'kas', 'tunai'].indexOf(key) >= 0 || label.indexOf('kas') >= 0 || label.indexOf('tunai') >= 0) return 'cash';
+      if (['qris', 'qr'].indexOf(key) >= 0 || label.indexOf('qris') >= 0) return 'qris';
+      if (key || label) return 'bank';
+      return null;
+    }
     return {
       date: dateKey(row.tanggal || row.createdAt),
       amount: firstAmount(row, ['nominal', 'jumlah']),
-      fromCode: code(row.dariId || row.dari, row.dariNama || row.dariAkun),
-      toCode: code(row.keId || row.ke, row.keNama || row.keAkun),
-      fromName: row.dariNama || row.dariAkun || row.dariId || 'Kas/Bank',
-      toName: row.keNama || row.keAkun || row.keId || 'Kas/Bank'
+      fromAccountId: fromId,
+      toAccountId: toId,
+      fromAccountType: type(fromId, row.dariNama || row.dariAkun),
+      toAccountType: type(toId, row.keNama || row.keAkun),
+      fromCode: code(fromId, row.dariNama || row.dariAkun),
+      toCode: code(toId, row.keNama || row.keAkun),
+      fromName: row.dariNama || row.dariAkun || fromId || 'Kas/Bank',
+      toName: row.keNama || row.keAkun || toId || 'Kas/Bank'
     };
   }
 

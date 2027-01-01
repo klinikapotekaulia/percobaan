@@ -696,12 +696,18 @@ window.AppKeuanganAkuntansi = {
         var akun = this.COA[akunId];
         var saldo = 0;
         
-        // FIX #9: Saldo awal dihitung terpisah dan benar
-        this.dataSaldoAwal.forEach(function(sa) {
-            if (sa.akunId === akunId) {
-                saldo = (sa.tipe === 'debit') ? sa.nominal : -sa.nominal;
-            }
+        // Saldo awal dari pembukaan buku v2 adalah titik awal buku besar.
+        var opening = this.dataSaldoAwal.find(function(sa) {
+            return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted';
         });
+        if (opening && opening.coaBalances && opening.coaBalances[akunId]) {
+            var openingRow = opening.coaBalances[akunId];
+            saldo = (Number(openingRow.debit) || 0) - (Number(openingRow.credit) || 0);
+        } else {
+            this.dataSaldoAwal.forEach(function(sa) {
+                if (sa.akunId === akunId) saldo = (sa.tipe === 'debit') ? sa.nominal : -sa.nominal;
+            });
+        }
 
         var html = '<table class="w-full text-xs"><thead><tr class="bg-slate-50 dark:bg-slate-900 text-slate-500 uppercase">';
         html += '<th class="px-3 py-3 text-left">Tanggal</th><th class="px-3 py-3 text-left">Keterangan</th><th class="px-3 py-3 text-right">Debit</th><th class="px-3 py-3 text-right">Kredit</th><th class="px-3 py-3 text-right">Saldo</th>';
@@ -877,7 +883,7 @@ window.AppKeuanganAkuntansi = {
         var html = '<div class="flex justify-end mb-4"><button onclick="AppKeuanganAkuntansi.exportPDF(\'neraca\')" class="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i> Export PDF</button></div>';
         html += '<div class="bg-white dark:bg-slate-800 rounded-xl border p-6 max-w-4xl mx-auto">';
         html += '<h3 class="text-center font-bold text-lg mb-1">Neraca (Balance Sheet)</h3>';
-        html += '<p class="text-center text-sm text-slate-500 mb-6">Per ' + new Date().toLocaleDateString('id-ID') + '</p>';
+        html += '<p class="text-center text-sm text-slate-500 mb-6">Per ' + new Date(MesinKeuangan.periodEndDate(this.currentMonth) + 'T00:00:00').toLocaleDateString('id-ID') + '</p>';
         html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-8">';
         
         var totalAset = 0;
@@ -1284,7 +1290,15 @@ window.AppKeuanganAkuntansi = {
         if (!akunId) { Utils.toast('Pilih akun terlebih dahulu.', 'error'); return; }
         var akun = this.COA[akunId];
         var saldo = 0;
-        this.dataSaldoAwal.forEach(function(sa) { if (sa.akunId === akunId) saldo = (sa.tipe === 'debit') ? sa.nominal : -sa.nominal; });
+        var opening = this.dataSaldoAwal.find(function(sa) {
+            return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted';
+        });
+        if (opening && opening.coaBalances && opening.coaBalances[akunId]) {
+            var openingRow = opening.coaBalances[akunId];
+            saldo = (Number(openingRow.debit) || 0) - (Number(openingRow.credit) || 0);
+        } else {
+            this.dataSaldoAwal.forEach(function(sa) { if (sa.akunId === akunId) saldo = (sa.tipe === 'debit') ? sa.nominal : -sa.nominal; });
+        }
 
         var data = [['Buku Besar: ' + akunId + ' - ' + akun.nama], ['Periode: ' + this.currentMonth], [], ['Tanggal', 'Keterangan', 'Debit', 'Kredit', 'Saldo']];
         data.push(['', 'Saldo Awal', '', '', (saldo >= 0 ? saldo : -saldo) + ' (' + (saldo >= 0 ? 'D' : 'K') + ')']);

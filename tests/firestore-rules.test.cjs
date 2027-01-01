@@ -198,6 +198,15 @@ async function main() {
       nama: 'Pengguna Diperbarui', role: 'apotek', status: 'aktif', tema: 'default',
       karyawanId: 'karyawan-alice', updatedAt: now
     }));
+    await assertFails(setDoc(doc(finance, 'users/finance-cannot-create-admin'), {
+      nama: 'Tidak Boleh Admin', email: 'noadmin@example.invalid', role: 'admin',
+      status: 'aktif', tema: 'default', createdAt: now
+    }));
+    await assertFails(updateDoc(doc(finance, 'users/alice'), { role: 'psa' }));
+    await assertSucceeds(setDoc(doc(admin, 'users/psa-created'), {
+      nama: 'Pemilik Baru', email: 'owner@example.invalid', role: 'psa',
+      status: 'aktif', tema: 'default', createdAt: now
+    }));
     await assertFails(setDoc(doc(admin, 'users/invalid'), {
       nama: 'Role Tidak Valid', email: 'bad@example.invalid', role: 'owner',
       status: 'aktif', tema: 'default', createdAt: now

@@ -40,10 +40,9 @@ function classify(input) {
     var id = idOf(p), status = statusOf(p), method = String(p.metodePembayaran || p.metodeBayar || '').toLowerCase();
     var linkedOut = cashOut.filter(function (x) { return refOf(x) === id; });
     var linkedReturns = returns.filter(function (x) {
-      return String(x.fakturHutangId || '') === id ||
-        (Array.isArray(x.riwayatPenyesuaian) && x.riwayatPenyesuaian.some(function (a) { return a && a.returId; }));
+      return String(x.fakturHutangId || '') === id;
     });
-    var hasReturnAdjustment = Number(p.totalHarga) !== Number(p.totalHargaAwal) ||
+    var hasReturnAdjustment = (p.totalHargaAwal != null && Number(p.totalHarga) !== Number(p.totalHargaAwal)) ||
       (Array.isArray(p.riwayatPenyesuaian) && p.riwayatPenyesuaian.length > 0) ||
       p.sumber === 'retur_tukar_barang' || !!p.returId;
     if (['belum_lunas', 'belum', 'menunggu_approve', 'kredit', 'sebagian'].indexOf(status) >= 0) {
@@ -54,7 +53,8 @@ function classify(input) {
       var approved = linkedOut.filter(function (x) { return String(x.status || '').toLowerCase() === 'approved'; });
       var total = amountOf(p);
       var paid = approved.reduce(function (sum, x) { return sum + (amountOf(x) || 0); }, 0);
-      if (hasReturnAdjustment || linkedReturns.length || total === null || !approved.length || paid < total) {
+      var nonApprovedLinked = linkedOut.some(function (x) { return String(x.status || '').toLowerCase() !== 'approved'; });
+      if (hasReturnAdjustment || linkedReturns.length || total === null || !approved.length || nonApprovedLinked || paid !== total) {
         put('pembelian', p, 'REVIEW', 'Faktur kredit lunas memiliki penyesuaian/retur atau bukti pembayaran yang belum cocok; rekonsiliasi manual.', id);
       } else {
         put('pembelian', p, 'ARCHIVE', 'Faktur kredit berstatus lunas dan nominal kas keluar approved yang terhubung mencukupi total faktur.', id);

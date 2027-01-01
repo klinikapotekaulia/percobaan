@@ -84,8 +84,9 @@ window.AppKeuanganDashboardKeuangan = {
         // INTEGRASI: pendapatan non-operasional (modul Pendapatan Lain - sewa, bunga bank, komisi, dll)
         var pPendapatanLain = db.collection('pendapatanLain').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         var pKasMasuk = db.collection('kasMasuk').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
+        var pSaldoAwal = db.collection('saldoAwal').get();
 
-        Promise.all([pTrx, pKasKeluarBulan, pKasKeluarSemua, pKasKeluarPending, pBeliStok, pBeliSemua, pGaji, pPiutang, pPendapatanLain, pKasMasuk])
+        Promise.all([pTrx, pKasKeluarBulan, pKasKeluarSemua, pKasKeluarPending, pBeliStok, pBeliSemua, pGaji, pPiutang, pPendapatanLain, pKasMasuk, pSaldoAwal])
             .then(function(results) {
                 self.raw = {
                     trx: self._toArr(results[0]),
@@ -98,6 +99,7 @@ window.AppKeuanganDashboardKeuangan = {
                     piutang: self._toArr(results[7]),
                     pendapatanLain: self._toArr(results[8]),
                     kasMasuk: self._toArr(results[9]),
+                    saldoAwal: self._toArr(results[10]),
                     startDate: startDate,
                     endDate: endDate,
                     bulan: bulan
@@ -280,12 +282,21 @@ window.AppKeuanganDashboardKeuangan = {
         var kasKeluarPendingTotal = 0;
         r.kasKeluarPending.forEach(function(k) { kasKeluarPendingTotal += (k.jumlah || 0); });
 
-        // Hutang usaha (dari pembelian, belum lunas)
-        var hutangBelumLunas = 0, hutangMenunggu = 0, hutangCount = 0;
+        // Roll-forward hutang: saldo pembukaan + faktur sejak cutoff - pembayaran.
+        // Faktur lama tidak ditambahkan lagi karena sudah tercakup di akun 2-1100.
+        var openingBook = r.saldoAwal.find(function(row) {
+            return row && row.schemaVersion === 2 && row.jenis === 'pembukaan_buku' && row.status === 'posted';
+        }) || null;
+        var supplierLiability = MesinKeuangan.calculateSupplierLiability({
+            opening: openingBook || {},
+            purchases: r.beliSemua,
+            payments: r.kasKeluarSemua,
+            endDate: r.endDate
+        });
+        var hutangBelumLunas = supplierLiability.verified ? supplierLiability.balance : 0;
+        var hutangMenunggu = 0, hutangCount = supplierLiability.purchaseCount;
         r.beliSemua.forEach(function(b) {
-            var val = b.totalHarga || b.nominal || 0;
-            if (b.statusPelunasan === 'menunggu_approve') hutangMenunggu += val;
-            else if (b.statusPelunasan !== 'lunas' && b.statusPelunasan !== 'ditolak') { hutangBelumLunas += val; hutangCount++; }
+            if (b.statusPelunasan === 'menunggu_approve') hutangMenunggu += (b.totalHarga || b.nominal || 0);
         });
 
         // Piutang karyawan

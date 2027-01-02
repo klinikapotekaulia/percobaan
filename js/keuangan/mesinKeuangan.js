@@ -53,8 +53,26 @@
     var method = String(value || '').trim().toLowerCase();
     if (['cash', 'tunai', 'kontan', 'kas', '1-1100'].includes(method)) return 'cash';
     if (['qris', 'qr'].includes(method)) return 'qris';
-    if (['transfer', 'bank', 'debit', 'kartu', 'edc', '1-1200'].includes(method)) return 'bank';
+    if (['transfer', 'bank', 'debit', 'kartu', 'edc'].includes(method)) return 'bank';
+    if (/^1-12(?:1[0-9]|[2-9][0-9])$/.test(method)) return 'bank';
     return null;
+  }
+  function paymentCoaCode(row, accountCodeById, direction) {
+    row = row || {};
+    var method = paymentAccount(row.metodeBayar || row.metodePembayaran || row.metode || row.sumberDana);
+    if (method === 'cash') return '1-1100';
+    if (method === 'qris') return '1-1200';
+    if (method !== 'bank') {
+      var explicitCode = String(row.akunKas || row.akunDebit || row.akunKredit || '').trim();
+      if (explicitCode === '1-1100' || explicitCode === '1-1200' || /^1-12(?:1[0-9]|[2-9][0-9])$/.test(explicitCode)) return explicitCode;
+      return null;
+    }
+    var accountId = direction === 'incoming'
+      ? (row.akunTujuanId || row.rekeningTujuanId || row.rekeningId || row.accountId || row.bankAccountId)
+      : (row.akunSumberId || row.rekeningSumberId || row.rekeningId || row.accountId || row.bankAccountId);
+    var explicit = direction === 'incoming' ? row.akunTujuan : row.akunSumber;
+    if (explicit && (/^1-12(?:1[0-9]|[2-9][0-9])$/.test(String(explicit)) || explicit === '1-1200')) return String(explicit);
+    return accountId && accountCodeById && accountCodeById[accountId] || null;
   }
   function firstAmount(row, keys) {
     for (var i = 0; i < keys.length; i++) if (hasValue(row, keys[i])) return amount(row[keys[i]]);
@@ -306,13 +324,15 @@
   }
 
 
-  function normalizeTransfer(row) {
+  function normalizeTransfer(row, accountCodeById) {
     row = row || {};
-    function code(id, name) {
+    function code(id, name, explicitCode) {
       var key = String(id || '').toLowerCase();
       var label = String(name || '').toLowerCase();
       if (['cash', 'kas', 'tunai'].indexOf(key) >= 0 || label.indexOf('kas') >= 0 || label.indexOf('tunai') >= 0) return '1-1100';
-      return '1-1200'; // QRIS dan seluruh rekening bank berada pada akun aset lancar yang sama.
+      if (['qris', 'qr'].indexOf(key) >= 0 || label.indexOf('qris') >= 0) return '1-1200';
+      if (explicitCode && (/^1-12(?:1[0-9]|[2-9][0-9])$/.test(String(explicitCode)) || explicitCode === '1-1200')) return String(explicitCode);
+      return id && accountCodeById && accountCodeById[id] || null;
     }
     var fromId = row.dariId || row.dari || row.akunAsal || row.akunSumberId || null;
     var toId = row.keId || row.ke || row.akunTujuan || row.akunTujuanId || null;
@@ -324,17 +344,19 @@
       if (key || label) return 'bank';
       return null;
     }
+    var fromName = row.dariNama || row.dariAkun || fromId || 'Kas/Bank';
+    var toName = row.keNama || row.keAkun || toId || 'Kas/Bank';
     return {
       date: dateKey(row.tanggal || row.createdAt),
       amount: firstAmount(row, ['nominal', 'jumlah']),
       fromAccountId: fromId,
       toAccountId: toId,
-      fromAccountType: type(fromId, row.dariNama || row.dariAkun),
-      toAccountType: type(toId, row.keNama || row.keAkun),
-      fromCode: code(fromId, row.dariNama || row.dariAkun),
-      toCode: code(toId, row.keNama || row.keAkun),
-      fromName: row.dariNama || row.dariAkun || fromId || 'Kas/Bank',
-      toName: row.keNama || row.keAkun || toId || 'Kas/Bank'
+      fromAccountType: type(fromId, fromName),
+      toAccountType: type(toId, toName),
+      fromCode: code(fromId, fromName, row.dariKodeAkun || row.fromCode),
+      toCode: code(toId, toName, row.keKodeAkun || row.toCode),
+      fromName: fromName,
+      toName: toName
     };
   }
 
@@ -467,7 +489,7 @@
     var date = dateKey(input.effectiveDate);
     var errors = [];
     var parsedDate = date ? new Date(date + 'T00:00:00Z') : null;
-    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !parsedDate || !Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0,10) !== date) errors.push('Tanggal efektif wajib diisi dengan tanggal kalender yang valid.');
+    if (!date || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || !parsedDate || !Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0,10) !== date) errors.push('Tanggal efektif wajib diisi dengan tanggal kalender yang valid.');
     else if (date !== '2027-01-01') errors.push('Tanggal efektif pembukuan baru Apotek Aulia harus 1 Januari 2027.');
     var cash = Number(input.cash);
     var qris = Number(input.qris);
@@ -475,12 +497,21 @@
     if (!hasValue(input, 'qris') || !Number.isFinite(qris) || qris < 0) errors.push('Saldo QRIS harus berupa angka nol atau lebih.');
     var accounts = safeArray(input.bankAccounts);
     var accountBalances = {};
+    var accountCodes = {};
+    var accountNames = {};
+    var usedCodes = {};
     accounts.forEach(function (account) {
       if (!account || typeof account.id !== 'string' || !account.id.trim()) { errors.push('Setiap rekening bank wajib memiliki ID.'); return; }
       if (Object.prototype.hasOwnProperty.call(accountBalances, account.id)) { errors.push('Rekening bank duplikat: ' + account.id); return; }
       var value = Number(account.amount);
       if (!Number.isFinite(value) || value < 0) errors.push('Saldo rekening ' + account.id + ' harus nol atau lebih.');
+      var code = String(account.coaCode || account.kodeAkun || '').trim();
+      if (!/^1-12(?:1[0-9]|[2-9][0-9])$/.test(code)) errors.push('Kode COA rekening ' + account.id + ' harus berupa akun bank mulai 1-1210.');
+      if (code && usedCodes[code]) errors.push('Kode COA rekening bank duplikat: ' + code);
+      if (code) usedCodes[code] = true;
       accountBalances[account.id] = Number.isFinite(value) ? value : 0;
+      accountCodes[account.id] = code || null;
+      accountNames[account.id] = String(account.nama || account.bank || account.id);
     });
     var coa = {};
     var totalDebit = 0, totalCredit = 0;
@@ -495,12 +526,17 @@
       totalDebit += debit; totalCredit += credit;
     });
     if (!Object.keys(coa).length) errors.push('Saldo akun neraca belum diisi.');
-    if (totalDebit !== totalCredit) errors.push('Saldo pembukaan tidak seimbang: total debit dan kredit harus sama.');
-    var bankTotal = Object.keys(accountBalances).reduce(function (sum, id) { return sum + accountBalances[id]; }, 0);
+    if (totalDebit !== totalCredit) errors.push('Saldo pembukaan tidak seimbang: total debit dan kredit harus sama persis.');
     var cashCoa = coa['1-1100'] || { debit: 0, credit: 0 };
-    var liquidCoa = coa['1-1200'] || { debit: 0, credit: 0 };
+    var qrisCoa = coa['1-1200'] || { debit: 0, credit: 0 };
     if (cashCoa.debit - cashCoa.credit !== cash) errors.push('Saldo kas harus sama dengan saldo akun 1-1100.');
-    if (liquidCoa.debit - liquidCoa.credit !== qris + bankTotal) errors.push('Saldo akun 1-1200 harus sama dengan QRIS ditambah seluruh rekening bank.');
+    if (qrisCoa.debit - qrisCoa.credit !== qris) errors.push('Saldo QRIS harus sama dengan saldo akun 1-1200.');
+    accounts.forEach(function(account) {
+      var code = account && accountCodes[account.id];
+      var row = code && (coa[code] || {debit:0,credit:0});
+      var amountValue = account ? accountBalances[account.id] : 0;
+      if (!code || !row || row.debit - row.credit !== amountValue) errors.push('Saldo rekening ' + String(account && account.id || '-') + ' harus sama dengan akun COA bank individualnya.');
+    });
     if (errors.length) return { valid: false, errors: errors };
     return {
       valid: true,
@@ -512,6 +548,8 @@
         kas: cash,
         qris: qris,
         rekeningBank: accountBalances,
+        rekeningBankCoa: accountCodes,
+        rekeningBankNama: accountNames,
         coaBalances: coa,
         totalDebit: totalDebit,
         totalKredit: totalCredit,
@@ -812,6 +850,7 @@
     summarizeJournal: summarizeJournal,
     periodEndDate: periodEndDate,
     paymentAccount: paymentAccount,
+    paymentCoaCode: paymentCoaCode,
     normalizeSale: normalizeSale,
     summarizeSales: summarizeSales,
     normalizePurchase: normalizePurchase,

@@ -1,4 +1,4 @@
-name: Validate Finance and Deploy Aulia Testing (Manual)
+name: Validate Finance and Deploy Aulia Production (Manual)
 
 on:
   push:
@@ -9,8 +9,8 @@ on:
       - main
   workflow_dispatch:
     inputs:
-      deploy_testing:
-        description: 'Deploy to Aulia Testing (Hosting only; Firestore Rules are never deployed here)'
+      deploy_production:
+        description: 'Deploy to Apotek Aulia Production (Hosting only; Firestore Rules are never deployed here)'
         required: true
         default: false
         type: boolean
@@ -56,17 +56,26 @@ jobs:
         if: hashFiles('tests/run-emulator.cjs') != ''
         run: npm run test:browser
 
-  deploy-testing:
-    if: github.event_name == 'workflow_dispatch' && inputs.deploy_testing == true
+  deploy-production:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_production == true
     needs: validate
     runs-on: ubuntu-latest
     steps:
+      - name: Verify production deployment credential
+        env:
+          FIREBASE_SERVICE_ACCOUNT_PRODUCTION: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PRODUCTION }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT_PRODUCTION" ]; then
+            echo "::error::GitHub Actions secret FIREBASE_SERVICE_ACCOUNT_PRODUCTION belum dikonfigurasi."
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Deploy to Firebase Hosting (Aulia Testing only)
+      - name: Deploy to Apotek Aulia Production Hosting only
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: apotek-aulia-d0667
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PRODUCTION }}
+          projectId: klinikapotekaulia-61641
           channelId: live

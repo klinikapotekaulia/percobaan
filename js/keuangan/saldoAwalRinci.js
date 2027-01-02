@@ -33,9 +33,11 @@ window.AppKeuanganSaldoAwalRinci = {
       snapshots[0].forEach(function (doc) {
         var item = Object.assign({ id: doc.id }, doc.data());
         var date = String(item.tanggal || '').slice(0, 10);
-        var remaining = Math.max(0, Number(item.totalHarga || item.nominal || 0) - Number(item.jumlahDibayar || 0));
         var openingRecord = item.sumberHutang === 'saldo_awal' || (date && date < '2027-01-01');
-        if (openingRecord && remaining > 0 && String(item.statusPelunasan || item.status || '').toLowerCase() !== 'lunas') self.payables.push(item);
+        // Hanya faktur kredit historis yang menjadi subledger utang. Tetap tampilkan
+        // faktur yang sudah lunas setelah 01-01-2027 agar rekonsiliasi dapat
+        // mengembalikan saldo awalnya (sisa kini + pembayaran setelah cutoff).
+        if (openingRecord && (item.sumberHutang === 'saldo_awal' || item.metodePembayaran === 'kredit')) self.payables.push(item);
       });
       self.receivables = [];
       snapshots[1].forEach(function (doc) { self.receivables.push(Object.assign({ id: doc.id }, doc.data())); });
@@ -56,7 +58,8 @@ window.AppKeuanganSaldoAwalRinci = {
     if (!p || !r) return;
     var sumP = 0, sumR = 0;
     p.innerHTML = this.payables.length ? this.payables.map(function (x) {
-      var total = Number(x.totalHarga || 0), paid = Number(x.jumlahDibayar || 0), left = Math.max(0, total - paid);
+      var total = Number(x.totalHarga || x.nominal || 0), paid = Number(x.jumlahDibayar || 0);
+      var left = String(x.statusPelunasan || x.status || '').toLowerCase() === 'lunas' ? 0 : Math.max(0, total - paid);
       sumP += left;
       return '<div class="border rounded-lg p-3"><div class="flex justify-between gap-2"><strong>' + Utils.escapeHtml(x.supplier || '-') + '</strong><strong>' + Utils.formatRupiah(left) + '</strong></div><p class="text-xs text-slate-500">' + Utils.escapeHtml(x.noFaktur || '-') + ' · Akun ' + Utils.escapeHtml(x.akunHutang || '2-1100') + '</p><p class="text-xs mt-1">' + Utils.escapeHtml(x.catatan || 'Saldo utang pembukaan') + '</p><span class="text-[10px] font-bold text-amber-600">' + (left <= 0 ? 'LUNAS' : 'BELUM LUNAS') + '</span></div>';
     }).join('') : '<p class="text-slate-400 italic">Belum ada rincian utang awal.</p>';
@@ -72,7 +75,7 @@ window.AppKeuanganSaldoAwalRinci = {
     (this.debtPaymentsAfterOpening || []).forEach(function (payment) { var ref = String(payment.referenceId || ''); paidAfterOpening[ref] = (paidAfterOpening[ref] || 0) + Number(payment.jumlah || 0); });
     this.payables.forEach(function (x) {
       var code = x.akunHutang === '2-1400' ? '2-1400' : '2-1100';
-      var currentRemaining = Math.max(0, Number(x.totalHarga || x.nominal || 0) - Number(x.jumlahDibayar || 0));
+      var currentRemaining = String(x.statusPelunasan || x.status || '').toLowerCase() === 'lunas' ? 0 : Math.max(0, Number(x.totalHarga || x.nominal || 0) - Number(x.jumlahDibayar || 0));
       byAccount[code] += currentRemaining + (paidAfterOpening[x.id] || 0);
     });
     var arOpening = this.receivables.reduce(function (sum, x) { return sum + Number(x.jumlahAwal || 0); }, 0);

@@ -75,6 +75,13 @@ const supplierMissingReturnValue = engine.calculateSupplierLiability({
 });
 assert.equal(supplierMissingReturnValue.verified,false);
 assert.equal(supplierMissingReturnValue.balance,null);
+const supplierReturnsUnavailable = engine.calculateSupplierLiability({
+ opening:{tanggalEfektif:'2027-01-01',coaBalances:{'2-1100':{debit:0,credit:500}}},
+ purchases:[],payments:[],returns:[],sourcesComplete:false,endDate:'2027-01-31'
+});
+assert.equal(supplierReturnsUnavailable.verified,false);
+assert.equal(supplierReturnsUnavailable.balance,null);
+
 
 const employeeReceivables = engine.summarizeEmployeeReceivables([
  {tanggal:'2026-12-20',jumlah:500,status:'belum_lunas'},

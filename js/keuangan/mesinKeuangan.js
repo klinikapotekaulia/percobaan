@@ -589,6 +589,7 @@
       unlinkedPayments += Math.max(0, normalized.paidAmount - linkedAmount);
     });
 
+    if (input.sourcesComplete === false) warnings.push('Sumber retur pemasok tidak dapat dibaca; saldo utang belum dapat diverifikasi.');
     var balance = openingBalance + newPurchases - paymentTotal - unlinkedPayments - supplierCredits;
     var verified = periodValid && warnings.length === 0;
     return {

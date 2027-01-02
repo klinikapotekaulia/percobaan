@@ -59,6 +59,29 @@ const supplierBeforeOpening = engine.calculateSupplierLiability({
 });
 assert.equal(supplierBeforeOpening.verified,false);
 assert.equal(supplierBeforeOpening.balance,null);
+const supplierMissingInvoiceDate = engine.calculateSupplierLiability({
+ opening:{tanggalEfektif:'2027-01-01',coaBalances:{'2-1100':{debit:0,credit:500}}},
+ purchases:[{id:'missing-date',totalHarga:250,statusPelunasan:'belum_lunas'}],
+ payments:[],returns:[],endDate:'2027-01-31'
+});
+assert.equal(supplierMissingInvoiceDate.verified,false);
+assert.equal(supplierMissingInvoiceDate.balance,null);
+assert.ok(supplierMissingInvoiceDate.warnings.some(w => w.includes('Tanggal faktur')));
+const supplierMissingReturnValue = engine.calculateSupplierLiability({
+ opening:{tanggalEfektif:'2027-01-01',coaBalances:{'2-1100':{debit:0,credit:500}}},
+ purchases:[],payments:[],
+ returns:[{tanggal:'2027-01-10',status:'dikonfirmasi',jenisRetur:'uang'}],
+ endDate:'2027-01-31'
+});
+assert.equal(supplierMissingReturnValue.verified,false);
+assert.equal(supplierMissingReturnValue.balance,null);
+const supplierReturnsUnavailable = engine.calculateSupplierLiability({
+ opening:{tanggalEfektif:'2027-01-01',coaBalances:{'2-1100':{debit:0,credit:500}}},
+ purchases:[],payments:[],returns:[],sourcesComplete:false,endDate:'2027-01-31'
+});
+assert.equal(supplierReturnsUnavailable.verified,false);
+assert.equal(supplierReturnsUnavailable.balance,null);
+
 
 const employeeReceivables = engine.summarizeEmployeeReceivables([
  {tanggal:'2026-12-20',jumlah:500,status:'belum_lunas'},

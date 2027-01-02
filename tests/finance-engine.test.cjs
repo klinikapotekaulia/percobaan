@@ -14,6 +14,10 @@ const ledgerDetailSource = accountingSource.split('renderBukuBesarDetail: functi
 assert.match(ledgerDetailSource, /journalDate <= reportEndDate/);
 assert.match(ledgerDetailSource, /journalDate >= openingDate/);
 assert.ok(accountingSource.includes('Math.abs(totalAset - totalPasiva) > 0.01'));
+assert.ok(accountingSource.includes("monthEnd && monthEnd >= '2027-01-01' ? '2027-01-01' : null"));
+assert.ok(accountingSource.includes("(!ledgerStartDate || journalDate >= ledgerStartDate)"));
+assert.ok(accountingSource.includes('Pembukaan Buku v2 belum tercatat. Saldo awal belum tersedia; neraca belum lengkap.'));
+assert.ok(accountingSource.includes('Saldo awal belum tersedia; buku besar belum lengkap.'));
 assert.ok(accountingSource.includes('Per " + new Date(MesinKeuangan.periodEndDate(this.currentMonth)'));
 const dashboardSource = fs.readFileSync(require.resolve('../js/keuangan/dashboardKeuangan.js'), 'utf8');
 assert.ok(dashboardSource.includes("var pBeliSemua = db.collection('pembelian').get();"));

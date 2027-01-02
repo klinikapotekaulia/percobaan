@@ -935,8 +935,8 @@ window.AppKeuanganAkuntansi = {
 
         html += '</div>';
         
-        if (Math.abs(totalAset - totalPasiva) > 100) { 
-            html += '<div class="mt-6 bg-red-50 text-red-600 p-4 rounded-lg text-center font-semibold">⚠️ NERACA TIDAK BALANCE! <br>Aset: ' + Utils.formatRupiah(totalAset) + ' vs Pasiva: ' + Utils.formatRupiah(totalPasiva) + '</div>';
+        if (Math.abs(totalAset - totalPasiva) > 0.01) { 
+            html += '<div class="mt-6 bg-red-50 text-red-600 p-4 rounded-lg text-center font-semibold">⚠️ NERACA TIDAK BALANCE! Selisih: ' + Utils.formatRupiah(Math.abs(totalAset - totalPasiva)) + '<br>Aset: ' + Utils.formatRupiah(totalAset) + ' vs Pasiva: ' + Utils.formatRupiah(totalPasiva) + '</div>';
         }
 
         container.innerHTML = html;
@@ -1251,7 +1251,7 @@ window.AppKeuanganAkuntansi = {
             doc.save("Laba_Rugi_" + this.currentMonth + ".pdf");
         } else if (tipe === 'neraca') {
             doc.text("Neraca - Aulia Apotek Klinik", 105, 15, { align: 'center' });
-            doc.text("Per " + new Date().toLocaleDateString('id-ID'), 105, 22, { align: 'center' });
+            doc.text("Per " + new Date(MesinKeuangan.periodEndDate(this.currentMonth) + 'T00:00:00').toLocaleDateString('id-ID'), 105, 22, { align: 'center' });
 
             var totalAset = 0; var bodyAset = [];
             for (var k in this.COA) {
@@ -1285,6 +1285,8 @@ window.AppKeuanganAkuntansi = {
             if(labaDitahan !== 0) { bodyPasiva.push(['Laba Ditahan', Utils.formatRupiah(labaDitahan)]); totalEkuitas += labaDitahan; }
             bodyPasiva.push(['Laba Periode Berjalan', Utils.formatRupiah(labaBersih2)]); totalEkuitas += labaBersih2;
             bodyPasiva.push([{ content: 'Total Kewajiban & Ekuitas', styles: { fontStyle: 'bold' } }, { content: Utils.formatRupiah(totalKewajiban + totalEkuitas), styles: { fontStyle: 'bold' } }]);
+            var selisihNeracaPdf = Math.abs(totalAset - (totalKewajiban + totalEkuitas));
+            if (selisihNeracaPdf > 0.01) bodyPasiva.push([{ content: 'PERINGATAN: NERACA TIDAK BALANCE', styles: { textColor: [220, 38, 38], fontStyle: 'bold' } }, { content: 'Selisih ' + Utils.formatRupiah(selisihNeracaPdf), styles: { textColor: [220, 38, 38], fontStyle: 'bold' } }]);
             doc.autoTable({ startY: doc.lastAutoTable.finalY + 10, head: [['KEWAJIBAN & EKUITAS', 'Nominal (Rp)']], body: bodyPasiva, theme: 'grid', headStyles: { fillColor: [37, 99, 235] } });
             doc.save("Neraca_" + this.currentMonth + ".pdf");
         }

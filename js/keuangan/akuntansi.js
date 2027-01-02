@@ -1150,8 +1150,8 @@ window.AppKeuanganAkuntansi = {
             return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted';
         });
         var openingDate = opening ? MesinKeuangan.dateKey(opening.tanggalEfektif) : null;
-        var monthEnd = this.currentMonth + '-31';
-        var openingApplies = !!(opening && openingDate && openingDate <= monthEnd);
+        var monthEnd = MesinKeuangan.periodEndDate(this.currentMonth);
+        var openingApplies = !!(opening && openingDate && monthEnd && openingDate <= monthEnd);
         if (openingApplies) {
             Object.keys(opening.coaBalances || {}).forEach(function(code) {
                 if (!saldos[code]) return;
@@ -1161,11 +1161,13 @@ window.AppKeuanganAkuntansi = {
             });
         }
 
-        // 2. Data saldo awal legacy hanya ditampilkan; tidak dicampur dengan opening book baru.
-        // 3. Tambahkan jurnal setelah tanggal efektif pembukaan buku agar tidak menghitung
-        //    transaksi sebelum tanggal pembukaan dua kali.
+        // 2. Data saldo awal legacy tidak dicampur dengan opening book baru.
+        // 3. Hanya jurnal sampai akhir bulan laporan yang dihitung. Jika buku baru
+        //    sudah efektif, abaikan jurnal sebelum tanggal pembukaan agar tidak dobel.
         this.dataJurnal.forEach(function(j) {
-            if (openingApplies && MesinKeuangan.dateKey(j.tanggal) && MesinKeuangan.dateKey(j.tanggal) < openingDate) return;
+            var journalDate = MesinKeuangan.dateKey(j.tanggal);
+            if (!journalDate || !monthEnd || journalDate > monthEnd) return;
+            if (openingApplies && journalDate < openingDate) return;
             if (j.akunDebit && saldos[j.akunDebit]) saldos[j.akunDebit].debit += (j.debit || 0);
             if (j.akunKredit && saldos[j.akunKredit]) saldos[j.akunKredit].kredit += (j.kredit || 0);
         });

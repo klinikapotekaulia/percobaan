@@ -145,7 +145,7 @@
     var actionCost = actions.reduce(function (sum, item) { return sum + amount(item.modal); }, 0);
     if (actionRevenue > 0 && !actionCostKnown) warnings.push('Modal tindakan belum dapat diverifikasi: rincian tindakan atau nilai modal belum tersedia.');
     var unit = String(row.unitUsaha || row.departemen || row.tipe || '').toLowerCase();
-    var unitKey = unit.replace(/[\\s-]+/g, '_');
+    var unitKey = unit.replace(/[\s-]+/g, '_');
     var clinic = unit.indexOf('klinik') >= 0 || unit.indexOf('tindakan') >= 0;
     // Penjualan obat bebas tetap merupakan aktivitas apotek meskipun tipe
     // transaksinya tidak memakai awalan "apotek_" atau "resep_".

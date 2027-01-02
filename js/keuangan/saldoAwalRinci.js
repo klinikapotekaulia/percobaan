@@ -63,7 +63,7 @@ window.AppKeuanganSaldoAwalRinci = {
       var total = Number(x.totalHarga || x.nominal || 0), paid = Number(x.jumlahDibayar || 0);
       var left = String(x.statusPelunasan || x.status || '').toLowerCase() === 'lunas' ? 0 : Math.max(0, total - paid);
       sumP += left;
-      return '<div class="border rounded-lg p-3"><div class="flex justify-between gap-2"><strong>' + Utils.escapeHtml(x.supplier || '-') + '</strong><strong>' + Utils.formatRupiah(left) + '</strong></div><p class="text-xs text-slate-500">' + Utils.escapeHtml(x.noFaktur || '-') + ' · Akun ' + Utils.escapeHtml(x.akunHutang || '2-1100') + '</p><p class="text-xs mt-1">' + Utils.escapeHtml(x.catatan || 'Saldo utang pembukaan') + '</p><span class="text-[10px] font-bold text-amber-600">' + (left <= 0 ? 'LUNAS' : 'BELUM LUNAS') + '</span></div>';
+      return '<div class="border rounded-lg p-3"><div class="flex justify-between gap-2"><strong>' + Utils.escapeHtml(x.supplier || '-') + '</strong><strong>' + Utils.formatRupiah(left) + '</strong></div><p class="text-xs text-slate-500">' + Utils.escapeHtml(x.noFaktur || '-') + ' · Akun ' + Utils.escapeHtml(x.akunHutang || '2-1100') + '</p><p class="text-xs mt-1">' + Utils.escapeHtml(x.catatan || 'Saldo utang pembukaan') + '</p><div class="flex items-center justify-between mt-2"><span class="text-[10px] font-bold text-amber-600">' + (left <= 0 ? 'LUNAS' : 'BELUM LUNAS') + '</span><button onclick="AppKeuanganSaldoAwalRinci.openEditAccount(\'' + x.id + '\')" class="text-xs border rounded-lg px-3 py-1.5">Ubah akun</button></div></div>';
     }).join('') : '<p class="text-slate-400 italic">Belum ada rincian utang awal.</p>';
     r.innerHTML = this.receivables.length ? this.receivables.map(function (x) {
       var left = Math.max(0, Number(x.jumlahAwal || 0) - Number(x.jumlahDiterima || 0));
@@ -94,6 +94,53 @@ window.AppKeuanganSaldoAwalRinci = {
       if (!this.openingBook) rec.innerHTML = '<strong>Saldo kontrol belum tersimpan.</strong><p class="text-xs mt-1">Rincian bisa disiapkan sekarang. Setelah Pembukaan Buku disimpan, total rincian harus sama dengan saldo akun kontrol.</p>';
       else rec.innerHTML = '<strong>Pencocokan rincian dengan Pembukaan Buku</strong><div class="mt-2 space-y-1">' + checks.map(function (c) { var diff = c[1] - c[2]; return '<div class="flex justify-between gap-3"><span>' + c[0] + '</span><span class="font-semibold ' + (Math.abs(diff) < 0.01 ? 'text-emerald-600' : 'text-rose-600') + '">' + Utils.formatRupiah(c[1]) + ' / ' + Utils.formatRupiah(c[2]) + (Math.abs(diff) < 0.01 ? ' ✓' : ' · Selisih ' + Utils.formatRupiah(diff)) + '</span></div>'; }).join('') + '</div><p class="text-xs text-slate-500 mt-2">Format: rincian / saldo akun kontrol. Cocokkan nominal awal, bukan sisa setelah pembayaran.</p>';
     }
+  },
+
+  openEditAccount: function (id) {
+    var item = this.payables.find(function (x) { return x.id === id; });
+    if (!item) return Utils.toast('Rincian utang tidak ditemukan.', 'error');
+    var currentAccount = item.akunHutang === '2-1400' ? '2-1400' : '2-1100';
+    var html = '<div class="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 overflow-y-auto"><div class="bg-white dark:bg-slate-800 rounded-2xl p-5 w-full max-w-md space-y-4">' +
+      '<div class="flex justify-between"><h3 class="font-bold text-lg">Ubah Akun Utang</h3><button onclick="AppKeuanganSaldoAwalRinci.closeModal()">✕</button></div>' +
+      '<p class="text-sm font-semibold">' + Utils.escapeHtml(item.supplier || '-') + '</p><p class="text-xs text-slate-500">' + Utils.escapeHtml(item.noFaktur || '-') + ' · Nominal ' + Utils.formatRupiah(Number(item.totalHarga || item.nominal || 0)) + '</p>' +
+      '<label class="block text-xs font-semibold">Akun kontrol<select id="opening-edit-account" class="mt-1 w-full border rounded-lg p-2 bg-transparent"><option value="2-1100"' + (currentAccount === '2-1100' ? ' selected' : '') + '>2-1100 · Utang Usaha (Supplier Obat)</option><option value="2-1400"' + (currentAccount === '2-1400' ? ' selected' : '') + '>2-1400 · Kewajiban Lain-lain</option></select></label>' +
+      '<p class="text-xs text-amber-700 bg-amber-50 rounded-lg p-3">Perubahan ini hanya mengubah klasifikasi akun. Nominal, tanggal, referensi, dan status pelunasan tidak diubah serta tidak membuat transaksi atau jurnal baru.</p>' +
+      '<div class="flex justify-end gap-2"><button onclick="AppKeuanganSaldoAwalRinci.closeModal()" class="px-4 py-2 rounded-lg border">Batal</button><button onclick="AppKeuanganSaldoAwalRinci.saveEditAccount(\'' + id + '\')" class="px-4 py-2 rounded-lg bg-primary-600 text-white font-bold">Simpan Perubahan</button></div></div></div>';
+    document.getElementById('opening-party-modal').innerHTML = html;
+  },
+
+  saveEditAccount: function (id) {
+    var item = this.payables.find(function (x) { return x.id === id; });
+    var select = document.getElementById('opening-edit-account');
+    if (!item || !select) return Utils.toast('Rincian utang tidak ditemukan.', 'error');
+    var nextAccount = select.value;
+    if (nextAccount !== '2-1100' && nextAccount !== '2-1400') return Utils.toast('Akun kontrol tidak valid.', 'error');
+    var previousAccount = item.akunHutang === '2-1400' ? '2-1400' : '2-1100';
+    if (nextAccount === previousAccount) {
+      this.closeModal();
+      return Utils.toast('Tidak ada perubahan akun.', 'info');
+    }
+    var actor = window.currentUserName || 'Keuangan';
+    var ref = db.collection('pembelian').doc(id);
+    ref.update({
+      akunHutang: nextAccount,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedBy: actor
+    }).then(function () {
+      if (window.AuditLog) AuditLog.catat({
+        aksi: 'ubah_akun_saldo_awal_hutang',
+        modul: 'Saldo Awal Rinci',
+        koleksi: 'pembelian',
+        targetId: id,
+        deskripsi: 'Perubahan akun utang ' + (item.supplier || '-') + ' (' + (item.noFaktur || '-') + '): ' + previousAccount + ' menjadi ' + nextAccount,
+        nominal: Number(item.totalHarga || item.nominal || 0)
+      });
+      Utils.toast('Klasifikasi akun utang berhasil diperbarui.', 'success');
+      AppKeuanganSaldoAwalRinci.closeModal();
+      AppKeuanganSaldoAwalRinci.init();
+    }).catch(function (error) {
+      Utils.toast('Gagal mengubah akun utang: ' + error.message, 'error');
+    });
   },
 
   openForm: function (kind) {

@@ -80,6 +80,7 @@ window.AppKeuanganDashboardKeuangan = {
         var pBeliStok = db.collection('pembelian').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         var pBeliSemua = db.collection('pembelian').get();
         var pGaji = db.collection('payrollHistory').where('bulan', '==', bulan).get();
+        var pGajiSemua = db.collection('payrollHistory').get();
         var pPiutang = db.collection('piutangKaryawan').get();
         // INTEGRASI: pendapatan non-operasional (modul Pendapatan Lain - sewa, bunga bank, komisi, dll)
         var pPendapatanLain = db.collection('pendapatanLain').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
@@ -90,7 +91,7 @@ window.AppKeuanganDashboardKeuangan = {
             return { docs: [], sourceAvailable: false };
         });
 
-        Promise.all([pTrx, pKasKeluarBulan, pKasKeluarSemua, pKasKeluarPending, pBeliStok, pBeliSemua, pGaji, pPiutang, pPendapatanLain, pKasMasuk, pSaldoAwal, pReturHutang])
+        Promise.all([pTrx, pKasKeluarBulan, pKasKeluarSemua, pKasKeluarPending, pBeliStok, pBeliSemua, pGaji, pPiutang, pPendapatanLain, pKasMasuk, pSaldoAwal, pReturHutang, pGajiSemua])
             .then(function(results) {
                 self.raw = {
                     trx: self._toArr(results[0]),
@@ -106,6 +107,7 @@ window.AppKeuanganDashboardKeuangan = {
                     saldoAwal: self._toArr(results[10]),
                     returHutang: self._toArr(results[11]),
                     returHutangAvailable: results[11].sourceAvailable !== false,
+                    gajiSemua: self._toArr(results[12]),
                     startDate: startDate,
                     endDate: endDate,
                     bulan: bulan
@@ -326,7 +328,7 @@ window.AppKeuanganDashboardKeuangan = {
             if (b.statusPelunasan === 'menunggu_approve') hutangMenunggu += (b.totalHarga || b.nominal || 0);
         });
         // Tanpa pembukaan buku atau sumber lengkap, saldo utang tetap null/tidak terverifikasi.\n\n        // Piutang karyawan dihitung sesuai posisi pada akhir periode terpilih.
-        var employeeReceivables = MesinKeuangan.summarizeEmployeeReceivables(r.piutang, r.endDate);
+        var employeeReceivables = MesinKeuangan.summarizeEmployeeReceivables(r.piutang, r.endDate, r.gajiSemua);
         var piutangBelumLunas = employeeReceivables.verified ? employeeReceivables.balance : null;
         var piutangCount = employeeReceivables.verified ? employeeReceivables.count : 0;
 

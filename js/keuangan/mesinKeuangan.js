@@ -609,10 +609,28 @@
   // Saldo piutang karyawan dihitung berdasarkan posisi pada tanggal laporan,
   // bukan hanya status terkini. Pelunasan setelah tanggal laporan tetap dianggap
   // belum lunas pada tanggal historis tersebut.
-  function summarizeEmployeeReceivables(rows, endDate) {
+  function summarizeEmployeeReceivables(rows, endDate, payrollRows) {
     var cutoff = dateKey(endDate);
     var balance = 0, count = 0, warnings = [];
+    var openingDate = '2027-01-01';
     if (!cutoff) warnings.push('Tanggal akhir laporan piutang tidak valid.');
+    safeArray(payrollRows).forEach(function(row) {
+      var deduction = firstAmount(row, ['potKasbon']);
+      if (deduction <= 0) return;
+      // Potongan pada payroll periode sebelum 2027 adalah penyelesaian kasbon buku lama,
+      // meskipun gajinya baru dibayarkan pada 1 Januari 2027 atau sesudahnya.
+      // Jangan bawa potongan historis itu sebagai piutang buku baru.
+      var payrollPeriod = String(row && (row.bulan || row.periode) || '').slice(0, 7);
+      if (/^\d{4}-\d{2}$/.test(payrollPeriod) && payrollPeriod < '2027-01') return;
+      var payrollDate = dateKey(row && (row.tanggalBayar || row.tanggal || row.createdAt));
+      if (!payrollDate) {
+        warnings.push('Tanggal potongan kasbon payroll tidak tersedia; saldo piutang belum dapat diverifikasi.');
+        return;
+      }
+      if (cutoff && payrollDate >= openingDate && payrollDate <= cutoff) {
+        warnings.push('Potongan kasbon payroll periode buku baru belum tertaut ke catatan piutang individual; saldo piutang belum dapat diverifikasi.');
+      }
+    });
     safeArray(rows).forEach(function(row) {
       var createdDate = dateKey(row && (row.tanggal || row.createdAt));
       if (!createdDate) {

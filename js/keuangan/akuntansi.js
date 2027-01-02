@@ -702,6 +702,8 @@ window.AppKeuanganAkuntansi = {
         });
         var openingDate = opening ? MesinKeuangan.dateKey(opening.tanggalEfektif) : null;
         var reportEndDate = MesinKeuangan.periodEndDate(this.currentMonth);
+        var ledgerStartDate = openingDate && reportEndDate && openingDate <= reportEndDate
+            ? openingDate : (reportEndDate && reportEndDate >= '2027-01-01' ? '2027-01-01' : null);
         if (opening && openingDate && reportEndDate && openingDate <= reportEndDate &&
             opening.coaBalances && opening.coaBalances[akunId]) {
             var openingRow = opening.coaBalances[akunId];
@@ -709,13 +711,20 @@ window.AppKeuanganAkuntansi = {
         }
         // Saldo legacy dan saldo pembukaan yang belum efektif tidak boleh masuk laporan historis.
 
-        var html = '<table class="w-full text-xs"><thead><tr class="bg-slate-50 dark:bg-slate-900 text-slate-500 uppercase">';
+        var openingWarning = this.currentMonth >= '2027-01' && !opening
+            ? '<div class="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">Pembukaan Buku v2 belum tercatat. Saldo awal belum tersedia; buku besar belum lengkap.</div>' : '';
+        var html = openingWarning + '<table class="w-full text-xs"><thead><tr class="bg-slate-50 dark:bg-slate-900 text-slate-500 uppercase">';
         html += '<th class="px-3 py-3 text-left">Tanggal</th><th class="px-3 py-3 text-left">Keterangan</th><th class="px-3 py-3 text-right">Debit</th><th class="px-3 py-3 text-right">Kredit</th><th class="px-3 py-3 text-right">Saldo</th>';
         html += '</tr></thead><tbody>';
         
         html += '<tr class="border-t font-bold"><td colspan="4" class="px-3 py-2">Saldo Awal</td><td class="px-3 py-2 text-right">' + Utils.formatRupiah(Math.abs(saldo)) + ' (' + (saldo >= 0 ? 'D' : 'K') + ')</td></tr>';
 
-        this.dataJurnal.filter(function(j) { return j.akunDebit === akunId || j.akunKredit === akunId; }).sort(function(a,b){return (a.tanggal||'').localeCompare(b.tanggal||'');}).forEach(function(j) {
+        this.dataJurnal.filter(function(j) {
+            var journalDate = MesinKeuangan.dateKey(j.tanggal);
+            return (j.akunDebit === akunId || j.akunKredit === akunId) &&
+                !!journalDate && !!reportEndDate && journalDate <= reportEndDate &&
+                (!ledgerStartDate || journalDate >= ledgerStartDate);
+        }).sort(function(a,b){return (a.tanggal||'').localeCompare(b.tanggal||'');}).forEach(function(j) {
             var debit = j.akunDebit === akunId ? (j.debit || 0) : 0;
             var kredit = j.akunKredit === akunId ? (j.kredit || 0) : 0;
             saldo += (debit - kredit);
@@ -740,6 +749,7 @@ window.AppKeuanganAkuntansi = {
 
         var totalD = 0, totalK = 0;
         var html = '<div class="flex justify-end mb-4"><button onclick="AppKeuanganAkuntansi.exportNeracaSaldoExcel()" class="bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Excel</button></div>';
+        if (this.currentMonth >= '2027-01' && !this.dataSaldoAwal.some(function(sa) { return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted'; })) html += '<div class="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">Pembukaan Buku v2 belum tercatat. Saldo awal belum tersedia; laporan ini belum lengkap.</div>';
         html += '<div class="bg-white dark:bg-slate-800 rounded-xl border overflow-hidden overflow-x-auto">';
         html += '<table class="w-full text-xs"><thead><tr class="bg-slate-50 dark:bg-slate-900 text-slate-500 uppercase">';
         html += '<th class="px-3 py-3 text-left">Kode</th><th class="px-3 py-3 text-left">Nama Akun</th><th class="px-3 py-3 text-right">Debit</th><th class="px-3 py-3 text-right">Kredit</th>';
@@ -827,6 +837,7 @@ window.AppKeuanganAkuntansi = {
         var estLabaBersihJikaDiperhitungkan = labaBersih - estModalTindakan;
 
         var html = '<div class="flex justify-end mb-4"><button onclick="AppKeuanganAkuntansi.exportPDF(\'labaRugi\')" class="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i> Export PDF</button></div>';
+        if (this.currentMonth >= '2027-01' && !this.dataSaldoAwal.some(function(sa) { return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted'; })) html += '<div class="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">Pembukaan Buku v2 belum tercatat. Saldo awal belum tersedia; neraca belum lengkap.</div>';
         html += '<div class="bg-white dark:bg-slate-800 rounded-xl border p-6 max-w-3xl mx-auto">';
         html += '<h3 class="text-center font-bold text-lg mb-1">Laporan Laba Rugi</h3>';
         html += '<p class="text-center text-sm text-slate-500 mb-6">Periode: ' + this.currentMonth + '</p>';
@@ -930,8 +941,8 @@ window.AppKeuanganAkuntansi = {
 
         html += '</div>';
         
-        if (Math.abs(totalAset - totalPasiva) > 100) { 
-            html += '<div class="mt-6 bg-red-50 text-red-600 p-4 rounded-lg text-center font-semibold">⚠️ NERACA TIDAK BALANCE! <br>Aset: ' + Utils.formatRupiah(totalAset) + ' vs Pasiva: ' + Utils.formatRupiah(totalPasiva) + '</div>';
+        if (Math.abs(totalAset - totalPasiva) > 0.01) { 
+            html += '<div class="mt-6 bg-red-50 text-red-600 p-4 rounded-lg text-center font-semibold">⚠️ NERACA TIDAK BALANCE! Selisih: ' + Utils.formatRupiah(Math.abs(totalAset - totalPasiva)) + '<br>Aset: ' + Utils.formatRupiah(totalAset) + ' vs Pasiva: ' + Utils.formatRupiah(totalPasiva) + '</div>';
         }
 
         container.innerHTML = html;
@@ -1152,6 +1163,7 @@ window.AppKeuanganAkuntansi = {
         var openingDate = opening ? MesinKeuangan.dateKey(opening.tanggalEfektif) : null;
         var monthEnd = MesinKeuangan.periodEndDate(this.currentMonth);
         var openingApplies = !!(opening && openingDate && monthEnd && openingDate <= monthEnd);
+        var ledgerStartDate = openingApplies ? openingDate : (monthEnd && monthEnd >= '2027-01-01' ? '2027-01-01' : null);
         if (openingApplies) {
             Object.keys(opening.coaBalances || {}).forEach(function(code) {
                 if (!saldos[code]) return;
@@ -1167,7 +1179,7 @@ window.AppKeuanganAkuntansi = {
         this.dataJurnal.forEach(function(j) {
             var journalDate = MesinKeuangan.dateKey(j.tanggal);
             if (!journalDate || !monthEnd || journalDate > monthEnd) return;
-            if (openingApplies && journalDate < openingDate) return;
+            if (ledgerStartDate && journalDate < ledgerStartDate) return;
             if (j.akunDebit && saldos[j.akunDebit]) saldos[j.akunDebit].debit += (j.debit || 0);
             if (j.akunKredit && saldos[j.akunKredit]) saldos[j.akunKredit].kredit += (j.kredit || 0);
         });
@@ -1246,7 +1258,7 @@ window.AppKeuanganAkuntansi = {
             doc.save("Laba_Rugi_" + this.currentMonth + ".pdf");
         } else if (tipe === 'neraca') {
             doc.text("Neraca - Aulia Apotek Klinik", 105, 15, { align: 'center' });
-            doc.text("Per " + new Date().toLocaleDateString('id-ID'), 105, 22, { align: 'center' });
+            doc.text("Per " + new Date(MesinKeuangan.periodEndDate(this.currentMonth) + 'T00:00:00').toLocaleDateString('id-ID'), 105, 22, { align: 'center' });
 
             var totalAset = 0; var bodyAset = [];
             for (var k in this.COA) {
@@ -1280,6 +1292,8 @@ window.AppKeuanganAkuntansi = {
             if(labaDitahan !== 0) { bodyPasiva.push(['Laba Ditahan', Utils.formatRupiah(labaDitahan)]); totalEkuitas += labaDitahan; }
             bodyPasiva.push(['Laba Periode Berjalan', Utils.formatRupiah(labaBersih2)]); totalEkuitas += labaBersih2;
             bodyPasiva.push([{ content: 'Total Kewajiban & Ekuitas', styles: { fontStyle: 'bold' } }, { content: Utils.formatRupiah(totalKewajiban + totalEkuitas), styles: { fontStyle: 'bold' } }]);
+            var selisihNeracaPdf = Math.abs(totalAset - (totalKewajiban + totalEkuitas));
+            if (selisihNeracaPdf > 0.01) bodyPasiva.push([{ content: 'PERINGATAN: NERACA TIDAK BALANCE', styles: { textColor: [220, 38, 38], fontStyle: 'bold' } }, { content: 'Selisih ' + Utils.formatRupiah(selisihNeracaPdf), styles: { textColor: [220, 38, 38], fontStyle: 'bold' } }]);
             doc.autoTable({ startY: doc.lastAutoTable.finalY + 10, head: [['KEWAJIBAN & EKUITAS', 'Nominal (Rp)']], body: bodyPasiva, theme: 'grid', headStyles: { fillColor: [37, 99, 235] } });
             doc.save("Neraca_" + this.currentMonth + ".pdf");
         }
@@ -1297,6 +1311,8 @@ window.AppKeuanganAkuntansi = {
             return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted';
         });
         var openingDate = opening ? MesinKeuangan.dateKey(opening.tanggalEfektif) : null;
+        var ledgerStartDate = openingDate && reportEndDate && openingDate <= reportEndDate
+            ? openingDate : (reportEndDate && reportEndDate >= '2027-01-01' ? '2027-01-01' : null);
         if (opening && openingDate && reportEndDate && openingDate <= reportEndDate && opening.coaBalances && opening.coaBalances[akunId]) {
             var openingRow = opening.coaBalances[akunId];
             saldo = (Number(openingRow.debit) || 0) - (Number(openingRow.credit) || 0);
@@ -1310,7 +1326,7 @@ window.AppKeuanganAkuntansi = {
             var journalDate = MesinKeuangan.dateKey(j.tanggal);
             return (j.akunDebit === akunId || j.akunKredit === akunId) &&
                 !!journalDate && !!reportEndDate && journalDate <= reportEndDate &&
-                (!openingDate || journalDate >= openingDate);
+                (!ledgerStartDate || journalDate >= ledgerStartDate);
         })
             .sort(function(a, b) { return (a.tanggal || '').localeCompare(b.tanggal || ''); })
             .forEach(function(j) {

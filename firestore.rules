@@ -39,11 +39,13 @@ service cloud.firestore {
     function validOpeningBook(data) {
       return data.keys().hasAll([
           'schemaVersion', 'jenis', 'status', 'tanggalEfektif', 'kas', 'qris',
-          'rekeningBank', 'coaBalances', 'totalDebit', 'totalKredit', 'createdAt', 'createdBy'
+          'rekeningBank', 'rekeningBankCoa', 'rekeningBankNama', 'coaBalances',
+          'totalDebit', 'totalKredit', 'createdAt', 'createdBy'
         ])
         && data.keys().hasOnly([
           'schemaVersion', 'jenis', 'status', 'tanggalEfektif', 'kas', 'qris',
-          'rekeningBank', 'coaBalances', 'totalDebit', 'totalKredit', 'createdAt', 'createdBy'
+          'rekeningBank', 'rekeningBankCoa', 'rekeningBankNama', 'coaBalances',
+          'totalDebit', 'totalKredit', 'createdAt', 'createdBy'
         ])
         && data.schemaVersion == 2
         && data.jenis == 'pembukaan_buku'
@@ -54,10 +56,21 @@ service cloud.firestore {
         && data.qris is number && data.qris >= 0
         && data.rekeningBank is map
         && data.rekeningBank.keys().size() <= 20
+        && data.rekeningBankCoa is map
+        && data.rekeningBankNama is map
+        && data.rekeningBank.keys().size() == data.rekeningBankCoa.keys().size()
+        && data.rekeningBank.keys().size() == data.rekeningBankNama.keys().size()
+        && data.rekeningBankCoa.values().hasOnly([
+          '1-1210', '1-1220', '1-1230', '1-1240', '1-1250',
+          '1-1260', '1-1270', '1-1280', '1-1290'
+        ])
+        && data.rekeningBank.keys().size() <= 20
         && data.coaBalances is map
         && data.coaBalances.keys().size() <= 40
         && data.coaBalances.keys().hasOnly([
-          '1-1100', '1-1200', '1-1210', '1-1300', '1-1310', '1-1400', '1-1410',
+          '1-1100', '1-1200', '1-1210', '1-1220', '1-1230', '1-1240',
+          '1-1250', '1-1260', '1-1270', '1-1280', '1-1290',
+          '1-1300', '1-1310', '1-1400', '1-1410',
           '1-1500', '1-1600', '1-1510', '1-2100', '1-2200', '1-2900',
           '2-1100', '2-1200', '2-1300', '2-1400', '2-1410', '2-1500',
           '3-1000', '3-2000', '3-3000', '3-9000',

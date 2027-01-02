@@ -53,6 +53,21 @@ window.AppApotekObat = {
         }).catch(err => Utils.toast('Gagal memuat: ' + err.message, 'error'));
     },
 
+    hitungNilaiPersediaan: function() {
+        var ringkasan = { total: 0, nonPPN: 0, ppn: 0, jumlahItem: 0, jumlahUnit: 0 };
+        (this.data || []).forEach(function(o) {
+            var stok = Number(o.stok) || 0;
+            var hpp = Number(o.hpp) || 0;
+            var nilai = Math.round(stok * hpp);
+            ringkasan.total += nilai;
+            ringkasan.jumlahItem += 1;
+            ringkasan.jumlahUnit += stok;
+            if (o.isPPN === false) ringkasan.nonPPN += nilai;
+            else ringkasan.ppn += nilai;
+        });
+        return ringkasan;
+    },
+
     onSearch: function(val) {
         this.searchQuery = val.toLowerCase().trim();
         this.renderList();
@@ -70,8 +85,17 @@ window.AppApotekObat = {
             );
         }
 
+        // Ringkasan memakai seluruh master obat, bukan hanya hasil pencarian.
+        // Perhitungan mengikuti HPP tersimpan x stok saat ini; tidak mengubah data.
+        var nilaiStok = this.hitungNilaiPersediaan();
+        var htmlRingkasan = '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">';
+        htmlRingkasan += '<div class="bg-white dark:bg-slate-800 rounded-xl border border-emerald-200 dark:border-emerald-800 p-4"><p class="text-xs text-slate-500 dark:text-slate-400">Total Nilai Persediaan</p><p class="text-xl font-bold text-emerald-700 dark:text-emerald-400 mt-1">' + Utils.formatRupiah(nilaiStok.total) + '</p><p class="text-xs text-slate-400 mt-1">Stok x HPP seluruh obat</p></div>';
+        htmlRingkasan += '<div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4"><p class="text-xs text-slate-500 dark:text-slate-400">Persediaan Non-PPN</p><p class="text-lg font-semibold text-slate-800 dark:text-white mt-1">' + Utils.formatRupiah(nilaiStok.nonPPN) + '</p><p class="text-xs text-slate-400 mt-1">Acuan akun 1-1400</p></div>';
+        htmlRingkasan += '<div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4"><p class="text-xs text-slate-500 dark:text-slate-400">Persediaan PPN</p><p class="text-lg font-semibold text-slate-800 dark:text-white mt-1">' + Utils.formatRupiah(nilaiStok.ppn) + '</p><p class="text-xs text-slate-400 mt-1">Acuan akun 1-1410</p></div>';
+        htmlRingkasan += '</div>';
+        htmlRingkasan += '<p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Cakupan: ' + nilaiStok.jumlahItem + ' jenis obat · ' + Utils.formatAngka(nilaiStok.jumlahUnit) + ' total unit stok. Nilai dihitung dari HPP master saat ini × stok saat ini, bukan FIFO per batch.</p>';
         if (list.length === 0) {
-            container.innerHTML = '<div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-8 text-center"><p class="text-slate-400">Tidak ada data obat ditemukan.</p></div>';
+            container.innerHTML = htmlRingkasan + '<div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-8 text-center"><p class="text-slate-400">Tidak ada data obat ditemukan.</p></div>';
             return;
         }
 
@@ -103,6 +127,7 @@ window.AppApotekObat = {
         html += '<th class="px-3 py-3 text-right">HPP</th>';
         html += '<th class="px-3 py-3 text-right">Harga Jual</th>';
         html += '<th class="px-3 py-3 text-center">Stok</th>';
+        html += '<th class="px-3 py-3 text-right">Nilai Stok</th>';
         html += '<th class="px-3 py-3 text-left hidden lg:table-cell">Exp Date</th>';
         html += '<th class="px-3 py-3 text-right">Aksi</th>';
         html += '</tr></thead><tbody>';
@@ -125,6 +150,7 @@ window.AppApotekObat = {
             html += '<td class="px-3 py-3 text-right text-slate-500 text-xs">' + Utils.formatRupiah(o.hpp) + '</td>';
             html += '<td class="px-3 py-3 text-right text-slate-800 dark:text-slate-200 text-xs">' + Utils.formatRupiah(o.hargaJual) + '</td>';
             html += '<td class="px-3 py-3 text-center ' + stokClass + '">' + (o.stok || 0) + ' ' + Utils.escapeHtml(o.satuan || '') + '</td>';
+            html += '<td class="px-3 py-3 text-right text-xs font-medium text-slate-700 dark:text-slate-200">' + Utils.formatRupiah(Math.round((Number(o.stok) || 0) * (Number(o.hpp) || 0))) + '</td>';
             html += '<td class="px-3 py-3 text-xs hidden lg:table-cell ' + expClass + '">' + Utils.escapeHtml(o.expDate || '-') + '</td>';
             html += '<td class="px-3 py-3 text-right space-x-1">';
             html += '<button onclick="AppApotekObat.openForm(\'' + o.id + '\')" class="p-1.5 text-slate-400 hover:text-primary-600 rounded" title="Edit"><i data-lucide="pencil" class="w-4 h-4"></i></button>';
@@ -135,7 +161,7 @@ window.AppApotekObat = {
         html += '</tbody></table></div></div>';
         html += '<p class="text-xs text-slate-400 mt-2 text-right">Total: ' + list.length + ' item obat</p>';
         
-        container.innerHTML = html;
+        container.innerHTML = htmlRingkasan + html;
         lucide.createIcons();
     },
 

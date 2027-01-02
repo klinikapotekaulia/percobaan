@@ -7,6 +7,7 @@ window.AppKeuanganSaldoAwalRinci = {
   payables: [],
   receivables: [],
   bankAccounts: [],
+  openingBook: null,
 
   render: function () {
     return '<div class="page-enter max-w-6xl space-y-6">' +
@@ -15,7 +16,7 @@ window.AppKeuanganSaldoAwalRinci = {
       '<div class="grid md:grid-cols-2 gap-4">' +
       '<section class="bg-white dark:bg-slate-800 rounded-2xl border p-4 space-y-3"><div class="flex items-center justify-between"><h3 class="font-bold">Utang Awal</h3><button onclick="AppKeuanganSaldoAwalRinci.openForm(\'payable\')" class="px-3 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold">+ Tambah Utang</button></div><div id="opening-payables" class="space-y-2 text-sm">Memuat...</div></section>' +
       '<section class="bg-white dark:bg-slate-800 rounded-2xl border p-4 space-y-3"><div class="flex items-center justify-between"><h3 class="font-bold">Piutang Pelanggan Awal</h3><button onclick="AppKeuanganSaldoAwalRinci.openForm(\'receivable\')" class="px-3 py-2 rounded-lg bg-primary-600 text-white text-xs font-bold">+ Tambah Piutang</button></div><div id="opening-receivables" class="space-y-2 text-sm">Memuat...</div></section>' +
-      '</div><div id="opening-party-modal"></div>' +
+      '</div><div id="opening-reconciliation" class="rounded-xl border p-4 text-sm">Memeriksa kecocokan saldo kontrol...</div><div id="opening-party-modal"></div>' +
       '<div class="rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-950/20 p-4 text-xs text-amber-900 dark:text-amber-200"><strong>Penting:</strong> Total rincian harus sama dengan saldo akun kontrol pada Pembukaan Buku: 2-1100 untuk utang pemasok, 2-1400 untuk kewajiban lain, dan 1-1300 untuk piutang usaha. Jangan memasukkan pembelian ulang atau menambah stok. Pastikan saldo kontrol sudah dicatat satu kali di Pembukaan Buku.</div></div>';
   },
 
@@ -24,7 +25,8 @@ window.AppKeuanganSaldoAwalRinci = {
     Promise.all([
       db.collection('pembelian').where('sumberHutang', '==', 'saldo_awal').get(),
       db.collection('piutangUsaha').get(),
-      db.collection('rekeningSaldo').where('aktif', '==', true).get()
+      db.collection('rekeningSaldo').where('aktif', '==', true).get(),
+      db.collection('saldoAwal').doc('pembukaan-buku-v2').get()
     ]).then(function (snapshots) {
       self.payables = [];
       snapshots[0].forEach(function (doc) { self.payables.push(Object.assign({ id: doc.id }, doc.data())); });
@@ -32,6 +34,7 @@ window.AppKeuanganSaldoAwalRinci = {
       snapshots[1].forEach(function (doc) { self.receivables.push(Object.assign({ id: doc.id }, doc.data())); });
       self.bankAccounts = [];
       snapshots[2].forEach(function (doc) { var a = Object.assign({ id: doc.id }, doc.data()); if (a.tipe === 'bank') self.bankAccounts.push(a); });
+      self.openingBook = snapshots[3].exists ? snapshots[3].data() : null;
       self.renderLists();
     }).catch(function (error) {
       Utils.toast('Gagal memuat rincian saldo awal: ' + error.message, 'error');
@@ -55,6 +58,22 @@ window.AppKeuanganSaldoAwalRinci = {
     }).join('') : '<p class="text-slate-400 italic">Belum ada rincian piutang pelanggan.</p>';
     p.insertAdjacentHTML('beforeend', '<p class="border-t pt-2 font-bold flex justify-between"><span>Total sisa utang</span><span>' + Utils.formatRupiah(sumP) + '</span></p>');
     r.insertAdjacentHTML('beforeend', '<p class="border-t pt-2 font-bold flex justify-between"><span>Total sisa piutang</span><span>' + Utils.formatRupiah(sumR) + '</span></p>');
+    var byAccount = {'2-1100':0,'2-1400':0};
+    this.payables.forEach(function (x) { var code = x.akunHutang === '2-1400' ? '2-1400' : '2-1100'; byAccount[code] += Number(x.totalHarga || 0); });
+    var arOpening = this.receivables.reduce(function (sum, x) { return sum + Number(x.jumlahAwal || 0); }, 0);
+    var balances = this.openingBook && this.openingBook.coaBalances || {};
+    function creditBalance(code) { var row = balances[code] || {}; return Number(row.credit || 0) - Number(row.debit || 0); }
+    function debitBalance(code) { var row = balances[code] || {}; return Number(row.debit || 0) - Number(row.credit || 0); }
+    var checks = [
+      ['Utang Usaha 2-1100', byAccount['2-1100'], creditBalance('2-1100')],
+      ['Kewajiban Lain 2-1400', byAccount['2-1400'], creditBalance('2-1400')],
+      ['Piutang Usaha 1-1300', arOpening, debitBalance('1-1300')]
+    ];
+    var rec = document.getElementById('opening-reconciliation');
+    if (rec) {
+      if (!this.openingBook) rec.innerHTML = '<strong>Saldo kontrol belum tersimpan.</strong><p class="text-xs mt-1">Rincian bisa disiapkan sekarang. Setelah Pembukaan Buku disimpan, total rincian harus sama dengan saldo akun kontrol.</p>';
+      else rec.innerHTML = '<strong>Pencocokan rincian dengan Pembukaan Buku</strong><div class="mt-2 space-y-1">' + checks.map(function (c) { var diff = c[1] - c[2]; return '<div class="flex justify-between gap-3"><span>' + c[0] + '</span><span class="font-semibold ' + (Math.abs(diff) < 0.01 ? 'text-emerald-600' : 'text-rose-600') + '">' + Utils.formatRupiah(c[1]) + ' / ' + Utils.formatRupiah(c[2]) + (Math.abs(diff) < 0.01 ? ' ✓' : ' · Selisih ' + Utils.formatRupiah(diff)) + '</span></div>'; }).join('') + '</div><p class="text-xs text-slate-500 mt-2">Format: rincian / saldo akun kontrol. Cocokkan nominal awal, bukan sisa setelah pembayaran.</p>';
+    }
   },
 
   openForm: function (kind) {
@@ -78,6 +97,7 @@ window.AppKeuanganSaldoAwalRinci = {
     var actor = window.currentUserName || 'Keuangan';
     var actorUid = firebase.auth().currentUser ? firebase.auth().currentUser.uid : null;
     if (kind === 'payable') {
+      if (reference && this.payables.some(function (x) { return String(x.noFaktur || '').toLowerCase() === reference.toLowerCase(); })) return Utils.toast('Nomor faktur/referensi tersebut sudah ada di rincian saldo awal.', 'error');
       var account = document.getElementById('opening-party-account').value;
       var category = document.getElementById('opening-party-category').value;
       var ref = db.collection('pembelian').doc();

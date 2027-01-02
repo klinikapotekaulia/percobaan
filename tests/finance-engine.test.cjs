@@ -20,6 +20,8 @@ assert.ok(dashboardSource.includes("var pBeliSemua = db.collection('pembelian').
 assert.ok(dashboardSource.includes("var pReturHutang = db.collection('retur').where('status', '==', 'dikonfirmasi').get()"));
 assert.ok(dashboardSource.includes("var pGajiSemua = db.collection('payrollHistory').get();"));
 assert.ok(dashboardSource.includes('summarizeEmployeeReceivables(r.piutang, r.endDate, r.gajiSemua)'));
+assert.ok(dashboardSource.includes("s.hutangVerified ? Utils.formatRupiah(s.hutangBelumLunas) : 'Belum terverifikasi'"));
+assert.ok(dashboardSource.includes("s.piutangVerified ? Utils.formatRupiah(s.piutangBelumLunas) : 'Belum terverifikasi'"));
 assert.doesNotMatch(dashboardSource, /if \\(!openingBook\\)\\s*\\{/);
 const result = engine.calculate({
  opening:{cash:1000,qris:200,bank:5000,effectiveDate:'2027-01-01'},

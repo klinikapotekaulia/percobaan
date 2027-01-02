@@ -109,7 +109,7 @@ window.AppKeuanganAkuntansi = {
 
         var pTrx = db.collection('transaksi').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         var pKasKeluar = db.collection('kasKeluar').where('status', '==', 'approved').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
-        var pRetur = db.collection('retur').where('status', '==', 'dikonfirmasi').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function() { return []; });
+        var pRetur = db.collection('retur').where('status', '==', 'dikonfirmasi').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function(error) { return {sourceUnavailable:true, error:error}; });
         // BUG FIX PENTING: modul Pembelian (js/apotek/pembelian.js) menyimpan datanya ke collection
         // 'pembelian', BUKAN 'pembelianStok'. Sebelumnya query ini SELALU kosong sehingga transaksi
         // pembelian obat tidak pernah tercatat di jurnal akuntansi.
@@ -126,11 +126,12 @@ window.AppKeuanganAkuntansi = {
         // agar ikut dijurnal otomatis ke akun 4-1500 Pendapatan Lain-lain, bukan hanya tersimpan
         // di halamannya sendiri.
         var pPendapatanLain = db.collection('pendapatanLain').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
-        var pMutasi = db.collection('mutasiSaldo').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function() { return []; });
-        var pTHRPenyisihan = db.collection('thrPenyisihan').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function() { return []; });
-        var pTHRPembayaran = db.collection('thrPembayaranHistory').where('createdAt', '>=', firebase.firestore.Timestamp.fromDate(new Date(startDate + 'T00:00:00'))).where('createdAt', '<=', firebase.firestore.Timestamp.fromDate(new Date(endDate + 'T23:59:59'))).get().catch(function() { return []; });
-        var pStockOpname = db.collection('stockOpnameHistory').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function() { return []; });
-        Promise.all([pTrx, pKasKeluar, pBeliStok, pGaji, pJurnalManual, pSaldoAwal, pPendapatanLain, pMutasi, pTHRPembayaran, pTHRPenyisihan, pRetur, pStockOpname]).then(function(results) {
+        var pMutasi = db.collection('mutasiSaldo').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function(error) { return {sourceUnavailable:true, error:error}; });
+        var pTHRPenyisihan = db.collection('thrPenyisihan').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function(error) { return {sourceUnavailable:true, error:error}; });
+        var pTHRPembayaran = db.collection('thrPembayaranHistory').where('createdAt', '>=', firebase.firestore.Timestamp.fromDate(new Date(startDate + 'T00:00:00'))).where('createdAt', '<=', firebase.firestore.Timestamp.fromDate(new Date(endDate + 'T23:59:59'))).get().catch(function(error) { return {sourceUnavailable:true, error:error}; });
+        var pStockOpname = db.collection('stockOpnameHistory').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function(error) { return {sourceUnavailable:true, error:error}; });
+        var pRekeningSaldo = db.collection('rekeningSaldo').get().catch(function(error) { return {sourceUnavailable:true, error:error}; });
+        Promise.all([pTrx, pKasKeluar, pBeliStok, pGaji, pJurnalManual, pSaldoAwal, pPendapatanLain, pMutasi, pTHRPembayaran, pTHRPenyisihan, pRetur, pStockOpname, pRekeningSaldo]).then(function(results) {
             self.dataJurnal = [];
             self.dataSaldoAwal = [];
             // MEMO (bukan bagian jurnal resmi): simpan transaksi mentah bulan berjalan supaya
@@ -145,6 +146,13 @@ window.AppKeuanganAkuntansi = {
                 self.dataSaldoAwal.push(d);
             });
             self.journalWarnings = [];
+            [
+                ['retur pemasok', results[10]], ['mutasi saldo', results[7]],
+                ['pembayaran THR', results[8]], ['penyisihan THR', results[9]],
+                ['stock opname', results[11]]
+            ].forEach(function(source) {
+                if (source[1] && source[1].sourceUnavailable) self.journalWarnings.push('Sumber ' + source[0] + ' gagal dibaca; cakupan jurnal belum lengkap.');
+            });
             var openingBook = self.dataSaldoAwal.find(function(row) { return row && row.schemaVersion === 2 && row.jenis === 'pembukaan_buku' && row.status === 'posted'; });
             self.bankCoaById = openingBook && openingBook.rekeningBankCoa ? openingBook.rekeningBankCoa : {};
             Object.keys(self.bankCoaById).forEach(function(id) {
@@ -152,6 +160,15 @@ window.AppKeuanganAkuntansi = {
                 if (!/^1-12(?:1[0-9]|[2-9][0-9])$/.test(String(code || ''))) return;
                 var name = openingBook.rekeningBankNama && openingBook.rekeningBankNama[id] || ('Rekening Bank ' + id);
                 self.COA[code] = { nama: name, kategori: 'Aset', saldoNormal: 'Debit' };
+            });
+            if (results[12] && results[12].sourceUnavailable) self.journalWarnings.push('Daftar rekening bank gagal dibaca; pemetaan COA bank belum lengkap.');
+            else if (results[12] && results[12].forEach) results[12].forEach(function(doc) {
+                var account = doc.data() || {};
+                if (account.tipe !== 'bank') return;
+                var code = self.bankCoaById[doc.id] || account.kodeAkun;
+                if (!/^1-12(?:1[0-9]|[2-9][0-9])$/.test(String(code || ''))) return;
+                self.bankCoaById[doc.id] = code;
+                self.COA[code] = { nama: account.nama || account.bank || ('Rekening Bank ' + doc.id), kategori: 'Aset', saldoNormal: 'Debit' };
             });
 
             // Jurnal Otomatis Transaksi Penjualan
@@ -165,34 +182,37 @@ window.AppKeuanganAkuntansi = {
                 var ppnKeluaran = sale.outputTax;
                 var omzetPPNNeto = omzetPPNGross - ppnKeluaran;
                 var pendapatanJasa = (t.totalTindakan || 0) + (t.totalRacik || 0) + (t.jasaResep || 0);
+                var totalKreditSementara = omzetNonPPN + omzetPPNNeto + ppnKeluaran + pendapatanJasa;
+                var selisih = (Number(t.totalAkhir) || 0) - totalKreditSementara;
+                var pembulatanSumber = Number(t.pembulatan) || 0;
+                if (sale.warnings.length || selisih !== pembulatanSumber) {
+                    self.journalWarnings.push('Transaksi ' + doc.id + ': item, PPN, atau pembulatan tidak cocok dengan total sumber; jurnal tidak dibuat.');
+                    return;
+                }
                 var kasBank = MesinKeuangan.paymentCoaCode(t, self.bankCoaById, 'incoming');
                 if (!kasBank) { self.journalWarnings.push('Transaksi ' + (doc.id || '-') + ': metode transfer tidak memiliki rekening bank tujuan yang terverifikasi; jurnal tidak dibuat.'); return; }
 
-                self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Penjualan ' + t.tipe, akunDebit: kasBank, akunKredit: '', debit: t.totalAkhir || 0, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
-                if (omzetNonPPN > 0) self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Penjualan Obat Non-PPN', akunDebit: '', akunKredit: '4-1100', debit: 0, kredit: omzetNonPPN, isManual: false, tipeJurnal: 'Otomatis' });
-                if (omzetPPNNeto > 0) self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Penjualan Obat PPN', akunDebit: '', akunKredit: '4-1200', debit: 0, kredit: omzetPPNNeto, isManual: false, tipeJurnal: 'Otomatis' });
-                if (ppnKeluaran > 0) self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'PPN Keluaran', akunDebit: '', akunKredit: '2-1200', debit: 0, kredit: ppnKeluaran, isManual: false, tipeJurnal: 'Otomatis' });
+                self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Penjualan ' + t.tipe, akunDebit: kasBank, akunKredit: '', debit: t.totalAkhir || 0, kredit: 0, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis' });
+                if (omzetNonPPN > 0) self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Penjualan Obat Non-PPN', akunDebit: '', akunKredit: '4-1100', debit: 0, kredit: omzetNonPPN, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis' });
+                if (omzetPPNNeto > 0) self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Penjualan Obat PPN', akunDebit: '', akunKredit: '4-1200', debit: 0, kredit: omzetPPNNeto, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis' });
+                if (ppnKeluaran > 0) self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'PPN Keluaran', akunDebit: '', akunKredit: '2-1200', debit: 0, kredit: ppnKeluaran, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis' });
                 if (pendapatanJasa > 0) {
-                    self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Pendapatan Tindakan Medis', akunDebit: '', akunKredit: '4-1300', debit: 0, kredit: t.totalTindakan || 0, isManual: false, tipeJurnal: 'Otomatis' });
-                    self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Pendapatan Jasa Resep/Racik', akunDebit: '', akunKredit: '4-1400', debit: 0, kredit: (t.totalRacik || 0) + (t.jasaResep || 0), isManual: false, tipeJurnal: 'Otomatis' });
+                    self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Pendapatan Tindakan Medis', akunDebit: '', akunKredit: '4-1300', debit: 0, kredit: t.totalTindakan || 0, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis' });
+                    self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Pendapatan Jasa Resep/Racik', akunDebit: '', akunKredit: '4-1400', debit: 0, kredit: (t.totalRacik || 0) + (t.jasaResep || 0), sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis' });
                 }
 
-                // FIX #6: Jurnal Penjualan Balance dengan selisih
-                var totalKreditSementara = omzetNonPPN + omzetPPNNeto + ppnKeluaran + pendapatanJasa;
-                var selisih = (t.totalAkhir || 0) - totalKreditSementara;
-                if (Math.abs(selisih) > 0) {
-                    if (selisih > 0) self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Pendapatan Pembulatan/Lain', akunDebit: '', akunKredit: '4-1500', debit: 0, kredit: selisih, isManual: false, tipeJurnal: 'Otomatis' });
-                    else self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Beban Selisih Kas/Lain', akunDebit: '5-3000', akunKredit: '', debit: Math.abs(selisih), kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
-                }
+                // Pembulatan hanya diposting bila sama persis dengan field pembulatan sumber.
+                if (selisih > 0) self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Pendapatan Pembulatan', akunDebit: '', akunKredit: '4-1500', debit: 0, kredit: selisih, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis' });
+                else if (selisih < 0) self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Beban Pembulatan', akunDebit: '5-3000', akunKredit: '', debit: Math.abs(selisih), kredit: 0, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis' });
 
                 // Jurnal HPP
                 if (hppNonPPN > 0) {
-                    self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'HPP Obat Non-PPN', akunDebit: '5-1100', akunKredit: '', debit: hppNonPPN, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
-                    self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Kredit Persediaan Non-PPN', akunDebit: '', akunKredit: '1-1400', debit: 0, kredit: hppNonPPN, isManual: false, tipeJurnal: 'Otomatis' });
+                    self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'HPP Obat Non-PPN', akunDebit: '5-1100', akunKredit: '', debit: hppNonPPN, kredit: 0, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis' });
+                    self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Kredit Persediaan Non-PPN', akunDebit: '', akunKredit: '1-1400', debit: 0, kredit: hppNonPPN, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis' });
                 }
                 if (hppPPN > 0) {
-                    self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'HPP Obat PPN', akunDebit: '5-1200', akunKredit: '', debit: hppPPN, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
-                    self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Kredit Persediaan PPN', akunDebit: '', akunKredit: '1-1410', debit: 0, kredit: hppPPN, isManual: false, tipeJurnal: 'Otomatis' });
+                    self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'HPP Obat PPN', akunDebit: '5-1200', akunKredit: '', debit: hppPPN, kredit: 0, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis' });
+                    self.dataJurnal.push({ tanggal: t.tanggal, keterangan: 'Kredit Persediaan PPN', akunDebit: '', akunKredit: '1-1410', debit: 0, kredit: hppPPN, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis' });
                 }
             });
 
@@ -218,14 +238,14 @@ window.AppKeuanganAkuntansi = {
                         self.dataJurnal.push({
                             tanggal: r.tanggal, keterangan: ketRetur,
                             akunDebit: '2-1100', akunKredit: '',
-                            debit: nominal, kredit: 0, isManual: false, tipeJurnal: 'Otomatis'
+                            debit: nominal, kredit: 0, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis'
                         });
 
                         if (nilaiPersediaanRetur > 0) {
                             self.dataJurnal.push({
                                 tanggal: r.tanggal, keterangan: ketRetur + ' - Persediaan',
                                 akunDebit: '', akunKredit: r.isPPN ? '1-1410' : '1-1400',
-                                debit: 0, kredit: nilaiPersediaanRetur, isManual: false, tipeJurnal: 'Otomatis'
+                                debit: 0, kredit: nilaiPersediaanRetur, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis'
                             });
                         }
 
@@ -233,7 +253,7 @@ window.AppKeuanganAkuntansi = {
                             self.dataJurnal.push({
                                 tanggal: r.tanggal, keterangan: ketRetur + ' - PPN Masukan',
                                 akunDebit: '', akunKredit: '1-1510',
-                                debit: 0, kredit: ppnRetur, isManual: false, tipeJurnal: 'Otomatis'
+                                debit: 0, kredit: ppnRetur, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis'
                             });
                         }
 
@@ -246,13 +266,13 @@ window.AppKeuanganAkuntansi = {
                             self.dataJurnal.push({
                                 tanggal: r.tanggal, keterangan: ketRetur + ' - Keuntungan Selisih HPP',
                                 akunDebit: '', akunKredit: '4-1600',
-                                debit: 0, kredit: selisihRetur, isManual: false, tipeJurnal: 'Otomatis'
+                                debit: 0, kredit: selisihRetur, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis'
                             });
                         } else if (selisihRetur < 0) {
                             self.dataJurnal.push({
                                 tanggal: r.tanggal, keterangan: ketRetur + ' - Kerugian Selisih HPP',
                                 akunDebit: '5-2600', akunKredit: '',
-                                debit: Math.abs(selisihRetur), kredit: 0, isManual: false, tipeJurnal: 'Otomatis'
+                                debit: Math.abs(selisihRetur), kredit: 0, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis'
                             });
                         }
                     }
@@ -279,31 +299,31 @@ window.AppKeuanganAkuntansi = {
                         self.dataJurnal.push({
                             tanggal: r.tanggal, keterangan: ket + ' - Pengurang Hutang',
                             akunDebit: '2-1100', akunKredit: '', debit: totalKreditPersediaanKeluar,
-                            kredit: 0, isManual: false, tipeJurnal: 'Otomatis'
+                            kredit: 0, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis'
                         });
                     }
 
                     if (nilaiKeluar > 0) self.dataJurnal.push({
                         tanggal: r.tanggal, keterangan: ket + ' - Persediaan Keluar',
                         akunDebit: '', akunKredit: '1-1400', debit: 0, kredit: nilaiKeluar,
-                        isManual: false, tipeJurnal: 'Otomatis'
+                        sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis'
                     });
                     if (ppnKeluar > 0) self.dataJurnal.push({
                         tanggal: r.tanggal, keterangan: ket + ' - Pembalikan PPN Masukan',
                         akunDebit: '', akunKredit: '1-1510', debit: 0, kredit: ppnKeluar,
-                        isManual: false, tipeJurnal: 'Otomatis'
+                        sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis'
                     });
 
                     // Barang pengganti diperlakukan sebagai pembelian stok.
                     if (nilaiMasuk > 0) self.dataJurnal.push({
                         tanggal: r.tanggal, keterangan: ket + ' - Persediaan Masuk',
                         akunDebit: '1-1400', akunKredit: '', debit: nilaiMasuk,
-                        kredit: 0, isManual: false, tipeJurnal: 'Otomatis'
+                        kredit: 0, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis'
                     });
                     if (ppnMasuk > 0) self.dataJurnal.push({
                         tanggal: r.tanggal, keterangan: ket + ' - PPN Masukan Barang Pengganti',
                         akunDebit: '1-1510', akunKredit: '', debit: ppnMasuk,
-                        kredit: 0, isManual: false, tipeJurnal: 'Otomatis'
+                        kredit: 0, sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis'
                     });
 
                     // Selisih nilai faktur supplier menjadi perubahan hutang supplier.
@@ -316,12 +336,12 @@ window.AppKeuanganAkuntansi = {
                     if (selisihHPPKeluar > 0) self.dataJurnal.push({
                         tanggal: r.tanggal, keterangan: ket + ' - Keuntungan Selisih HPP',
                         akunDebit: '', akunKredit: '4-1600', debit: 0, kredit: selisihHPPKeluar,
-                        isManual: false, tipeJurnal: 'Otomatis'
+                        sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis'
                     });
                     else if (selisihHPPKeluar < 0) self.dataJurnal.push({
                         tanggal: r.tanggal, keterangan: ket + ' - Kerugian Selisih HPP',
                         akunDebit: '5-2600', akunKredit: '', debit: Math.abs(selisihHPPKeluar), kredit: 0,
-                        isManual: false, tipeJurnal: 'Otomatis'
+                        sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis'
                     });
 
                     // Selisih yang dipilih pada retur tetap menjadi hutang/penyelesaian supplier.
@@ -334,7 +354,7 @@ window.AppKeuanganAkuntansi = {
                             akunKredit: selisihHutang > 0 ? '2-1100' : '',
                             debit: selisihHutang < 0 ? Math.abs(selisihHutang) : 0,
                             kredit: selisihHutang > 0 ? selisihHutang : 0,
-                            isManual: false, tipeJurnal: 'Otomatis'
+                            sourceId: doc.id, sourceCollection: 'transaksi', isManual: false, tipeJurnal: 'Otomatis'
                         });
                     }
                 });
@@ -454,8 +474,9 @@ window.AppKeuanganAkuntansi = {
                 var payrollMonth = String(g.bulan || g.periode || bulan).slice(0, 7);
                 if (!/^\d{4}-\d{2}$/.test(payrollMonth) || !MesinKeuangan.periodEndDate(payrollMonth)) return;
                 var bucket = payrollByMonth[payrollMonth] || (payrollByMonth[payrollMonth] = {
-                    gajiPokok: 0, tunjanganJasa: 0, kasPayroll: 0, paymentsByAccount: {}, potKasbon: 0, potWisata: 0, thr: 0, accountMissing: false
+                    gajiPokok: 0, tunjanganJasa: 0, kasPayroll: 0, paymentsByAccount: {}, potKasbon: 0, potWisata: 0, thr: 0, accountMissing: false, sourceIds: []
                 });
+                bucket.sourceIds.push(doc.id);
                 var gajiPokok = g.gajiPokok || 0;
                 var normalizedPayroll = MesinKeuangan.normalizePayroll(g);
                 bucket.gajiPokok += gajiPokok;
@@ -481,13 +502,13 @@ window.AppKeuanganAkuntansi = {
                     self.journalWarnings.push('Payroll ' + payrollMonth + ': potongan kasbon belum dapat ditautkan ke piutang yang benar-benar dibentuk; payroll periode ini belum dijurnal.');
                     return;
                 }
-                if (bucket.gajiPokok > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Beban Gaji Pokok Karyawan (' + payrollMonth + ')', akunDebit: '5-2100', akunKredit: '', debit: bucket.gajiPokok, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
-                if (bucket.tunjanganJasa > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Beban Tunjangan & Jasa Pembagian Hasil (' + payrollMonth + ')', akunDebit: '5-2200', akunKredit: '', debit: bucket.tunjanganJasa, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
+                if (bucket.gajiPokok > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Beban Gaji Pokok Karyawan (' + payrollMonth + ')', akunDebit: '5-2100', akunKredit: '', debit: bucket.gajiPokok, kredit: 0, sourceIds: bucket.sourceIds, sourceCollection:'payrollHistory', isManual: false, tipeJurnal: 'Otomatis' });
+                if (bucket.tunjanganJasa > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Beban Tunjangan & Jasa Pembagian Hasil (' + payrollMonth + ')', akunDebit: '5-2200', akunKredit: '', debit: bucket.tunjanganJasa, kredit: 0, sourceIds: bucket.sourceIds, sourceCollection:'payrollHistory', isManual: false, tipeJurnal: 'Otomatis' });
                 Object.keys(bucket.paymentsByAccount).forEach(function(code) {
-                    self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Pembayaran Payroll Neto (' + payrollMonth + ')', akunDebit: '', akunKredit: code, debit: 0, kredit: bucket.paymentsByAccount[code], isManual: false, tipeJurnal: 'Otomatis' });
+                    self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Pembayaran Payroll Neto (' + payrollMonth + ')', akunDebit: '', akunKredit: code, debit: 0, kredit: bucket.paymentsByAccount[code], sourceIds: bucket.sourceIds, sourceCollection:'payrollHistory', isManual: false, tipeJurnal: 'Otomatis' });
                 });
-                if (bucket.potWisata > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Potongan Wisata - Titipan Karyawan (' + payrollMonth + ')', akunDebit: '', akunKredit: '2-1410', debit: 0, kredit: bucket.potWisata, isManual: false, tipeJurnal: 'Otomatis' });
-                if (bucket.thr > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Pembentukan Kewajiban THR (' + payrollMonth + ')', akunDebit: '5-2200', akunKredit: '2-1500', debit: bucket.thr, kredit: bucket.thr, isManual: false, tipeJurnal: 'Otomatis' });
+                if (bucket.potWisata > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Potongan Wisata - Titipan Karyawan (' + payrollMonth + ')', akunDebit: '', akunKredit: '2-1410', debit: 0, kredit: bucket.potWisata, sourceIds: bucket.sourceIds, sourceCollection:'payrollHistory', isManual: false, tipeJurnal: 'Otomatis' });
+                if (bucket.thr > 0) self.dataJurnal.push({ tanggal: tglPenggajian, keterangan: 'Pembentukan Kewajiban THR (' + payrollMonth + ')', akunDebit: '5-2200', akunKredit: '2-1500', debit: bucket.thr, kredit: bucket.thr, sourceIds: bucket.sourceIds, sourceCollection:'payrollHistory', isManual: false, tipeJurnal: 'Otomatis' });
             });
 
             // Mutasi Dana THR: penyisihan menambah aset 1-1600, pembayaran menguranginya.
@@ -505,23 +526,34 @@ window.AppKeuanganAkuntansi = {
                         self.dataJurnal.push({ tanggal: tgl, keterangan: ketBayarDana, akunDebit: '2-1500', akunKredit: '', debit: nominal, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
                         self.dataJurnal.push({ tanggal: tgl, keterangan: ketBayarDana, akunDebit: '', akunKredit: '1-1600', debit: 0, kredit: nominal, isManual: false, tipeJurnal: 'Otomatis' });
                     } else {
-                        var akunSumber = p.akunSumber === '1-1200' ? '1-1200' : '1-1100';
+                        var sourceRow = Object.assign({}, p, {akunSumberId:p.akunSumberId || p.rekeningId || p.akunSumber});
+                        var akunSumber = MesinKeuangan.paymentCoaCode(sourceRow, self.bankCoaById, 'outgoing');
+                        if (!akunSumber) {
+                            self.journalWarnings.push('Penyisihan THR ' + doc.id + ': sumber kas/QRIS/rekening bank belum terverifikasi.');
+                            return;
+                        }
                         var ket = 'Penyisihan Dana THR - ' + (p.keterangan || 'Pemindahan dana THR');
-                        self.dataJurnal.push({ tanggal: tgl, keterangan: ket, akunDebit: '1-1600', akunKredit: '', debit: nominal, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
-                        self.dataJurnal.push({ tanggal: tgl, keterangan: ket, akunDebit: '', akunKredit: akunSumber, debit: 0, kredit: nominal, isManual: false, tipeJurnal: 'Otomatis' });
+                        self.dataJurnal.push({ sourceId:doc.id, sourceCollection:'thrPenyisihan', tanggal: tgl, keterangan: ket, akunDebit: '1-1600', akunKredit: '', debit: nominal, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
+                        self.dataJurnal.push({ sourceId:doc.id, sourceCollection:'thrPenyisihan', tanggal: tgl, keterangan: ket, akunDebit: '', akunKredit: akunSumber, debit: 0, kredit: nominal, isManual: false, tipeJurnal: 'Otomatis' });
                     }
                 });
             }
 
             // Histori pembayaran THR dipakai untuk rekonsiliasi. Jurnal pembayaran sudah
             // dibuat dari mutasi thrPenyisihan agar aset Dana THR otomatis berkurang satu kali.
-            results[8].forEach(function(doc) {
+            if (results[8] && results[8].forEach) results[8].forEach(function(doc) {
                 var h = doc.data();
                 var nominal = h.jumlah || 0;
                 if (nominal > 0 && h.sumberDana !== '1-1600') {
                     var tgl = h.tanggalBayar || (h.createdAt && h.createdAt.toDate ? h.createdAt.toDate().toISOString().slice(0, 10) : endDate);
-                    self.dataJurnal.push({ tanggal: tgl, keterangan: 'Pembayaran THR - ' + (h.namaKaryawan || '-'), akunDebit: '2-1500', akunKredit: '', debit: nominal, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
-                    self.dataJurnal.push({ tanggal: tgl, keterangan: 'Kas Keluar Pembayaran THR', akunDebit: '', akunKredit: '1-1100', debit: 0, kredit: nominal, isManual: false, tipeJurnal: 'Otomatis' });
+                    var thrSourceRow = Object.assign({}, h, {akunSumberId:h.akunSumberId || h.rekeningId || h.sumberDana});
+                    var thrSourceCode = MesinKeuangan.paymentCoaCode(thrSourceRow, self.bankCoaById, 'outgoing');
+                    if (!thrSourceCode) {
+                        self.journalWarnings.push('Pembayaran THR ' + doc.id + ': sumber rekening tidak teridentifikasi.');
+                        return;
+                    }
+                    self.dataJurnal.push({ sourceId:doc.id, sourceCollection:'thrPembayaranHistory', tanggal: tgl, keterangan: 'Pembayaran THR - ' + (h.namaKaryawan || '-'), akunDebit: '2-1500', akunKredit: '', debit: nominal, kredit: 0, isManual: false, tipeJurnal: 'Otomatis' });
+                    self.dataJurnal.push({ sourceId:doc.id, sourceCollection:'thrPembayaranHistory', tanggal: tgl, keterangan: 'Kas Keluar Pembayaran THR', akunDebit: '', akunKredit: thrSourceCode, debit: 0, kredit: nominal, isManual: false, tipeJurnal: 'Otomatis' });
                 }
             });
 

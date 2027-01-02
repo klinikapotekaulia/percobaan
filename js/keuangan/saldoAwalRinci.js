@@ -23,18 +23,27 @@ window.AppKeuanganSaldoAwalRinci = {
   init: function () {
     var self = this;
     Promise.all([
-      db.collection('pembelian').where('sumberHutang', '==', 'saldo_awal').get(),
+      db.collection('pembelian').get(),
       db.collection('piutangUsaha').get(),
       db.collection('rekeningSaldo').where('aktif', '==', true).get(),
-      db.collection('saldoAwal').doc('pembukaan-buku-v2').get()
+      db.collection('saldoAwal').doc('pembukaan-buku-v2').get(),
+      db.collection('kasKeluar').where('tipeArusKas', '==', 'pelunasan_hutang').get()
     ]).then(function (snapshots) {
       self.payables = [];
-      snapshots[0].forEach(function (doc) { self.payables.push(Object.assign({ id: doc.id }, doc.data())); });
+      snapshots[0].forEach(function (doc) {
+        var item = Object.assign({ id: doc.id }, doc.data());
+        var date = String(item.tanggal || '').slice(0, 10);
+        var remaining = Math.max(0, Number(item.totalHarga || item.nominal || 0) - Number(item.jumlahDibayar || 0));
+        var openingRecord = item.sumberHutang === 'saldo_awal' || (date && date < '2027-01-01');
+        if (openingRecord && remaining > 0 && String(item.statusPelunasan || item.status || '').toLowerCase() !== 'lunas') self.payables.push(item);
+      });
       self.receivables = [];
       snapshots[1].forEach(function (doc) { self.receivables.push(Object.assign({ id: doc.id }, doc.data())); });
       self.bankAccounts = [];
       snapshots[2].forEach(function (doc) { var a = Object.assign({ id: doc.id }, doc.data()); if (a.tipe === 'bank') self.bankAccounts.push(a); });
       self.openingBook = snapshots[3].exists ? snapshots[3].data() : null;
+      self.debtPaymentsAfterOpening = [];
+      snapshots[4].forEach(function (doc) { var payment = Object.assign({ id: doc.id }, doc.data()); if (String(payment.tanggal || '') >= '2027-01-01') self.debtPaymentsAfterOpening.push(payment); });
       self.renderLists();
     }).catch(function (error) {
       Utils.toast('Gagal memuat rincian saldo awal: ' + error.message, 'error');
@@ -59,7 +68,13 @@ window.AppKeuanganSaldoAwalRinci = {
     p.insertAdjacentHTML('beforeend', '<p class="border-t pt-2 font-bold flex justify-between"><span>Total sisa utang</span><span>' + Utils.formatRupiah(sumP) + '</span></p>');
     r.insertAdjacentHTML('beforeend', '<p class="border-t pt-2 font-bold flex justify-between"><span>Total sisa piutang</span><span>' + Utils.formatRupiah(sumR) + '</span></p>');
     var byAccount = {'2-1100':0,'2-1400':0};
-    this.payables.forEach(function (x) { var code = x.akunHutang === '2-1400' ? '2-1400' : '2-1100'; byAccount[code] += Number(x.totalHarga || 0); });
+    var paidAfterOpening = {};
+    (this.debtPaymentsAfterOpening || []).forEach(function (payment) { var ref = String(payment.referenceId || ''); paidAfterOpening[ref] = (paidAfterOpening[ref] || 0) + Number(payment.jumlah || 0); });
+    this.payables.forEach(function (x) {
+      var code = x.akunHutang === '2-1400' ? '2-1400' : '2-1100';
+      var currentRemaining = Math.max(0, Number(x.totalHarga || x.nominal || 0) - Number(x.jumlahDibayar || 0));
+      byAccount[code] += currentRemaining + (paidAfterOpening[x.id] || 0);
+    });
     var arOpening = this.receivables.reduce(function (sum, x) { return sum + Number(x.jumlahAwal || 0); }, 0);
     var balances = this.openingBook && this.openingBook.coaBalances || {};
     function creditBalance(code) { var row = balances[code] || {}; return Number(row.credit || 0) - Number(row.debit || 0); }

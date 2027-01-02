@@ -702,6 +702,8 @@ window.AppKeuanganAkuntansi = {
         });
         var openingDate = opening ? MesinKeuangan.dateKey(opening.tanggalEfektif) : null;
         var reportEndDate = MesinKeuangan.periodEndDate(this.currentMonth);
+        var ledgerStartDate = openingDate && reportEndDate && openingDate <= reportEndDate
+            ? openingDate : (reportEndDate && reportEndDate >= '2027-01-01' ? '2027-01-01' : null);
         if (opening && openingDate && reportEndDate && openingDate <= reportEndDate &&
             opening.coaBalances && opening.coaBalances[akunId]) {
             var openingRow = opening.coaBalances[akunId];
@@ -719,7 +721,7 @@ window.AppKeuanganAkuntansi = {
             var journalDate = MesinKeuangan.dateKey(j.tanggal);
             return (j.akunDebit === akunId || j.akunKredit === akunId) &&
                 !!journalDate && !!reportEndDate && journalDate <= reportEndDate &&
-                (!openingDate || journalDate >= openingDate);
+                (!ledgerStartDate || journalDate >= ledgerStartDate);
         }).sort(function(a,b){return (a.tanggal||'').localeCompare(b.tanggal||'');}).forEach(function(j) {
             var debit = j.akunDebit === akunId ? (j.debit || 0) : 0;
             var kredit = j.akunKredit === akunId ? (j.kredit || 0) : 0;
@@ -1157,6 +1159,7 @@ window.AppKeuanganAkuntansi = {
         var openingDate = opening ? MesinKeuangan.dateKey(opening.tanggalEfektif) : null;
         var monthEnd = MesinKeuangan.periodEndDate(this.currentMonth);
         var openingApplies = !!(opening && openingDate && monthEnd && openingDate <= monthEnd);
+        var ledgerStartDate = openingApplies ? openingDate : (monthEnd && monthEnd >= '2027-01-01' ? '2027-01-01' : null);
         if (openingApplies) {
             Object.keys(opening.coaBalances || {}).forEach(function(code) {
                 if (!saldos[code]) return;
@@ -1172,7 +1175,7 @@ window.AppKeuanganAkuntansi = {
         this.dataJurnal.forEach(function(j) {
             var journalDate = MesinKeuangan.dateKey(j.tanggal);
             if (!journalDate || !monthEnd || journalDate > monthEnd) return;
-            if (openingApplies && journalDate < openingDate) return;
+            if (ledgerStartDate && journalDate < ledgerStartDate) return;
             if (j.akunDebit && saldos[j.akunDebit]) saldos[j.akunDebit].debit += (j.debit || 0);
             if (j.akunKredit && saldos[j.akunKredit]) saldos[j.akunKredit].kredit += (j.kredit || 0);
         });
@@ -1304,6 +1307,8 @@ window.AppKeuanganAkuntansi = {
             return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted';
         });
         var openingDate = opening ? MesinKeuangan.dateKey(opening.tanggalEfektif) : null;
+        var ledgerStartDate = openingDate && reportEndDate && openingDate <= reportEndDate
+            ? openingDate : (reportEndDate && reportEndDate >= '2027-01-01' ? '2027-01-01' : null);
         if (opening && openingDate && reportEndDate && openingDate <= reportEndDate && opening.coaBalances && opening.coaBalances[akunId]) {
             var openingRow = opening.coaBalances[akunId];
             saldo = (Number(openingRow.debit) || 0) - (Number(openingRow.credit) || 0);

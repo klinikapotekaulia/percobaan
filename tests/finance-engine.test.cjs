@@ -9,6 +9,7 @@ assert.doesNotMatch(
  accountingSource,
 /this\.dataSaldoAwal\.forEach\(function\(sa\)\s*\{\s*if \(sa\.akunId === akunId\)/
 );
+assert.match(accountingSource, /openingDate && reportEndDate && openingDate <= reportEndDate/);
 const result = engine.calculate({
  opening:{cash:1000,qris:200,bank:5000,effectiveDate:'2027-01-01'},
  income:[

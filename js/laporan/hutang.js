@@ -699,6 +699,7 @@ window.AppLaporanHutang = {
                 akunSumberId: sourceAccount ? sumberKas : null,
                 rekeningKodeAkun: rekeningKodeAkun,
                 referenceId: id,
+                akunHutang: d.akunHutang || '2-1100',
                 inputOleh: nama,
                 role: role,
                 createdAt: firebase.firestore.FieldValue.serverTimestamp()

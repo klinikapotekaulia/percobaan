@@ -532,41 +532,65 @@
     var openingBalance = Math.max(0, amount(openingRow.credit) - amount(openingRow.debit));
     var linked = {};
     var paymentTotal = 0;
+    var supplierCredits = 0;
+    var newPurchases = 0, unlinkedPayments = 0, purchaseCount = 0;
+    var warnings = [];
+    var periodValid = !!effectiveDate && !!endDate && endDate >= effectiveDate;
+    if (!periodValid) warnings.push('Saldo utang buku baru belum berlaku untuk tanggal laporan ini.');
+
     safeArray(input.payments).forEach(function(row) {
-      if (row.status && row.status !== 'approved') return;
-      var date = dateKey(row.tanggal || row.createdAt);
-      if (!inRange(date, effectiveDate, endDate)) return;
       var category = String(row.kategori || '').toLowerCase();
       var type = String(row.tipeArusKas || '').toLowerCase();
       if (category !== 'hutang usaha' && type !== 'pelunasan_hutang') return;
+      if (row.status && row.status !== 'approved') return;
+      var date = dateKey(row.tanggal || row.createdAt);
+      if (!date) { warnings.push('Tanggal pembayaran utang pemasok tidak tersedia.'); return; }
+      if (!periodValid || !inRange(date, effectiveDate, endDate)) return;
+      if (!['jumlah', 'nominal', 'total'].some(function(key) { return hasValue(row, key); })) {
+        warnings.push('Nominal pembayaran utang pemasok tidak tersedia.'); return;
+      }
       var value = firstAmount(row, ['jumlah', 'nominal', 'total']);
       paymentTotal += value;
       var id = row.referenceId || row.pembelianId || row.purchaseId || row.fakturId;
       if (id) linked[String(id)] = (linked[String(id)] || 0) + value;
     });
-    var supplierCredits = 0;
+
     safeArray(input.returns).forEach(function(row) {
       if (String(row.status || '').toLowerCase() !== 'dikonfirmasi') return;
       var date = dateKey(row.tanggal || row.createdAt);
-      if (!inRange(date, effectiveDate, endDate)) return;
-      if (row.jenisRetur === 'uang') supplierCredits += firstAmount(row, ['totalNilai', 'jumlah', 'nominal']);
-      else if (row.jenisRetur === 'barang') {
+      if (!date) { warnings.push('Tanggal retur pemasok tidak tersedia.'); return; }
+      if (!periodValid || !inRange(date, effectiveDate, endDate)) return;
+      if (row.jenisRetur === 'uang') {
+        if (!['totalNilai', 'jumlah', 'nominal'].some(function(key) { return hasValue(row, key); })) {
+          warnings.push('Nominal retur uang pemasok tidak tersedia.'); return;
+        }
+        supplierCredits += firstAmount(row, ['totalNilai', 'jumlah', 'nominal']);
+      } else if (row.jenisRetur === 'barang') {
         var normalizedReturn = normalizeReturn(row);
+        if (!normalizedReturn.verified) { warnings.push(normalizedReturn.warning); return; }
         supplierCredits += normalizedReturn.inventoryOut + normalizedReturn.outputTax;
-      }
+      } else warnings.push('Jenis retur pemasok tidak dikenali.');
     });
-    var newPurchases = 0, unlinkedPayments = 0, purchaseCount = 0;
+
     safeArray(input.purchases).forEach(function(row) {
       var normalized = normalizePurchase(row);
-      if (!normalized.date || !inRange(normalized.date, effectiveDate, endDate) || normalized.liabilityStatus === 'ditolak' || normalized.liabilityStatus === 'menunggu_approve') return;
+      if (!normalized.date) {
+        warnings.push('Tanggal faktur pembelian tidak tersedia; saldo utang belum dapat diverifikasi.');
+        return;
+      }
+      if (!periodValid || !inRange(normalized.date, effectiveDate, endDate) || normalized.liabilityStatus === 'ditolak' || normalized.liabilityStatus === 'menunggu_approve') return;
+      if (!['totalHarga', 'nominal'].some(function(key) { return hasValue(row, key); })) {
+        warnings.push('Nilai faktur pembelian tidak tersedia.'); return;
+      }
       newPurchases += normalized.amount;
       purchaseCount++;
       var id = String(row.id || row.purchaseId || '');
       var linkedAmount = linked[id] || 0;
       unlinkedPayments += Math.max(0, normalized.paidAmount - linkedAmount);
     });
+
     var balance = openingBalance + newPurchases - paymentTotal - unlinkedPayments - supplierCredits;
-    var periodValid = !!effectiveDate && !!endDate && endDate >= effectiveDate;
+    var verified = periodValid && warnings.length === 0;
     return {
       asOf: endDate,
       openingBalance: openingBalance,
@@ -575,9 +599,9 @@
       unlinkedPayments: unlinkedPayments,
       supplierCredits: supplierCredits,
       purchaseCount: purchaseCount,
-      balance: periodValid ? Math.max(0, balance) : null,
-      verified: periodValid,
-      warnings: periodValid ? [] : ['Saldo utang buku baru belum berlaku untuk tanggal laporan ini.']
+      balance: verified ? Math.max(0, balance) : null,
+      verified: verified,
+      warnings: warnings
     };
   }
 

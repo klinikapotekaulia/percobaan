@@ -1322,7 +1322,7 @@ window.AppKeuanganAkuntansi = {
             var journalDate = MesinKeuangan.dateKey(j.tanggal);
             return (j.akunDebit === akunId || j.akunKredit === akunId) &&
                 !!journalDate && !!reportEndDate && journalDate <= reportEndDate &&
-                (!openingDate || journalDate >= openingDate);
+                (!ledgerStartDate || journalDate >= ledgerStartDate);
         })
             .sort(function(a, b) { return (a.tanggal || '').localeCompare(b.tanggal || ''); })
             .forEach(function(j) {

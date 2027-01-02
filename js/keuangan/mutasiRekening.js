@@ -16,6 +16,7 @@ window.AppKeuanganMutasiRekening = {
     _unsubs: [],
     accounts: [],
     mutations: [],
+    bankCoaById: {},
     filterBulan: '',
     searchQuery: '',
     cashBase: 0,
@@ -57,6 +58,11 @@ window.AppKeuanganMutasiRekening = {
         this._renameLegacyMenu();
         this._listenAccounts();
         this._listenMutations();
+        var self = this;
+        db.collection('saldoAwal').doc('pembukaan-buku-v2').get().then(function(snapshot) {
+            var opening = snapshot.exists ? snapshot.data() || {} : {};
+            self.bankCoaById = opening.rekeningBankCoa || {};
+        }).catch(function(error) { console.warn('Pemetaan COA bank belum dapat dibaca:', error && (error.message || error)); });
         this._recalculateCash();
     },
 
@@ -193,6 +199,12 @@ window.AppKeuanganMutasiRekening = {
     },
 
     _account: function (id) { return this.accounts.find(function (a) { return a.id === id; }) || null; },
+    _accountCoaCode: function(id) {
+        if (id === 'kas' || id === 'cash' || id === 'tunai') return '1-1100';
+        if (id === 'qris' || id === 'qr') return '1-1200';
+        var account = this._account(id);
+        return this.bankCoaById[id] || (account && account.kodeAkun) || null;
+    },
 
     _netMutation: function (accountId) {
         var self = this;
@@ -308,7 +320,10 @@ window.AppKeuanganMutasiRekening = {
             if (nominal > dariSaldo) return Utils.toast('Saldo sumber tidak mencukupi.', 'error');
             var dariNama = dariId === 'kas' ? 'Tunai' : (dariId === 'qris' ? 'QRIS' : (self._account(dariId) || {}).nama || '-');
             var keNama = keId === 'kas' ? 'Tunai' : (keId === 'qris' ? 'QRIS' : (self._account(keId) || {}).nama || '-');
-            return db.collection('mutasiSaldo').add({ dariId: dariId, dariNama: dariNama, keId: keId, keNama: keNama, nominal: nominal, tanggal: tanggal, keterangan: keterangan || ('Mutasi ' + dariNama + ' ke ' + keNama), dibuatOlehUid: window.currentUid || '', dibuatOlehNama: window.currentUserName || 'Keuangan', dibuatPada: firebase.firestore.FieldValue.serverTimestamp(), tipe: 'transfer_internal' }).then(function () { Utils.toast('Mutasi saldo berhasil dicatat.', 'success'); });
+            var dariKodeAkun = self._accountCoaCode(dariId);
+            var keKodeAkun = self._accountCoaCode(keId);
+            if (!dariKodeAkun || !keKodeAkun) return Utils.toast('COA sumber atau tujuan transfer belum dipetakan. Lengkapi pemetaan rekening sebelum mencatat mutasi.', 'error');
+            return db.collection('mutasiSaldo').add({ dariId: dariId, dariNama: dariNama, dariKodeAkun:dariKodeAkun, keId: keId, keNama: keNama, keKodeAkun:keKodeAkun, nominal: nominal, tanggal: tanggal, keterangan: keterangan || ('Mutasi ' + dariNama + ' ke ' + keNama), dibuatOlehUid: window.currentUid || '', dibuatOlehNama: window.currentUserName || 'Keuangan', dibuatPada: firebase.firestore.FieldValue.serverTimestamp(), tipe: 'transfer_internal' }).then(function () { Utils.toast('Mutasi saldo berhasil dicatat.', 'success'); });
         });
     },
 

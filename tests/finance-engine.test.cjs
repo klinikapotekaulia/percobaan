@@ -364,8 +364,10 @@ assert.equal(transferBankToBank.fromAccountId,'bca-01');
 assert.equal(transferBankToBank.toAccountId,'mandiri-02');
 assert.equal(transferBankToBank.fromAccountType,'bank');
 assert.equal(engine.normalizeTransfer({tanggal:'2026-12-15',nominal:750,dariId:'bca-01',keId:'qris',dariNama:'BCA',keNama:'QRIS'}).fromCode,null);
+assert.equal(engine.normalizeTransfer({tanggal:'2026-12-15',nominal:750,dariId:'1-1210',keId:'qris',dariNama:'BCA',keNama:'QRIS'}).fromCode,'1-1210');
 assert.equal(engine.paymentCoaCode({metodeBayar:'qris'},{}),'1-1200');
 assert.equal(engine.paymentCoaCode({metodeBayar:'transfer',rekeningId:'bca-01'},{'bca-01':'1-1210'},'incoming'),'1-1210');
+assert.equal(engine.paymentCoaCode({metodeBayar:'transfer',rekeningKodeAkun:'1-1220'},{},'incoming'),'1-1220');
 assert.equal(engine.paymentCoaCode({metodeBayar:'transfer'},{},'incoming'),null);
 
 

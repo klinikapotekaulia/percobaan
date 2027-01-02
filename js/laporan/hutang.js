@@ -7,6 +7,7 @@
 
 window.AppLaporanHutang = {
     data: [],
+    bankAccounts: [],
     filterTab: 'semua', // 'semua', 'belum_lunas', 'menunggu_approve', 'lunas'
     searchTerm: '',
 
@@ -99,16 +100,16 @@ window.AppLaporanHutang = {
             container.innerHTML = '<div class="flex justify-center py-12"><div class="spinner"></div></div>';
         }
 
-        db.collection('pembelian').get().then(snap => {
+        Promise.all([db.collection('pembelian').get(), db.collection('rekeningSaldo').where('aktif', '==', true).get()]).then(function(results) {
             self.data = [];
-            snap.forEach(doc => { 
-                var d = doc.data(); 
-                d.id = doc.id; 
-                // Jika metode pembayaran kredit atau belum lunas/menunggu/lunas
-                if (d.metodePembayaran === 'kredit' || d.statusPelunasan) {
-                    self.data.push(d); 
-                }
+            results[0].forEach(function(doc) {
+                var d = doc.data();
+                d.id = doc.id;
+                if (d.metodePembayaran === 'kredit' || d.statusPelunasan) self.data.push(d);
             });
+            self.bankAccounts = [];
+            results[1].forEach(function(doc) { var d = doc.data(); d.id = doc.id; if (d.tipe === 'bank') self.bankAccounts.push(d); });
+            self.bankAccounts.sort(function(a,b) { return (a.nama || a.bank || a.id).localeCompare(b.nama || b.bank || b.id); });
             
             // Urutkan berdasarkan tanggal jatuh tempo / tanggal terbaru
             self.data.sort(function(a, b) {
@@ -591,17 +592,17 @@ window.AppLaporanHutang = {
         html += '      <div class="flex justify-between"><span>No. Faktur:</span> <strong class="font-mono">' + Utils.escapeHtml(item.noFaktur || '-') + '</strong></div>';
         if (item.diajukanOleh) html += '      <div class="flex justify-between"><span>Diajukan Oleh:</span> <strong>' + Utils.escapeHtml(item.diajukanOleh) + ' (' + Utils.escapeHtml(item.diajukanRole || '-') + ')</strong></div>';
         if (item.rekeningTujuan) html += '      <div class="flex justify-between"><span>Rekening Tujuan:</span> <strong>' + Utils.escapeHtml(item.rekeningTujuan) + '</strong></div>';
-        html += '      <div class="flex justify-between text-sm pt-2 border-t border-emerald-200/60 dark:border-emerald-800 font-extrabold"><span class="text-emerald-800 dark:text-emerald-300">Total Nominal Cair:</span> <span class="text-rose-600 dark:text-rose-400">' + Utils.formatRupiah(total) + '</span></div>';
+        var sisaTagihan = Math.max(0, total - (Number(item.jumlahDibayar || 0)));
+        html += '      <div class="flex justify-between text-sm pt-2 border-t border-emerald-200/60 dark:border-emerald-800 font-extrabold"><span class="text-emerald-800 dark:text-emerald-300">Sisa Tagihan:</span> <span class="text-rose-600 dark:text-rose-400">' + Utils.formatRupiah(sisaTagihan) + '</span></div>';
+        html += '      <div><label class="font-bold">Nominal pembayaran *</label><input id="approve-jumlah" type="number" min="1" max="' + sisaTagihan + '" step="1" value="' + sisaTagihan + '" class="w-full mt-1 px-3 py-2 border rounded-lg"></div>';
         html += '    </div>';
 
         html += '    <div class="space-y-3 text-xs">';
         html += '      <div>';
         html += '        <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Sumber Kas Pembayaran *</label>';
-        html += '        <select id="approve-sumber-kas" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-white outline-none focus:border-emerald-500 transition">';
-        html += '          <option value="Kas Utama Klinik & Apotek">Kas Utama Klinik & Apotek</option>';
-        html += '          <option value="Kasir Apotek">Kasir Apotek (Kas Kecil)</option>';
-        html += '          <option value="Bank Operasional BCA">Bank Operasional BCA</option>';
-        html += '          <option value="Bank Operasional Mandiri">Bank Operasional Mandiri</option>';
+        html += '        <select id="approve-sumber-kas" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-white outline-none focus:border-emerald-500 transition">';
+        html += '          <option value="cash">Kas tunai</option><option value="qris">QRIS</option>';
+        this.bankAccounts.forEach(function(account) { html += '<option value="' + Utils.escapeHtml(account.id) + '">' + Utils.escapeHtml(account.nama || account.bank || account.id) + '</option>'; });
         html += '        </select>';
         html += '      </div>';
 
@@ -628,6 +629,9 @@ window.AppLaporanHutang = {
 
     prosesApprove: function(id) {
         var sumberKas = document.getElementById('approve-sumber-kas').value;
+        var jumlahBayar = Number(document.getElementById('approve-jumlah').value) || 0;
+        var sourceAccount = this.bankAccounts.find(function(account) { return account.id === sumberKas; }) || null;
+        if (!sumberKas || jumlahBayar <= 0) return Utils.toast('Pilih sumber dana dan nominal pembayaran yang valid.', 'error');
         var catatanApprove = (document.getElementById('approve-catatan').value || '').trim();
 
         Utils.toast('Memproses pelunasan...', 'info');
@@ -646,13 +650,21 @@ window.AppLaporanHutang = {
 
             var d = doc.data();
             var total = d.totalHarga || d.nominal || 0;
+            var paidBefore = Number(d.jumlahDibayar || 0);
+            var remaining = Math.max(0, total - paidBefore);
+            if (jumlahBayar > remaining) {
+                Utils.toast('Nominal pembayaran melebihi sisa faktur.', 'error');
+                return;
+            }
+            var paidAfter = paidBefore + jumlahBayar;
+            var newStatus = paidAfter >= total ? 'lunas' : 'sebagian';
 
-            // Update status faktur menjadi lunas
             batch.update(fakturRef, {
-                statusPelunasan: 'lunas',
+                statusPelunasan: newStatus,
+                jumlahDibayar: paidAfter,
                 sumberKas: sumberKas,
                 catatanPersetujuan: catatanApprove,
-                tanggalLunas: Utils.today(),
+                tanggalLunas: newStatus === 'lunas' ? Utils.today() : null,
                 dilunasiOleh: nama,
                 approvalRole: role,
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -668,8 +680,9 @@ window.AppLaporanHutang = {
             // laporanKeuangan.js & dashboardKeuangan.js untuk MENGECUALIKAN dokumen ini dari
             // "Biaya Operasional", sambil tetap menghitungnya sebagai kas keluar riil (baris
             // "Pembayaran Hutang Usaha" tersendiri).
-            var akunKas = '1-1100';
-            if (sumberKas.indexOf('Bank') === 0) akunKas = '1-1200';
+            var akunKas = sumberKas;
+            var metodePembayaran = sumberKas === 'cash' ? 'tunai' : (sumberKas === 'qris' ? 'qris' : 'transfer');
+            var rekeningKodeAkun = sourceAccount && sourceAccount.kodeAkun || null;
 
             var kasRef = db.collection('kasKeluar').doc();
             batch.set(kasRef, {
@@ -677,10 +690,14 @@ window.AppLaporanHutang = {
                 keterangan: 'Pelunasan Hutang: ' + (d.supplier || 'Vendor') + ' (Faktur ' + (d.noFaktur || id.substring(0,6)) + ')',
                 kategori: 'Hutang Usaha',
                 tipeArusKas: 'pelunasan_hutang',
-                jumlah: total,
+                jumlah: jumlahBayar,
                 status: 'approved',
                 sumberKas: sumberKas,
                 akunKas: akunKas,
+                metodePembayaran: metodePembayaran,
+                rekeningId: sourceAccount ? sumberKas : null,
+                akunSumberId: sourceAccount ? sumberKas : null,
+                rekeningKodeAkun: rekeningKodeAkun,
                 referenceId: id,
                 inputOleh: nama,
                 role: role,

@@ -52,7 +52,7 @@
   function paymentAccount(value) {
     var method = String(value || '').trim().toLowerCase();
     if (['cash', 'tunai', 'kontan', 'kas', '1-1100'].includes(method)) return 'cash';
-    if (['qris', 'qr'].includes(method)) return 'qris';
+    if (['qris', 'qr', '1-1200'].includes(method)) return 'qris';
     if (['transfer', 'bank', 'debit', 'kartu', 'edc'].includes(method)) return 'bank';
     if (/^1-12(?:1[0-9]|[2-9][0-9])$/.test(method)) return 'bank';
     return null;
@@ -60,6 +60,12 @@
   function paymentCoaCode(row, accountCodeById, direction) {
     row = row || {};
     var method = paymentAccount(row.metodeBayar || row.metodePembayaran || row.metode || row.sumberDana);
+    var rawAccountId = direction === 'incoming'
+      ? (row.akunTujuanId || row.rekeningTujuanId || row.rekeningId || row.accountId || row.bankAccountId)
+      : (row.akunSumberId || row.rekeningSumberId || row.rekeningId || row.accountId || row.bankAccountId);
+    if (['cash','kas','tunai'].includes(String(rawAccountId || '').toLowerCase())) return '1-1100';
+    if (['qris','qr'].includes(String(rawAccountId || '').toLowerCase())) return '1-1200';
+    if (rawAccountId && /^1-12(?:1[0-9]|[2-9][0-9])$/.test(String(rawAccountId))) return String(rawAccountId);
     if (method === 'cash') return '1-1100';
     if (method === 'qris') return '1-1200';
     if (method !== 'bank') {
@@ -70,7 +76,8 @@
     var accountId = direction === 'incoming'
       ? (row.akunTujuanId || row.rekeningTujuanId || row.rekeningId || row.accountId || row.bankAccountId)
       : (row.akunSumberId || row.rekeningSumberId || row.rekeningId || row.accountId || row.bankAccountId);
-    var explicit = direction === 'incoming' ? row.akunTujuan : row.akunSumber;
+    var explicit = row.rekeningKodeAkun || (direction === 'incoming' ? row.akunTujuanKodeAkun : row.akunSumberKodeAkun) ||
+      (direction === 'incoming' ? row.akunTujuan : row.akunSumber);
     if (explicit && (/^1-12(?:1[0-9]|[2-9][0-9])$/.test(String(explicit)) || explicit === '1-1200')) return String(explicit);
     return accountId && accountCodeById && accountCodeById[accountId] || null;
   }
@@ -331,6 +338,7 @@
       var label = String(name || '').toLowerCase();
       if (['cash', 'kas', 'tunai'].indexOf(key) >= 0 || label.indexOf('kas') >= 0 || label.indexOf('tunai') >= 0) return '1-1100';
       if (['qris', 'qr'].indexOf(key) >= 0 || label.indexOf('qris') >= 0) return '1-1200';
+      if (/^1-12(?:1[0-9]|[2-9][0-9])$/.test(String(id || ''))) return String(id);
       if (explicitCode && (/^1-12(?:1[0-9]|[2-9][0-9])$/.test(String(explicitCode)) || explicitCode === '1-1200')) return String(explicitCode);
       return id && accountCodeById && accountCodeById[id] || null;
     }
@@ -489,7 +497,7 @@
     var date = dateKey(input.effectiveDate);
     var errors = [];
     var parsedDate = date ? new Date(date + 'T00:00:00Z') : null;
-    if (!date || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || !parsedDate || !Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0,10) !== date) errors.push('Tanggal efektif wajib diisi dengan tanggal kalender yang valid.');
+    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !parsedDate || !Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0,10) !== date) errors.push('Tanggal efektif wajib diisi dengan tanggal kalender yang valid.');
     else if (date !== '2027-01-01') errors.push('Tanggal efektif pembukuan baru Apotek Aulia harus 1 Januari 2027.');
     var cash = Number(input.cash);
     var qris = Number(input.qris);

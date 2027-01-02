@@ -16,6 +16,8 @@ window.AppKeuanganPayroll = {
     _unsubs: [],
     _dataUnsubs: [],
     dataKaryawan: [],
+    bankAccounts: [],
+    bankAccountsLoaded: false,
     dataTransaksi: [],
     dataAbsensi: [],
     configGaji: null,
@@ -1195,6 +1197,19 @@ window.AppKeuanganPayroll = {
 
     // Modal Konfirmasi Pembayaran
     openEksekusiModal: function(isSingle, idx) {
+        var self = this;
+        if (!this.bankAccountsLoaded) {
+            this.bankAccountsLoaded = true;
+            db.collection('rekeningSaldo').where('aktif', '==', true).get().then(function(snapshot) {
+                self.bankAccounts = [];
+                snapshot.forEach(function(doc) { var account = doc.data(); account.id = doc.id; if (account.tipe === 'bank') self.bankAccounts.push(account); });
+                self.openEksekusiModal(isSingle, idx);
+            }).catch(function(error) {
+                self.bankAccountsLoaded = false;
+                Utils.toast('Rekening pembayaran belum dapat dimuat: ' + (error.message || error), 'error');
+            });
+            return;
+        }
         var list = isSingle ? [this.kalkulasiGaji[idx]] : this.kalkulasiGaji.filter(function(k) { return (k.totalGaji || 0) > 0; });
         if (!list || list.length === 0) {
             Utils.toast('Tidak ada gaji untuk dibayarkan.', 'info');
@@ -1249,6 +1264,9 @@ window.AppKeuanganPayroll = {
         modalHtml += '        <input type="date" id="exec-tgl-transfer" value="' + today + '" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg dark:bg-slate-700 dark:text-white font-medium">';
         modalHtml += '        <p class="text-[11px] text-slate-400 mt-1">Tanggal real transaksi transfer dilakukan (mis. Tanggal 1 atau 2 bulan berikutnya).</p>';
         modalHtml += '      </div>';
+        modalHtml += '      <div><label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">4. Sumber dana pembayaran:</label><select id="exec-sumber-dana" required class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg dark:bg-slate-700 dark:text-white"><option value="cash">Kas tunai</option><option value="qris">QRIS</option>';
+        this.bankAccounts.forEach(function(account) { modalHtml += '<option value="' + Utils.escapeHtml(account.id) + '">' + Utils.escapeHtml(account.nama || account.bank || account.id) + '</option>'; });
+        modalHtml += '</select></div>';
         modalHtml += '    </div>';
 
         modalHtml += '    <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-700">';
@@ -1278,6 +1296,10 @@ window.AppKeuanganPayroll = {
         var inputBulan = document.getElementById('exec-bulan-laporan').value || this.selectedTargetBulan;
         var inputTglCatatan = document.getElementById('exec-tgl-laporan').value || this.selectedCutoffDate;
         var inputTglTransfer = document.getElementById('exec-tgl-transfer').value || Utils.today();
+        var sumberDanaId = document.getElementById('exec-sumber-dana').value;
+        if (!sumberDanaId) return Utils.toast('Sumber dana pembayaran wajib dipilih.', 'error');
+        var sumberDanaAccount = this.bankAccounts.find(function(account) { return account.id === sumberDanaId; }) || null;
+        if (sumberDanaId !== 'cash' && sumberDanaId !== 'qris' && !sumberDanaAccount) return Utils.toast('Rekening sumber pembayaran tidak valid.', 'error');
 
         this.closeModal();
         Utils.toast('Memproses pembayaran payroll ' + list.length + ' karyawan...', 'info');
@@ -1319,6 +1341,8 @@ window.AppKeuanganPayroll = {
                 grossPayroll: k.grossPayroll || (k.totalGaji + (k.potKasbon || 0) + (k.potWisata || 0)),
                 totalPotongan: k.totalPotongan || ((k.potKasbon || 0) + (k.potWisata || 0)),
                 netPay: k.netPay !== undefined ? k.netPay : k.totalGaji,
+                akunSumberId: sumberDanaId,
+                rekeningKodeAkun: sumberDanaAccount && sumberDanaAccount.kodeAkun || null,
                 totalGaji: k.totalGaji,
                 status: 'paid',
                 diprosesOleh: window.currentUserName || 'Keuangan',
@@ -1349,6 +1373,10 @@ window.AppKeuanganPayroll = {
                 status: 'approved',
                 karyawanId: k.karyawanId,
                 payrollHistoryId: histRef.id,
+                akunSumberId: sumberDanaId,
+                rekeningId: sumberDanaAccount ? sumberDanaId : null,
+                rekeningKodeAkun: sumberDanaAccount && sumberDanaAccount.kodeAkun || null,
+                metodePembayaran: sumberDanaId === 'cash' ? 'tunai' : (sumberDanaId === 'qris' ? 'qris' : 'transfer'),
                 diprosesOleh: window.currentUserName || 'Keuangan',
                 createdAt: firebase.firestore.FieldValue.serverTimestamp()
             });

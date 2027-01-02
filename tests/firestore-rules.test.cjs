@@ -118,7 +118,9 @@ async function main() {
       schemaVersion: 2, jenis: 'pembukaan_buku', status: 'posted',
       tanggalEfektif: '2026-01-01', kas: 100, qris: 50,
       rekeningBank: { 'rekening-demo': 200 },
-      coaBalances: { '1-1100': { debit: 100, credit: 0 }, '1-1200': { debit: 250, credit: 0 }, '3-1000': { debit: 0, credit: 350 } },
+      rekeningBankCoa: { 'rekening-demo': '1-1210' },
+      rekeningBankNama: { 'rekening-demo': 'Rekening Sintetis' },
+      coaBalances: { '1-1100': { debit: 100, credit: 0 }, '1-1200': { debit: 50, credit: 0 }, '1-1210': { debit: 200, credit: 0 }, '3-1000': { debit: 0, credit: 350 } },
       totalDebit: 350, totalKredit: 350, createdAt: now, createdBy: 'finance'
     };
     await assertSucceeds(getDoc(doc(finance, 'saldoAwal/saldo-legacy')));
@@ -131,6 +133,12 @@ async function main() {
     }));
     await assertFails(setDoc(doc(finance, 'saldoAwal/pembukaan-invalid-coa'), {
       ...openingRecord, coaBalances: { ...openingRecord.coaBalances, '9-9999': { debit: 1, credit: 0 } }
+    }));
+    await assertFails(setDoc(doc(finance, 'saldoAwal/pembukaan-bank-coa-mismatch'), {
+      ...openingRecord, rekeningBankCoa: { 'rekening-demo': '1-1300' }
+    }));
+    await assertFails(setDoc(doc(finance, 'saldoAwal/pembukaan-bank-key-mismatch'), {
+      ...openingRecord, rekeningBankNama: { 'rekening-lain': 'Rekening Sintetis' }
     }));
 
     const snapshotRecord = {

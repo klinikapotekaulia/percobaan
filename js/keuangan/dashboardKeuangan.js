@@ -611,14 +611,14 @@ window.AppKeuanganDashboardKeuangan = {
         html += '<div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-5 shadow-sm">';
         html += '<div class="flex items-center justify-between mb-3"><h3 class="font-bold text-slate-800 dark:text-white">Hutang Usaha</h3><button onclick="navigateTo(\'laporan/hutang\',\'Hutang Usaha\')" class="text-xs font-semibold text-primary-600 flex items-center gap-1">Detail <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button></div>';
         html += '<div class="space-y-2 text-sm">';
-        html += '<div class="flex justify-between"><span class="text-slate-500">Belum Lunas (' + s.hutangCount + ' faktur)</span><span class="font-bold text-red-600">' + Utils.formatRupiah(s.hutangBelumLunas) + '</span></div>';
+        html += '<div class="flex justify-between"><span class="text-slate-500">Belum Lunas (' + (s.hutangVerified ? s.hutangCount + ' faktur' : 'belum terverifikasi') + ')</span><span class="font-bold text-red-600">' + (s.hutangVerified ? Utils.formatRupiah(s.hutangBelumLunas) : 'Belum terverifikasi') + '</span></div>';
         html += '<div class="flex justify-between"><span class="text-slate-500">Menunggu Approval</span><span class="font-bold text-amber-600">' + Utils.formatRupiah(s.hutangMenunggu) + '</span></div>';
         html += '</div></div>';
 
         html += '<div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-5 shadow-sm">';
         html += '<div class="flex items-center justify-between mb-3"><h3 class="font-bold text-slate-800 dark:text-white">Piutang Karyawan</h3><button onclick="navigateTo(\'laporan/piutang\',\'Piutang Karyawan\')" class="text-xs font-semibold text-primary-600 flex items-center gap-1">Detail <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button></div>';
         html += '<div class="space-y-2 text-sm">';
-        html += '<div class="flex justify-between"><span class="text-slate-500">Belum Lunas (' + s.piutangCount + ' catatan)</span><span class="font-bold text-purple-600">' + Utils.formatRupiah(s.piutangBelumLunas) + '</span></div>';
+        html += '<div class="flex justify-between"><span class="text-slate-500">Belum Lunas (' + (s.piutangVerified ? s.piutangCount + ' catatan' : 'belum terverifikasi') + ')</span><span class="font-bold text-purple-600">' + (s.piutangVerified ? Utils.formatRupiah(s.piutangBelumLunas) : 'Belum terverifikasi') + '</span></div>';
         html += '</div></div>';
 
         html += '</div>';

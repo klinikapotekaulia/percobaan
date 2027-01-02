@@ -12,7 +12,7 @@ assert.doesNotMatch(
 assert.match(accountingSource, /openingDate && reportEndDate && openingDate <= reportEndDate/);
 const ledgerDetailSource = accountingSource.split('renderBukuBesarDetail: function() {')[1].split('exportBukuBesarExcel: function() {')[0];
 assert.match(ledgerDetailSource, /journalDate <= reportEndDate/);
-assert.match(ledgerDetailSource, /journalDate >= openingDate/);
+assert.match(ledgerDetailSource, /journalDate >= ledgerStartDate/);
 assert.ok(accountingSource.includes('Math.abs(totalAset - totalPasiva) > 0.01'));
 assert.ok(accountingSource.includes("monthEnd && monthEnd >= '2027-01-01' ? '2027-01-01' : null"));
 assert.ok(accountingSource.includes("(!ledgerStartDate || journalDate >= ledgerStartDate)"));

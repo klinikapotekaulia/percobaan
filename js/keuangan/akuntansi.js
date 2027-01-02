@@ -747,6 +747,7 @@ window.AppKeuanganAkuntansi = {
 
         var totalD = 0, totalK = 0;
         var html = '<div class="flex justify-end mb-4"><button onclick="AppKeuanganAkuntansi.exportNeracaSaldoExcel()" class="bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Excel</button></div>';
+        if (this.currentMonth >= '2027-01' && !this.dataSaldoAwal.some(function(sa) { return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted'; })) html += '<div class="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">Pembukaan Buku v2 belum tercatat. Saldo awal belum tersedia; laporan ini belum lengkap.</div>';
         html += '<div class="bg-white dark:bg-slate-800 rounded-xl border overflow-hidden overflow-x-auto">';
         html += '<table class="w-full text-xs"><thead><tr class="bg-slate-50 dark:bg-slate-900 text-slate-500 uppercase">';
         html += '<th class="px-3 py-3 text-left">Kode</th><th class="px-3 py-3 text-left">Nama Akun</th><th class="px-3 py-3 text-right">Debit</th><th class="px-3 py-3 text-right">Kredit</th>';
@@ -834,6 +835,7 @@ window.AppKeuanganAkuntansi = {
         var estLabaBersihJikaDiperhitungkan = labaBersih - estModalTindakan;
 
         var html = '<div class="flex justify-end mb-4"><button onclick="AppKeuanganAkuntansi.exportPDF(\'labaRugi\')" class="bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i> Export PDF</button></div>';
+        if (this.currentMonth >= '2027-01' && !this.dataSaldoAwal.some(function(sa) { return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted'; })) html += '<div class="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">Pembukaan Buku v2 belum tercatat. Saldo awal belum tersedia; neraca belum lengkap.</div>';
         html += '<div class="bg-white dark:bg-slate-800 rounded-xl border p-6 max-w-3xl mx-auto">';
         html += '<h3 class="text-center font-bold text-lg mb-1">Laporan Laba Rugi</h3>';
         html += '<p class="text-center text-sm text-slate-500 mb-6">Periode: ' + this.currentMonth + '</p>';

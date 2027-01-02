@@ -364,6 +364,9 @@ window.AppKeuanganAkuntansi = {
             // dan utang dapat direkonsiliasi ke dokumen sumber.
             results[2].forEach(function(doc) {
                 var b = Object.assign({id:doc.id}, doc.data());
+                // Rincian utang saldo awal hanya subledger; saldo kontrol sudah ada di opening book.
+                // Jangan membuat jurnal pembelian/stok kedua kali dari dokumen rincian ini.
+                if (b.sumberHutang === 'saldo_awal') return;
                 var purchase = MesinKeuangan.normalizePurchase(b);
                 var status = String(b.statusPelunasan || b.status || '').toLowerCase();
                 if (status === 'menunggu_approve') return;
@@ -443,7 +446,8 @@ window.AppKeuanganAkuntansi = {
                         self.journalWarnings.push('Pembayaran utang ' + doc.id + ': tanggal atau nominal tidak valid.');
                         return;
                     }
-                    self.dataJurnal.push({ id:'kasKeluar:' + doc.id + ':2-1100', sourceId:doc.id, sourceCollection:'kasKeluar', tanggal:p.tanggal, keterangan:p.keterangan || 'Pelunasan Hutang Supplier', akunDebit:'2-1100', akunKredit:'', debit:debtAmount, kredit:0, isManual:false, tipeJurnal:'Otomatis' });
+                    var debtAccount = self.COA[p.akunHutang] ? p.akunHutang : '2-1100';
+                    self.dataJurnal.push({ id:'kasKeluar:' + doc.id + ':' + debtAccount, sourceId:doc.id, sourceCollection:'kasKeluar', tanggal:p.tanggal, keterangan:p.keterangan || 'Pelunasan Hutang Supplier', akunDebit:debtAccount, akunKredit:'', debit:debtAmount, kredit:0, isManual:false, tipeJurnal:'Otomatis' });
                     self.dataJurnal.push({ id:'kasKeluar:' + doc.id + ':' + sourceCode, sourceId:doc.id, sourceCollection:'kasKeluar', tanggal:p.tanggal, keterangan:'Kas/Bank Keluar - Pelunasan Hutang', akunDebit:'', akunKredit:sourceCode, debit:0, kredit:debtAmount, isManual:false, tipeJurnal:'Otomatis' });
                     return;
                 }

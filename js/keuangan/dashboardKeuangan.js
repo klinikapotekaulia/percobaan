@@ -318,8 +318,8 @@ window.AppKeuanganDashboardKeuangan = {
             returns: r.returHutang,
             endDate: r.endDate
         });
-        var hutangBelumLunas = supplierLiability.verified ? supplierLiability.balance : 0;
-        var hutangMenunggu = 0, hutangCount = supplierLiability.purchaseCount;
+        var hutangBelumLunas = supplierLiability.verified ? supplierLiability.balance : null;
+        var hutangMenunggu = 0, hutangCount = supplierLiability.verified ? supplierLiability.purchaseCount : 0;
         r.beliSemua.forEach(function(b) {
             if (b.statusPelunasan === 'menunggu_approve') hutangMenunggu += (b.totalHarga || b.nominal || 0);
         });
@@ -337,11 +337,10 @@ window.AppKeuanganDashboardKeuangan = {
             });
         }
 
-        // Piutang karyawan
-        var piutangBelumLunas = 0, piutangCount = 0;
-        r.piutang.forEach(function(p) {
-            if (p.status !== 'lunas') { piutangBelumLunas += (p.jumlah || 0); piutangCount++; }
-        });
+        // Piutang karyawan dihitung sesuai posisi pada akhir periode terpilih.
+        var employeeReceivables = MesinKeuangan.summarizeEmployeeReceivables(r.piutang, r.endDate);
+        var piutangBelumLunas = employeeReceivables.verified ? employeeReceivables.balance : null;
+        var piutangCount = employeeReceivables.verified ? employeeReceivables.count : 0;
 
         // Aset kumulatif (semua waktu, dari kasKeluar approved dgn akun aset)
         var asetPerKategori = {};
@@ -400,6 +399,8 @@ window.AppKeuanganDashboardKeuangan = {
             asetDibeliBulanIni: asetDibeliBulanIni, kasKeluarPendingTotal: kasKeluarPendingTotal,
             hutangBelumLunas: hutangBelumLunas, hutangMenunggu: hutangMenunggu, hutangCount: hutangCount,
             piutangBelumLunas: piutangBelumLunas, piutangCount: piutangCount,
+            piutangVerified: employeeReceivables.verified,
+            hutangVerified: supplierLiability.verified,
             bebanPerKategori: bebanPerKategori,
             asetPerKategori: asetPerKategori, asetTotal: asetTotal, asetItems: asetItems,
             akumulasiBelanjaStokKotor: akumulasiBelanjaStokKotor,
@@ -463,8 +464,8 @@ window.AppKeuanganDashboardKeuangan = {
         // (tidak dikurangi obat yang sudah terjual). Label & sumber angka diluruskan; untuk nilai
         // stok riil arahkan pengguna ke modul Stock Opname.
         html += this._kpiCard('boxes', 'Akumulasi Belanja Stok (Kotor)', Utils.formatRupiah(s.akumulasiBelanjaStokKotor), 'bg-sky-500/10 text-sky-600', 'Bukan sisa stok riil — cek Stock Opname untuk nilai persediaan aktual');
-        html += this._kpiCard('file-text', 'Hutang Usaha Belum Lunas', Utils.formatRupiah(s.hutangBelumLunas), 'bg-red-500/10 text-red-600', s.hutangCount + ' faktur tertunda');
-        html += this._kpiCard('wallet', 'Piutang Karyawan', Utils.formatRupiah(s.piutangBelumLunas), 'bg-purple-500/10 text-purple-600', s.piutangCount + ' catatan belum lunas');
+        html += this._kpiCard('file-text', 'Hutang Usaha Belum Lunas', s.hutangVerified ? Utils.formatRupiah(s.hutangBelumLunas) : 'Belum terverifikasi', 'bg-red-500/10 text-red-600', s.hutangVerified ? s.hutangCount + ' faktur dalam buku baru' : 'Tanggal laporan sebelum cutoff / saldo belum tersedia');
+        html += this._kpiCard('wallet', 'Piutang Karyawan', s.piutangVerified ? Utils.formatRupiah(s.piutangBelumLunas) : 'Belum terverifikasi', 'bg-purple-500/10 text-purple-600', s.piutangVerified ? s.piutangCount + ' catatan belum lunas' : 'Tanggal kasbon/pelunasan perlu diperiksa');
         html += '</div>';
 
         html += '<div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-5 shadow-sm">';

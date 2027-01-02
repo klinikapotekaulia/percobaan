@@ -566,6 +566,7 @@
       unlinkedPayments += Math.max(0, normalized.paidAmount - linkedAmount);
     });
     var balance = openingBalance + newPurchases - paymentTotal - unlinkedPayments - supplierCredits;
+    var periodValid = !!effectiveDate && !!endDate && endDate >= effectiveDate;
     return {
       asOf: endDate,
       openingBalance: openingBalance,
@@ -574,9 +575,38 @@
       unlinkedPayments: unlinkedPayments,
       supplierCredits: supplierCredits,
       purchaseCount: purchaseCount,
-      balance: Math.max(0, balance),
-      verified: !!effectiveDate && !!endDate
+      balance: periodValid ? Math.max(0, balance) : null,
+      verified: periodValid,
+      warnings: periodValid ? [] : ['Saldo utang buku baru belum berlaku untuk tanggal laporan ini.']
     };
+  }
+
+  // Saldo piutang karyawan dihitung berdasarkan posisi pada tanggal laporan,
+  // bukan hanya status terkini. Pelunasan setelah tanggal laporan tetap dianggap
+  // belum lunas pada tanggal historis tersebut.
+  function summarizeEmployeeReceivables(rows, endDate) {
+    var cutoff = dateKey(endDate);
+    var balance = 0, count = 0, warnings = [];
+    if (!cutoff) warnings.push('Tanggal akhir laporan piutang tidak valid.');
+    safeArray(rows).forEach(function(row) {
+      var createdDate = dateKey(row && (row.tanggal || row.createdAt));
+      if (!createdDate) {
+        warnings.push('Tanggal kasbon tidak tersedia; saldo piutang tidak dapat diverifikasi.');
+        return;
+      }
+      if (!cutoff || createdDate > cutoff) return;
+      if (String(row.status || '').toLowerCase() === 'lunas') {
+        var paidDate = dateKey(row.tanggalLunas);
+        if (!paidDate) {
+          warnings.push('Tanggal pelunasan kasbon tidak tersedia; saldo historis tidak dapat diverifikasi.');
+          return;
+        }
+        if (paidDate <= cutoff) return;
+      }
+      balance += firstAmount(row, ['jumlah', 'nominal']);
+      count++;
+    });
+    return { asOf: cutoff, balance: warnings.length ? null : balance, count: count, verified: warnings.length === 0, warnings: warnings };
   }
 
   function calculateLedgerBalances(input) {
@@ -752,6 +782,7 @@
     openingFromActualSaldoAwal: openingFromActualSaldoAwal,
     createOpeningBook: createOpeningBook,
     calculateSupplierLiability: calculateSupplierLiability,
+    summarizeEmployeeReceivables: summarizeEmployeeReceivables,
     calculateLedgerBalances: calculateLedgerBalances,
     calculateBalances: calculateBalances,
     calculate: calculateBalances

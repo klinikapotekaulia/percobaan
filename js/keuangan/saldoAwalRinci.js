@@ -37,7 +37,9 @@ window.AppKeuanganSaldoAwalRinci = {
         // Hanya faktur kredit historis yang menjadi subledger utang. Tetap tampilkan
         // faktur yang sudah lunas setelah 01-01-2027 agar rekonsiliasi dapat
         // mengembalikan saldo awalnya (sisa kini + pembayaran setelah cutoff).
-        if (openingRecord && (item.sumberHutang === 'saldo_awal' || item.metodePembayaran === 'kredit')) self.payables.push(item);
+        var payableStatus = String(item.statusPelunasan || item.status || '').toLowerCase();
+        var cancelled = ['ditolak', 'dibatalkan', 'void', 'cancelled', 'canceled'].indexOf(payableStatus) !== -1;
+        if (openingRecord && !cancelled && (item.sumberHutang === 'saldo_awal' || item.metodePembayaran === 'kredit')) self.payables.push(item);
       });
       self.receivables = [];
       snapshots[1].forEach(function (doc) { self.receivables.push(Object.assign({ id: doc.id }, doc.data())); });

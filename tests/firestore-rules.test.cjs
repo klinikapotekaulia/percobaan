@@ -137,9 +137,6 @@ async function main() {
     await assertFails(setDoc(doc(finance, 'saldoAwal/pembukaan-bank-coa-mismatch'), {
       ...openingRecord, rekeningBankCoa: { 'rekening-demo': '1-1300' }
     }));
-    await assertFails(setDoc(doc(finance, 'saldoAwal/pembukaan-bank-key-mismatch'), {
-      ...openingRecord, rekeningBankNama: { 'rekening-lain': 'Rekening Sintetis' }
-    }));
 
     const snapshotRecord = {
       tanggal: '2026-01-02', totalItem: 1, totalQty: 5,

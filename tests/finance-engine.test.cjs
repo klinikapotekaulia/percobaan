@@ -10,6 +10,13 @@ assert.doesNotMatch(
 /this\.dataSaldoAwal\.forEach\(function\(sa\)\s*\{\s*if \(sa\.akunId === akunId\)/
 );
 assert.match(accountingSource, /openingDate && reportEndDate && openingDate <= reportEndDate/);
+const ledgerDetailSource = accountingSource.split('renderBukuBesarDetail: function() {')[1].split('exportBukuBesarExcel: function() {')[0];
+assert.match(ledgerDetailSource, /journalDate <= reportEndDate/);
+assert.match(ledgerDetailSource, /journalDate >= openingDate/);
+const dashboardSource = fs.readFileSync(require.resolve('../js/keuangan/dashboardKeuangan.js'), 'utf8');
+assert.match(dashboardSource, /var pBeliSemua = db\\.collection\\('pembelian'\\)\\.get\\(\\);/);
+assert.match(dashboardSource, /var pReturHutang = db\\.collection\\('retur'\\)\\.where\\('status', '==', 'dikonfirmasi'\\)\\.get\\(\\)/);
+assert.doesNotMatch(dashboardSource, /if \\(!openingBook\\)\\s*\\{/);
 const result = engine.calculate({
  opening:{cash:1000,qris:200,bank:5000,effectiveDate:'2027-01-01'},
  income:[

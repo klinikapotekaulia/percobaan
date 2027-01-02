@@ -1,0 +1,4880 @@
+[
+  {
+    "id": "0EEWPN24h99pj9qucicd",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: APOTEK NUSANTARA (Faktur TJ261100041)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 623740,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "nx85DEUFXc81KZa9OJq8",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287997,
+      "_nanoseconds": 262000000
+    }
+  },
+  {
+    "id": "0PhoERVw2fn0NjpSSH6l",
+    "tanggal": "2026-10-12",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Pembelian Cat, dll.",
+    "jumlah": 407000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1791798945,
+      "_nanoseconds": 272000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178511,
+      "_nanoseconds": 416000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "0QzZo9ucp3QdLnLTYzWf",
+    "tanggal": "2026-07-22",
+    "referenceId": "QAhml4tLWpFJDGO8a3Yu",
+    "status": "approved",
+    "inputOleh": "Admin Utama",
+    "kategori": "Hutang Usaha",
+    "keterangan": "Pelunasan Faktur: QAHML4TL",
+    "createdAt": {
+      "_seconds": 1784688216,
+      "_nanoseconds": 996000000
+    },
+    "jumlah": 584271
+  },
+  {
+    "id": "0xqs4CuSulWIoxyGwrQT",
+    "tanggal": "2026-07-31",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Pembayaran Aplikasi e-Clinic",
+    "jumlah": 444000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1785496844,
+      "_nanoseconds": 311000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1785505536,
+      "_nanoseconds": 575000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "16vpBE8wQYmJo5JPq9jF",
+    "tanggal": "2026-09-25",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian Klip Plastik",
+    "jumlah": 100000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1790328012,
+      "_nanoseconds": 310000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1790397077,
+      "_nanoseconds": 894000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "1Cl9SdUIVxhn9iKaC2nq",
+    "tanggal": "2026-11-30",
+    "keterangan": "Pelunasan Hutang: PT. MARGA NUSANTARA JAYA (Faktur 14A0284)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 22616,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "N8O9Pp53VB1UyWhS5Ouz",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1796025981,
+      "_nanoseconds": 215000000
+    }
+  },
+  {
+    "id": "1iWROAvpxq2Bz5BaOv95",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "jumlah": 10000,
+    "tanggal": "2026-07-29",
+    "inputOleh": "Andilla",
+    "keterangan": "PT ENSEVAL PUTERA MEGATRADING Tbk. (konsi)",
+    "createdAt": {
+      "_seconds": 1785312021,
+      "_nanoseconds": 392000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1785422128,
+      "_nanoseconds": 809000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "1icWILp1efWsXWy3NKy9",
+    "tanggal": "2026-11-07",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian Tempat Obat",
+    "jumlah": 140500,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1794056080,
+      "_nanoseconds": 883000000
+    },
+    "approvedBy": "Mia",
+    "approvedAt": {
+      "_seconds": 1794228532,
+      "_nanoseconds": 261000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "2WwxweOWApMJPlMDqMp8",
+    "tanggal": "2026-08-06",
+    "keterangan": "Pelunasan Hutang: PT  CARMELLA GUSTAVINDO (Faktur E260709769)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 363274,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "6dZNrsRNNxxZej62piiE",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786006805,
+      "_nanoseconds": 2000000
+    }
+  },
+  {
+    "id": "2fjQfNtUYb9r2uIKoO75",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - dr Rini (Periode 30 Okt 2026 s/d 30 Nov 2026)",
+    "jumlah": 624000,
+    "grossPayroll": 624000,
+    "totalPotongan": 0,
+    "netPay": 624000,
+    "tanggal": "2026-11-30",
+    "tanggalBayar": "2026-11-30",
+    "bulan": "2026-11",
+    "status": "approved",
+    "karyawanId": "UGpJ7HDIkwr4kDZUO3z8",
+    "payrollHistoryId": "qIf3Yhk6l5m8jq7APtQ4",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1796056361,
+      "_nanoseconds": 738000000
+    }
+  },
+  {
+    "id": "2hpizzatQuegbR2ipWds",
+    "tanggal": "2026-12-31",
+    "kategori": "Beban Operasional",
+    "akunDebit": "5-2300",
+    "keterangan": "PDAM",
+    "jumlah": 466000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1798706653,
+      "_nanoseconds": 661000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1798731227,
+      "_nanoseconds": 199000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "3054Ssm8FrJLIao7HOOv",
+    "tanggal": "2026-09-25",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Akomodasi",
+    "jumlah": 200000,
+    "status": "pending",
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1790326221,
+      "_nanoseconds": 998000000
+    }
+  },
+  {
+    "id": "3De2UEkTKb3zkSal9siV",
+    "tanggal": "2026-11-30",
+    "keterangan": "Pelunasan Hutang: PT. SAPTA SARI TAMA (Faktur 2612061046839)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 179600,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "2mIeXRiGDr2t4Jq1LjIF",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1796025976,
+      "_nanoseconds": 602000000
+    }
+  },
+  {
+    "id": "3H9RAl0NSKT5AhJuqFVB",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 26092003122934)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 2068960,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "rpgDleGr6lnobi4JBb02",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287964,
+      "_nanoseconds": 722000000
+    }
+  },
+  {
+    "id": "3WLJ4XweZfKSgDQ0wYid",
+    "inputOleh": "Apotek",
+    "keterangan": "Pembelian Alat-Alat Kebersihan",
+    "jumlah": 60000,
+    "kategori": "Harian",
+    "tanggal": "2026-07-20",
+    "createdAt": {
+      "_seconds": 1784535612,
+      "_nanoseconds": 626000000
+    },
+    "approvedBy": "Admin Utama",
+    "approvedAt": {
+      "_seconds": 1784687799,
+      "_nanoseconds": 274000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "3h9p18uQglAwYxmV2mRe",
+    "tanggal": "2026-11-25",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian Kertas Pulvis",
+    "jumlah": 107000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1795596620,
+      "_nanoseconds": 660000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1796025937,
+      "_nanoseconds": 424000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "3lDk8c1J7ZIolVZwFoM5",
+    "referenceId": "j6Tlu6QXMGV2pjtmwgnf",
+    "status": "approved",
+    "inputOleh": "Admin Utama",
+    "kategori": "Hutang Usaha",
+    "keterangan": "Pelunasan Faktur: J6TLU6QX",
+    "tanggal": "2026-07-22",
+    "createdAt": {
+      "_seconds": 1784688250,
+      "_nanoseconds": 261000000
+    },
+    "jumlah": 860493
+  },
+  {
+    "id": "3pJOMoChC5xHjx4JAv7H",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 26092003122934)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 2140150,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "T2xEkR4d4KGdIyOC4M7Y",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287957,
+      "_nanoseconds": 223000000
+    }
+  },
+  {
+    "id": "3zMVkTL0uAmsVykmq2PO",
+    "tanggal": "2026-10-12",
+    "kategori": "Peralatan Apotek & Furniture",
+    "akunDebit": "1-2200",
+    "keterangan": "Pembelian Sapu dan Lampu (Klinik)",
+    "jumlah": 125000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1791799044,
+      "_nanoseconds": 441000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178517,
+      "_nanoseconds": 745000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "4aKKYpYS9eR6Cv6MMp1y",
+    "tanggal": "2026-08-03",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Ongkos Pasang Listrik",
+    "jumlah": 100000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1785730129,
+      "_nanoseconds": 247000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1786006675,
+      "_nanoseconds": 190000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "5X5hsQWAh6xYjWsOl7vH",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Nadia Riska Septiani (Periode 1 Des 2026 s/d 31 Des 2026)",
+    "jumlah": 1149934.8106325,
+    "grossPayroll": 1149934.8106325,
+    "totalPotongan": 0,
+    "netPay": 1149934.8106325,
+    "tanggal": "2026-12-31",
+    "tanggalBayar": "2027-01-01",
+    "bulan": "2026-12",
+    "status": "approved",
+    "karyawanId": "ubvO0nDktqSWhEK3SLwV",
+    "payrollHistoryId": "B8Ce005BNdM3ssX0Aas1",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1798731178,
+      "_nanoseconds": 906000000
+    }
+  },
+  {
+    "id": "5eLL9V9yGbW4ePKB2MKr",
+    "kategori": "Peralatan Apotek & Furniture",
+    "keterangan": "Pembelian Suhu",
+    "akunDebit": "1-2200",
+    "tanggal": "2026-09-03",
+    "jumlah": 102000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1788417537,
+      "_nanoseconds": 64000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1788750972,
+      "_nanoseconds": 289000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "5gln4rJB4aBc5mkx4ePk",
+    "kategori": "gaji",
+    "keterangan": "Pembayaran Gaji Karyawan - Mia (Periode 1 Jul 2026 s/d 31 Jul 2026)",
+    "jumlah": 1843242.51125,
+    "tanggal": "2026-07-31",
+    "tanggalBayar": "2026-08-01",
+    "bulan": "2026-07",
+    "status": "approved",
+    "karyawanId": "YH8jTRBAEz7Q1PBdzpfc",
+    "payrollHistoryId": "axsDjXFsY6Ioq0lGpfYc",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1785526303,
+      "_nanoseconds": 447000000
+    }
+  },
+  {
+    "id": "6U9LxMbso1Ux7tCwG8ZK",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Mira (Periode 1 Des 2026 s/d 31 Des 2026)",
+    "jumlah": 316682.2106325,
+    "grossPayroll": 696682.2106325,
+    "totalPotongan": 380000,
+    "netPay": 316682.2106325,
+    "tanggal": "2026-12-31",
+    "tanggalBayar": "2027-01-01",
+    "bulan": "2026-12",
+    "status": "approved",
+    "karyawanId": "lniZkSz2Fe2RNqVpobF2",
+    "payrollHistoryId": "Dn9c3IBYfC9TVpPewEAF",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1798731178,
+      "_nanoseconds": 906000000
+    }
+  },
+  {
+    "id": "6WjwHuSZ1XGpfPafhbUk",
+    "tanggal": "2026-10-29",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian Kertas",
+    "jumlah": 50000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1793248798,
+      "_nanoseconds": 724000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1796054964,
+      "_nanoseconds": 744000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "6j5RUfd4NfjjqT64Xcdm",
+    "tanggal": "2026-11-16",
+    "kategori": "Peralatan Apotek & Furniture",
+    "akunDebit": "1-2200",
+    "keterangan": "Pembayaran Lemari/Rak Obat",
+    "jumlah": 600000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1794795942,
+      "_nanoseconds": 938000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1796025952,
+      "_nanoseconds": 655000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "7G2y5reFpoJSIm2Min7J",
+    "tanggal": "2026-09-29",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "HERBALAM (Teh Daun Jati Cina)",
+    "jumlah": 97000,
+    "status": "pending",
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1790676674,
+      "_nanoseconds": 527000000
+    }
+  },
+  {
+    "id": "7XfuxPFDVxHQtlYkQAC3",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: PT. PENTA VALENT TBK (Faktur 40-0208-26-0008979)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 30225,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "B8gxngAz3r0BHJ47dv5S",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287984,
+      "_nanoseconds": 947000000
+    }
+  },
+  {
+    "id": "7kDfjlJl6wMlipCSC6du",
+    "tanggal": "2026-10-19",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Right sign+Ms Tellme",
+    "jumlah": 92500,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1792388788,
+      "_nanoseconds": 520000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178542,
+      "_nanoseconds": 958000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "8ACojykQ7ucZL2dysXAH",
+    "tanggal": "2026-07-24",
+    "inputOleh": "Andilla",
+    "kategori": "Harian",
+    "keterangan": "Pembelian Masker Nebu Anak",
+    "jumlah": 131000,
+    "createdAt": {
+      "_seconds": 1784887154,
+      "_nanoseconds": 192000000
+    },
+    "approvedBy": "Mia",
+    "approvedAt": {
+      "_seconds": 1784887524,
+      "_nanoseconds": 626000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "8DCIAW8BkXInjFJ3oSXx",
+    "tanggal": "2026-09-24",
+    "kategori": "Peralatan Apotek & Furniture",
+    "akunDebit": "1-2200",
+    "keterangan": "Pembelian Tempat Obat",
+    "jumlah": 258000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1790231545,
+      "_nanoseconds": 852000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1790235324,
+      "_nanoseconds": 448000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "8IJXHgA5dmsCe7nTuyXU",
+    "tanggal": "2026-10-27",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Baterai",
+    "jumlah": 68000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1793067696,
+      "_nanoseconds": 874000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178557,
+      "_nanoseconds": 598000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "8U3WXvRCf8OgyWGKsxJc",
+    "tanggal": "2026-09-07",
+    "inputOleh": "Andilla",
+    "akunDebit": "1-2100",
+    "keterangan": "Pembelian Alat Pengukur Tinggi Badan",
+    "kategori": "Peralatan Medis",
+    "jumlah": 49000,
+    "createdAt": {
+      "_seconds": 1788770526,
+      "_nanoseconds": 435000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1789556162,
+      "_nanoseconds": 947000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "8qflzJsEDc8fjHiDZK6k",
+    "tanggal": "2026-11-12",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian Klip Plastik @8",
+    "jumlah": 100000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1794464620,
+      "_nanoseconds": 441000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1796025954,
+      "_nanoseconds": 41000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "9X8IcUBVfD4q7wOWpBDg",
+    "tanggal": "2026-08-21",
+    "kategori": "Beban Operasional",
+    "akunDebit": "5-2300",
+    "keterangan": "WIFI",
+    "jumlah": 339000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1787301757,
+      "_nanoseconds": 726000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1787369374,
+      "_nanoseconds": 554000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "9lVDbLv5uhVsfEqUIA8N",
+    "keterangan": "Pelunasan Faktur: THDAK4RK",
+    "inputOleh": "Mia",
+    "tanggal": "2026-09-04",
+    "kategori": "Hutang Usaha",
+    "status": "approved",
+    "referenceId": "thdAk4rknDO1Ykbn5URt",
+    "createdAt": {
+      "_seconds": 1788486893,
+      "_nanoseconds": 925000000
+    },
+    "jumlah": 60175
+  },
+  {
+    "id": "A0qtyTaRLv9i4VPJsJaq",
+    "tanggal": "2026-10-03",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Pembayaran Aplikasi E-Clinic",
+    "jumlah": 444000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1791021187,
+      "_nanoseconds": 432000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178453,
+      "_nanoseconds": 166000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "A2uDTvB8lq7Y1UGSJYLx",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Sri Mulyati (Periode 1 Sep 2026 s/d 30 Sep 2026)",
+    "jumlah": 697869.2887500001,
+    "grossPayroll": 1261669.28875,
+    "totalPotongan": 563800,
+    "netPay": 697869.2887500001,
+    "tanggal": "2026-09-30",
+    "tanggalBayar": "2026-10-01",
+    "bulan": "2026-09",
+    "status": "approved",
+    "karyawanId": "kZRctcMa45Jsq5Dj9VzV",
+    "payrollHistoryId": "lzp0Sib7FPFZCG7zoJ56",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1790819416,
+      "_nanoseconds": 877000000
+    }
+  },
+  {
+    "id": "AAvGsvN1TibOpTNWIbhz",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - dr Rini (Periode 29 Sep 2026 s/d 29 Okt 2026)",
+    "jumlah": 546000,
+    "grossPayroll": 546000,
+    "totalPotongan": 0,
+    "netPay": 546000,
+    "tanggal": "2026-10-29",
+    "tanggalBayar": "2026-10-29",
+    "bulan": "2026-10",
+    "status": "approved",
+    "karyawanId": "UGpJ7HDIkwr4kDZUO3z8",
+    "payrollHistoryId": "4jpPnw34XPHXq0trBMFP",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1793238871,
+      "_nanoseconds": 892000000
+    }
+  },
+  {
+    "id": "AR85koOlQfGYWbnf5hME",
+    "tanggal": "2026-08-06",
+    "keterangan": "Pelunasan Hutang: PT MARGA NUSANTARA JAYA (Faktur 02255-08961)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 52087,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "b6NOLbgdwHWQh2RfOyyb",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786006800,
+      "_nanoseconds": 973000000
+    }
+  },
+  {
+    "id": "AZurRezOz0qujTuqHLZr",
+    "tanggal": "2026-07-15",
+    "kategori": "Harian",
+    "keterangan": "PT. PITUTUR LUHUR (Habat Ali (Konsinyasi))",
+    "jumlah": 185000,
+    "inputOleh": "Apotek",
+    "createdAt": {
+      "_seconds": 1784109291,
+      "_nanoseconds": 482000000
+    },
+    "approvedBy": "Admin Utama",
+    "approvedAt": {
+      "_seconds": 1784688297,
+      "_nanoseconds": 712000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "AhUrWCPfPsjw3sc8TlxY",
+    "tanggal": "2026-10-27",
+    "kategori": "Beban Operasional",
+    "akunDebit": "5-2300",
+    "keterangan": "Sirlak",
+    "jumlah": 600000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1793067643,
+      "_nanoseconds": 254000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178553,
+      "_nanoseconds": 20000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "Ak2Au55jWFhkvazo9mW4",
+    "tanggal": "2026-10-30",
+    "keterangan": "Pelunasan Hutang: PT. Merapi Utama Pharma (Faktur 260201020217)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 439340,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "CUM6C20VE2ZckL9QhmKS",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1793353508,
+      "_nanoseconds": 699000000
+    }
+  },
+  {
+    "id": "B8YLY8G6kKFrdcnntfz0",
+    "jumlah": 455000,
+    "kategori": "Harian",
+    "inputOleh": "Apotek",
+    "tanggal": "2026-07-22",
+    "keterangan": "CV. GALANG ABINAYA (Habustrong konsinyasi)",
+    "createdAt": {
+      "_seconds": 1784710072,
+      "_nanoseconds": 403000000
+    },
+    "approvedBy": "Mia",
+    "approvedAt": {
+      "_seconds": 1784886976,
+      "_nanoseconds": 443000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "BEQYkWoK0X0bdy7pqeNk",
+    "kategori": "Beban Lain-lain",
+    "jumlah": 119000,
+    "akunDebit": "5-3000",
+    "tanggal": "2026-07-29",
+    "inputOleh": "Andilla",
+    "keterangan": "PT ENSEVAL PUTERA MEGATRADING Tbk. (konsi)",
+    "createdAt": {
+      "_seconds": 1785312004,
+      "_nanoseconds": 654000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1785422126,
+      "_nanoseconds": 248000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "BZAQMx0i8ea9mS0Hv628",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 2609203122934)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 360000,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "8jlnYMKjhBEXQasVCvb8",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287949,
+      "_nanoseconds": 106000000
+    }
+  },
+  {
+    "id": "BhEMCFSz6Gaoj5rp62ru",
+    "tanggal": "2026-12-11",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Madu Nusantara (Konsi)",
+    "jumlah": 33000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1796966065,
+      "_nanoseconds": 555000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1797158553,
+      "_nanoseconds": 451000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "BhGqAeyr59pjPSWOnt3I",
+    "tanggal": "2026-11-30",
+    "keterangan": "Pelunasan Hutang: PT. MARGA NUSANTARA JAYA (Faktur 14A0284)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 55647,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "YTohNQkgI8IWuIQPcfHC",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1796025990,
+      "_nanoseconds": 422000000
+    }
+  },
+  {
+    "id": "Bo98FU3eH8BYVTLfQu5S",
+    "tanggal": "2026-12-28",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian batu baterai",
+    "jumlah": 20000,
+    "inputOleh": "Nadia Riska Septiani",
+    "createdAt": {
+      "_seconds": 1798452289,
+      "_nanoseconds": 559000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1798548267,
+      "_nanoseconds": 339000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "Bynlpnq57MwkuygCKl8o",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Mira (Periode 1 Sep 2026 s/d 30 Sep 2026)",
+    "jumlah": 874349.2887500001,
+    "grossPayroll": 1374349.28875,
+    "totalPotongan": 500000,
+    "netPay": 874349.2887500001,
+    "tanggal": "2026-09-30",
+    "tanggalBayar": "2026-10-01",
+    "bulan": "2026-09",
+    "status": "approved",
+    "karyawanId": "lniZkSz2Fe2RNqVpobF2",
+    "payrollHistoryId": "R0b5UUdOOJlCFkOpbPkr",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1790819302,
+      "_nanoseconds": 463000000
+    }
+  },
+  {
+    "id": "C7FbwgHpfEqqBqMi6EhJ",
+    "tanggal": "2026-10-12",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Pembelian paku",
+    "jumlah": 17500,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1791799118,
+      "_nanoseconds": 481000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178520,
+      "_nanoseconds": 317000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "CFBFDJ7h8OFEcgY5feFg",
+    "tanggal": "2026-10-30",
+    "keterangan": "Pelunasan Hutang: PT. TRIYANTO SUKSES MANDIRI (Faktur FT426009605)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 100000,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "KcpKkZc1p1KRlWWuM04E",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1793353520,
+      "_nanoseconds": 704000000
+    }
+  },
+  {
+    "id": "CSUXg7JfS8D29jaocO4N",
+    "tanggal": "2026-07-11",
+    "kategori": "Harian",
+    "keterangan": "Pembelian Tempat Obat",
+    "jumlah": 251000,
+    "inputOleh": "Apotek",
+    "createdAt": {
+      "_seconds": 1783759191,
+      "_nanoseconds": 506000000
+    },
+    "approvedBy": "Admin Utama",
+    "approvedAt": {
+      "_seconds": 1783776030,
+      "_nanoseconds": 873000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "CSkguFhWtDjbNtRPxC7F",
+    "tanggal": "2026-07-13",
+    "kategori": "Harian",
+    "keterangan": "Pembelian Klip Plastik Obat",
+    "jumlah": 44000,
+    "inputOleh": "Apotek",
+    "createdAt": {
+      "_seconds": 1783909015,
+      "_nanoseconds": 196000000
+    },
+    "approvedBy": "Admin Utama",
+    "approvedAt": {
+      "_seconds": 1784686597,
+      "_nanoseconds": 84000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "CcJKf1s9V27TokXQ5INU",
+    "tanggal": "2026-08-03",
+    "kategori": "Beban Operasional",
+    "akunDebit": "5-2300",
+    "keterangan": "Pembayaran Sampah",
+    "jumlah": 100000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1785737839,
+      "_nanoseconds": 534000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1785809818,
+      "_nanoseconds": 722000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "Cky8ULCR4uqd7lLbXvzu",
+    "jumlah": 75000,
+    "akunDebit": "5-3000",
+    "inputOleh": "Andilla",
+    "keterangan": "Akomodasi",
+    "kategori": "Beban Lain-lain",
+    "tanggal": "2026-09-07",
+    "createdAt": {
+      "_seconds": 1788779375,
+      "_nanoseconds": 506000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1789556170,
+      "_nanoseconds": 828000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "CmmMVLDTqzVglv1OWJ1a",
+    "tanggal": "2026-08-14",
+    "keterangan": "Pelunasan Hutang: PT SAPTA SARI TAMA (Faktur 2612061029324)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 869132,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "6PGisVB9jwzuaqvC1jVv",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786671363,
+      "_nanoseconds": 375000000
+    }
+  },
+  {
+    "id": "CwrviS2e19zpLSIKcecx",
+    "tanggal": "2026-11-09",
+    "keterangan": "Pelunasan Hutang: MENSA BINASUKSES PT (Faktur CD261179969)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 582568,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "JbqwYuBna0EXUkrOLj9J",
+    "inputOleh": "Mia",
+    "role": "admin",
+    "createdAt": {
+      "_seconds": 1794228457,
+      "_nanoseconds": 30000000
+    }
+  },
+  {
+    "id": "D0qaJPVArDQWpNm144EF",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Nadia Riska Septiani (Periode 1 Nov 2026 s/d 30 Nov 2026)",
+    "jumlah": 1145595.8351925,
+    "grossPayroll": 1145595.8351925,
+    "totalPotongan": 0,
+    "netPay": 1145595.8351925,
+    "tanggal": "2026-11-30",
+    "tanggalBayar": "2026-11-30",
+    "bulan": "2026-11",
+    "status": "approved",
+    "karyawanId": "ubvO0nDktqSWhEK3SLwV",
+    "payrollHistoryId": "MqPJ1PNqgfTCi45SNFC8",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1796056361,
+      "_nanoseconds": 738000000
+    }
+  },
+  {
+    "id": "D8b4sP3aYthBt5cnfAKu",
+    "tanggal": "2026-09-22",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembuatan dan Pembelian Kertas Resep Dokter",
+    "jumlah": 150000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1790070122,
+      "_nanoseconds": 86000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1790235317,
+      "_nanoseconds": 518000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "DLUvCwlzDCQ3ob2fUNUu",
+    "tanggal": "2026-10-30",
+    "keterangan": "Pelunasan Hutang: UD. DUTA AIR MENTARI (Faktur FT326001777)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 209079,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "vzgXJH5DHuBKLbIVwRkE",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1793342493,
+      "_nanoseconds": 772000000
+    }
+  },
+  {
+    "id": "Dgin2QvpTmapPvhQhBvF",
+    "tanggal": "2026-08-19",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "CV. GALANG ABINAYA (V-Socha)",
+    "jumlah": 137500,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1787128693,
+      "_nanoseconds": 440000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1787133645,
+      "_nanoseconds": 216000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "E01Qwyc7lITsU65IEo9q",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "inputOleh": "Deplover",
+    "referenceId": "0s9uNkwKhypWhuUKnF7b",
+    "tanggal": "2026-08-31",
+    "keterangan": "Pelunasan Hutang: PT BINA SAN PRIMA (Faktur FKCRB/202607/04646)",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "role": "keuangan",
+    "status": "approved",
+    "jumlah": 50838,
+    "createdAt": {
+      "_seconds": 1788177792,
+      "_nanoseconds": 106000000
+    }
+  },
+  {
+    "id": "EBkYwgdeavIuJT86ZhVD",
+    "tanggal": "2026-11-03",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Pembayaran Aplikasi E-Clinic",
+    "jumlah": 444000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1793708035,
+      "_nanoseconds": 691000000
+    },
+    "approvedBy": "Mia",
+    "approvedAt": {
+      "_seconds": 1794228541,
+      "_nanoseconds": 394000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "EjCNCQGK8Glc8Ow4q3cC",
+    "tanggal": "2026-07-22",
+    "referenceId": "Vd35QESI6nuxlJyhmmCz",
+    "status": "approved",
+    "inputOleh": "Admin Utama",
+    "kategori": "Hutang Usaha",
+    "keterangan": "Pelunasan Faktur: VD35QESI",
+    "createdAt": {
+      "_seconds": 1784688202,
+      "_nanoseconds": 574000000
+    },
+    "jumlah": 587160
+  },
+  {
+    "id": "F1G5GUZvWXCXNM0FZxMY",
+    "tanggal": "2026-07-30",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian Klip Plastik Obat (4 pcs @9.000)",
+    "jumlah": 36000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1785409172,
+      "_nanoseconds": 536000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1785422132,
+      "_nanoseconds": 815000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "FT1a8uvSOeMBkuhj8Sti",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - dr Rini (Periode 1 Des 2026 s/d 31 Des 2026)",
+    "jumlah": 936000,
+    "grossPayroll": 936000,
+    "totalPotongan": 0,
+    "netPay": 936000,
+    "tanggal": "2026-12-31",
+    "tanggalBayar": "2027-01-01",
+    "bulan": "2026-12",
+    "status": "approved",
+    "karyawanId": "UGpJ7HDIkwr4kDZUO3z8",
+    "payrollHistoryId": "zARLOTF6FJT15RkQnLOd",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1798731178,
+      "_nanoseconds": 906000000
+    }
+  },
+  {
+    "id": "FrUXFMBAszx0yOSEGsF7",
+    "tanggal": "2026-07-07",
+    "kategori": "Harian",
+    "keterangan": "Yakult",
+    "jumlah": 31500,
+    "inputOleh": "Apotek",
+    "createdAt": {
+      "_seconds": 1783419853,
+      "_nanoseconds": 987000000
+    },
+    "approvedBy": "Keuangan PSA",
+    "approvedAt": {
+      "_seconds": 1783428018,
+      "_nanoseconds": 466000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "Fsj6xVC7vPKD5xE9MzuF",
+    "tanggal": "2026-08-12",
+    "keterangan": "Pelunasan Hutang: UD. DUTA AIR MENTARI (Faktur FT426001706)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 233874,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "GGg5jzHPeC3NQMdIdSSM",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786469217,
+      "_nanoseconds": 439000000
+    }
+  },
+  {
+    "id": "GnT0qpsIrNgu2MTfFnbC",
+    "tanggal": "2026-08-04",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "CV ANUGERAH SUKSES MANDIRI DISTRIBUSI (Dahlia)",
+    "jumlah": 29000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1785841511,
+      "_nanoseconds": 584000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1786006651,
+      "_nanoseconds": 211000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "GzL0E354lxrAjve3HxCT",
+    "tanggal": "2026-10-05",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Gaji Tia",
+    "jumlah": 200000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1791189563,
+      "_nanoseconds": 151000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178462,
+      "_nanoseconds": 882000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "HLGmUz2RrNpcfXSCuS0d",
+    "tanggal": "2026-10-01",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian amplop",
+    "jumlah": 16000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1790844205,
+      "_nanoseconds": 216000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1792840587,
+      "_nanoseconds": 715000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "HQkm7q4450KUZGV9Ydm1",
+    "tanggal": "2026-12-23",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian batu baterai",
+    "jumlah": 10000,
+    "inputOleh": "Nadia Riska Septiani",
+    "createdAt": {
+      "_seconds": 1798018171,
+      "_nanoseconds": 328000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1798287885,
+      "_nanoseconds": 860000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "Hse5DLgQk7K3YBRkNNI0",
+    "tanggal": "2026-09-19",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian ATK (Double Tape)",
+    "jumlah": 20000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1789815238,
+      "_nanoseconds": 547000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1790235306,
+      "_nanoseconds": 733000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "IW08zodPzXPnEPLkzZDy",
+    "tanggal": "2026-10-12",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Pembelian pasir, dll.",
+    "jumlah": 330000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1791798964,
+      "_nanoseconds": 301000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178514,
+      "_nanoseconds": 968000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "IveusnrDNsglyELhsIRI",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 26091603004348)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 2384700,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "2xakvyu1wdJRXx7ZONV3",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287944,
+      "_nanoseconds": 793000000
+    }
+  },
+  {
+    "id": "JCee8SnBSFZIlgtZXv4X",
+    "tanggal": "2026-07-11",
+    "kategori": "Harian",
+    "keterangan": "Pembelian Tempat Obat",
+    "jumlah": 237000,
+    "inputOleh": "Apotek",
+    "createdAt": {
+      "_seconds": 1783763248,
+      "_nanoseconds": 68000000
+    },
+    "approvedBy": "Admin Utama",
+    "approvedAt": {
+      "_seconds": 1783776028,
+      "_nanoseconds": 418000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "JOSgTCW8s9RhDPx7OUG9",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Sri Mulyati (Periode 16 Okt 2026 s/d 31 Okt 2026)",
+    "jumlah": 454799.78044,
+    "grossPayroll": 454799.78044,
+    "totalPotongan": 0,
+    "netPay": 454799.78044,
+    "tanggal": "2026-10-31",
+    "tanggalBayar": "2026-11-03",
+    "bulan": "2026-10",
+    "status": "approved",
+    "karyawanId": "kZRctcMa45Jsq5Dj9VzV",
+    "payrollHistoryId": "pTHFEgXPKILFHanUyGsc",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1793796728,
+      "_nanoseconds": 567000000
+    }
+  },
+  {
+    "id": "JT1Bi84A1MenQLivjRcm",
+    "tanggal": "2026-07-06",
+    "kategori": "Bulanan",
+    "keterangan": "Sampah",
+    "jumlah": 100000,
+    "inputOleh": "Keuangan PSA",
+    "createdAt": {
+      "_seconds": 1783324720,
+      "_nanoseconds": 657000000
+    },
+    "approvedBy": "Keuangan PSA",
+    "approvedAt": {
+      "_seconds": 1783324722,
+      "_nanoseconds": 705000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "JWc9fhVNK7eYKmOATOY4",
+    "tanggal": "2026-11-30",
+    "keterangan": "Pelunasan Hutang: PT. SAPTA SARI TAMA (Faktur 2612061048153)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 244785,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "ojEDyPYqAykT0vcX3kdX",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1796025984,
+      "_nanoseconds": 813000000
+    }
+  },
+  {
+    "id": "JtaqPTqsiMuc73Ki0seZ",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Sri Mulyati (Periode 1 Nov 2026 s/d 30 Nov 2026)",
+    "jumlah": 843714.8851925,
+    "grossPayroll": 843714.8851925,
+    "totalPotongan": 0,
+    "netPay": 843714.8851925,
+    "tanggal": "2026-11-30",
+    "tanggalBayar": "2026-11-30",
+    "bulan": "2026-11",
+    "status": "approved",
+    "karyawanId": "kZRctcMa45Jsq5Dj9VzV",
+    "payrollHistoryId": "EW91k83THnCaFTeqSuI6",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1796056361,
+      "_nanoseconds": 738000000
+    }
+  },
+  {
+    "id": "KCwVSZjmCE9hS9rqlqbp",
+    "tanggal": "2026-08-03",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Penarikan Es Krim",
+    "jumlah": 50000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1785730160,
+      "_nanoseconds": 203000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1786006670,
+      "_nanoseconds": 840000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "KDKnLCgJOHNUldvYTcvS",
+    "tanggal": "2026-09-04",
+    "akunDebit": "1-1500",
+    "kategori": "Perlengkapan & ATK",
+    "jumlah": 200000,
+    "keterangan": "Pembelian Tempat Obat",
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1788490046,
+      "_nanoseconds": 606000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1788750975,
+      "_nanoseconds": 885000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "KKHcSM2dNpPCWkXmLJpQ",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Andilla (Periode 1 Sep 2026 s/d 30 Sep 2026)",
+    "jumlah": 1809365.28875,
+    "grossPayroll": 1809365.28875,
+    "totalPotongan": 0,
+    "netPay": 1809365.28875,
+    "tanggal": "2026-09-30",
+    "tanggalBayar": "2026-10-01",
+    "bulan": "2026-09",
+    "status": "approved",
+    "karyawanId": "CIASIv4wtoKh5RBQYkYU",
+    "payrollHistoryId": "WghaxD4UdGLLGUPyaKfV",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1790819474,
+      "_nanoseconds": 657000000
+    }
+  },
+  {
+    "id": "KuMd9kdJdIzTSPMNnk90",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Andilla (Periode 1 Des 2026 s/d 31 Des 2026)",
+    "jumlah": 1591490.2106325,
+    "grossPayroll": 1591490.2106325,
+    "totalPotongan": 0,
+    "netPay": 1591490.2106325,
+    "tanggal": "2026-12-31",
+    "tanggalBayar": "2027-01-01",
+    "bulan": "2026-12",
+    "status": "approved",
+    "karyawanId": "CIASIv4wtoKh5RBQYkYU",
+    "payrollHistoryId": "8G2kXDgRaxYZNLrdKx2R",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1798731178,
+      "_nanoseconds": 906000000
+    }
+  },
+  {
+    "id": "KwHV4p0CVygwQHtlq35H",
+    "tanggal": "2026-12-03",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Pembayaran Aplikasi E-Clinic",
+    "jumlah": 444000,
+    "inputOleh": "Nadia Riska Septiani",
+    "createdAt": {
+      "_seconds": 1796288644,
+      "_nanoseconds": 67000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1797158543,
+      "_nanoseconds": 421000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "LYIjGsffCeNqnmfeypyS",
+    "tanggal": "2026-10-30",
+    "keterangan": "Pelunasan Hutang: PT. Triyanto Sukses Mandiri (Faktur FT426009027)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 117006,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "6L1OVmNUJU6Gsujxgvnn",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1793353505,
+      "_nanoseconds": 813000000
+    }
+  },
+  {
+    "id": "LvD1aC5tNmDoMvtCHwtz",
+    "tanggal": "2026-10-30",
+    "keterangan": "Pelunasan Hutang: PT. MERAPI UTAMA PHARMA (Faktur 260201019083)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 453050,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "27cuU3aS0UikGC99lCY5",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1793353497,
+      "_nanoseconds": 773000000
+    }
+  },
+  {
+    "id": "M23OUHNQn3bwtEIoYKBi",
+    "tanggal": "2026-08-10",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Ongkos Pasang Listrik",
+    "jumlah": 200000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1786356675,
+      "_nanoseconds": 561000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1786775108,
+      "_nanoseconds": 40000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "M4Brgz8P9m8VVby6ua2V",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: PT. PENTA VALENT TBK (Faktur 40-0208-26-0008980)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 132864,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "UFYKjwBzM3IioCsOlzUB",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287988,
+      "_nanoseconds": 267000000
+    }
+  },
+  {
+    "id": "M9GvRVTzEeMIH6TEo0rY",
+    "tanggal": "2026-08-06",
+    "keterangan": "Pelunasan Hutang: PT MARGA NUSANTARA JAYA (Faktur 02253-08961)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 164175,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "neMSxLW8J4cO0rgzqxc4",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786006790,
+      "_nanoseconds": 338000000
+    }
+  },
+  {
+    "id": "ML5PKxEZ8YGT3Fg86hdf",
+    "tanggal": "2026-07-22",
+    "referenceId": "msjXo6HXeWXXg4WEnxKF",
+    "status": "approved",
+    "inputOleh": "Admin Utama",
+    "kategori": "Hutang Usaha",
+    "keterangan": "Pelunasan Faktur: MSJXO6HX",
+    "createdAt": {
+      "_seconds": 1784688195,
+      "_nanoseconds": 606000000
+    },
+    "jumlah": 256709
+  },
+  {
+    "id": "MZaE1QcY5ERcfV2oL5b6",
+    "jumlah": 75000,
+    "inputOleh": "Andilla",
+    "akunDebit": "1-1500",
+    "tanggal": "2026-09-07",
+    "kategori": "Perlengkapan & ATK",
+    "keterangan": "Pembelian Mouse",
+    "createdAt": {
+      "_seconds": 1788779366,
+      "_nanoseconds": 65000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1789556168,
+      "_nanoseconds": 49000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "MjwlqkMEpLtuwUYZ480b",
+    "tanggal": "2026-10-30",
+    "keterangan": "Pelunasan Hutang: PT. APL (Faktur 8222152790)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 49071,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "sit7h5o312cid8UuJatJ",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1793353503,
+      "_nanoseconds": 287000000
+    }
+  },
+  {
+    "id": "MmXK4wfXn2nrNz9cygUJ",
+    "tanggal": "2026-07-14",
+    "kategori": "Harian",
+    "keterangan": "Pembelian Tempat Obat",
+    "jumlah": 250000,
+    "inputOleh": "Apotek",
+    "createdAt": {
+      "_seconds": 1784022285,
+      "_nanoseconds": 686000000
+    },
+    "approvedBy": "Admin Utama",
+    "approvedAt": {
+      "_seconds": 1784687825,
+      "_nanoseconds": 364000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "MzsUGbXXGqEN4dOFgKKR",
+    "tanggal": "2026-08-11",
+    "kategori": "Beban Operasional",
+    "akunDebit": "5-2300",
+    "keterangan": "Sewa Bangunan",
+    "jumlah": 2000000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1786444086,
+      "_nanoseconds": 874000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1786469251,
+      "_nanoseconds": 696000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "N0boAIqcpfn2ud2xejUb",
+    "status": "approved",
+    "inputOleh": "Admin Utama",
+    "tanggal": "2026-07-21",
+    "keterangan": "Pelunasan Faktur: CRTR11XH",
+    "referenceId": "CrTR11xhkmDcYNgtEOPL",
+    "kategori": "Hutang Usaha",
+    "createdAt": {
+      "_seconds": 1784615546,
+      "_nanoseconds": 890000000
+    },
+    "jumlah": 71200
+  },
+  {
+    "id": "N6GDHdSkcM41aGWLmuPk",
+    "status": "approved",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "jumlah": 149401,
+    "tipeArusKas": "pelunasan_hutang",
+    "keterangan": "Pelunasan Hutang: PT. TRIYANTO SUKSES MANDIRI (Faktur FT42006312)",
+    "kategori": "Hutang Usaha",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "tanggal": "2026-08-31",
+    "referenceId": "OeG3zAbXAHs5xueqTc4D",
+    "createdAt": {
+      "_seconds": 1788177763,
+      "_nanoseconds": 973000000
+    }
+  },
+  {
+    "id": "NbwKqRd88cvMdmxLAmkd",
+    "referenceId": "PbfDyuoOpHQ1MW0zx72S",
+    "status": "approved",
+    "inputOleh": "Admin Utama",
+    "kategori": "Hutang Usaha",
+    "keterangan": "Pelunasan Faktur: PBFDYUOO",
+    "tanggal": "2026-07-22",
+    "createdAt": {
+      "_seconds": 1784688225,
+      "_nanoseconds": 192000000
+    },
+    "jumlah": 344819
+  },
+  {
+    "id": "Ncvvc4EdySKpKmR80GlM",
+    "kategori": "gaji",
+    "keterangan": "Pembayaran Gaji Karyawan - Mira (Periode 1 Jul 2026 s/d 31 Jul 2026)",
+    "jumlah": 876346.77675,
+    "tanggal": "2026-07-31",
+    "tanggalBayar": "2026-08-01",
+    "bulan": "2026-07",
+    "status": "approved",
+    "karyawanId": "lniZkSz2Fe2RNqVpobF2",
+    "payrollHistoryId": "DdJ3VFBnqWMLyUsKBtso",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1785526343,
+      "_nanoseconds": 87000000
+    }
+  },
+  {
+    "id": "NdrYBc1DQp4x2CgOFmda",
+    "referenceId": "T6TMA0lu83bWLbmDgJEo",
+    "status": "approved",
+    "tipeArusKas": "pelunasan_hutang",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "jumlah": 649295,
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "tanggal": "2026-08-31",
+    "keterangan": "Pelunasan Hutang: PT BINA SAN PRIMA (Faktur FKCRB/202607/04682)",
+    "kategori": "Hutang Usaha",
+    "createdAt": {
+      "_seconds": 1788177773,
+      "_nanoseconds": 815000000
+    }
+  },
+  {
+    "id": "O9wbzsHMHYQ8sC4AzWJa",
+    "tanggal": "2026-07-09",
+    "kategori": "Harian",
+    "keterangan": "PT ENSEVAL PUTERA MEGATRADING Tbk.  (-retur)",
+    "jumlah": 46000,
+    "inputOleh": "Apotek",
+    "createdAt": {
+      "_seconds": 1783639778,
+      "_nanoseconds": 378000000
+    },
+    "approvedBy": "Admin Utama",
+    "approvedAt": {
+      "_seconds": 1783776033,
+      "_nanoseconds": 5000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "OHb06EwPYL71JjaoE2hV",
+    "tanggal": "2026-09-23",
+    "kategori": "Peralatan Apotek & Furniture",
+    "akunDebit": "1-2200",
+    "keterangan": "Binder (2) @18",
+    "jumlah": 36000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1790160986,
+      "_nanoseconds": 592000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1790235319,
+      "_nanoseconds": 538000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "ObX2bhFFeCSQIwEslvwJ",
+    "tanggal": "2026-08-06",
+    "keterangan": "Pelunasan Hutang: PT  CARMELLA GUSTAVINDO (Faktur E260709187)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 351579,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "AJhBEPlJPQgSD7TyfXvh",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786006859,
+      "_nanoseconds": 686000000
+    }
+  },
+  {
+    "id": "Oc7MvPW4M3JuGHtJT42A",
+    "tanggal": "2026-10-31",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Akomodasi",
+    "jumlah": 220000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1793437644,
+      "_nanoseconds": 36000000
+    },
+    "approvedBy": "Mia",
+    "approvedAt": {
+      "_seconds": 1794228548,
+      "_nanoseconds": 657000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "PAeP1lBskyqi2wsoepSK",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - dr Ani Masrifah (Periode 1 Des 2026 s/d 31 Des 2026)",
+    "jumlah": 3043010,
+    "grossPayroll": 3043010,
+    "totalPotongan": 0,
+    "netPay": 3043010,
+    "tanggal": "2026-12-31",
+    "tanggalBayar": "2027-01-01",
+    "bulan": "2026-12",
+    "status": "approved",
+    "karyawanId": "oK7sKrjeqRD7mm28mFpM",
+    "payrollHistoryId": "yfMjdHHpMjMEoIBd7AoL",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1798731178,
+      "_nanoseconds": 906000000
+    }
+  },
+  {
+    "id": "PFYaKprDUDpZeg0BcU7t",
+    "kategori": "gaji",
+    "keterangan": "Pembayaran Gaji Karyawan - dr Rini (Periode 2 Agu 2026 s/d 19 Agu 2026)",
+    "jumlah": 182000,
+    "tanggal": "2026-08-19",
+    "tanggalBayar": "2026-08-19",
+    "bulan": "2026-08",
+    "status": "approved",
+    "karyawanId": "UGpJ7HDIkwr4kDZUO3z8",
+    "payrollHistoryId": "0oOrw89eNGK3xcpmXTq2",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1787133617,
+      "_nanoseconds": 3000000
+    }
+  },
+  {
+    "id": "PFhyEI7xXKRyzF5f5rwm",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 2609203122934)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 1769000,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "aEPEcwH8ry7bQNE4RAfq",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287959,
+      "_nanoseconds": 72000000
+    }
+  },
+  {
+    "id": "PZYvuK8fLJ24StyWxiAf",
+    "tanggal": "2026-08-31",
+    "tipeArusKas": "gaji_payroll",
+    "status": "approved",
+    "jumlah": 804052.16875,
+    "diprosesOleh": "Deplover",
+    "karyawanId": "lniZkSz2Fe2RNqVpobF2",
+    "payrollHistoryId": "vLktQO93IRQMqZ5NPpF2",
+    "bulan": "2026-08",
+    "keterangan": "Pembayaran Gaji Karyawan - Mira (Periode 1 Agu 2026 s/d 31 Agu 2026)",
+    "kategori": "gaji",
+    "tanggalBayar": "2026-09-01",
+    "createdAt": {
+      "_seconds": 1788697742,
+      "_nanoseconds": 226000000
+    }
+  },
+  {
+    "id": "Pnm1qf0IOpTqNQ6JxO4R",
+    "tanggal": "2026-11-09",
+    "keterangan": "Pelunasan Hutang: PT. WINGS (Faktur 198271380)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 99820,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "5cjoWyoXvI0M9VyMKajl",
+    "inputOleh": "Mia",
+    "role": "admin",
+    "createdAt": {
+      "_seconds": 1794228453,
+      "_nanoseconds": 971000000
+    }
+  },
+  {
+    "id": "Px1khWs1Hr3DUQ69GQxJ",
+    "tanggal": "2026-12-12",
+    "kategori": "Beban Operasional",
+    "akunDebit": "5-2300",
+    "keterangan": "Pembelian ATK",
+    "jumlah": 35000,
+    "inputOleh": "Nadia Riska Septiani",
+    "createdAt": {
+      "_seconds": 1797069033,
+      "_nanoseconds": 600000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1797158559,
+      "_nanoseconds": 839000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "QHWWcnVY6SKQDmeS5ngG",
+    "tipeArusKas": "gaji_payroll",
+    "diprosesOleh": "Deplover",
+    "tanggal": "2026-08-31",
+    "bulan": "2026-08",
+    "kategori": "gaji",
+    "keterangan": "Pembayaran Gaji Karyawan - Sri Mulyati (Periode 1 Agu 2026 s/d 31 Agu 2026)",
+    "status": "approved",
+    "jumlah": 552052.16875,
+    "tanggalBayar": "2026-09-01",
+    "payrollHistoryId": "jFopqofduDb71SFNVpOp",
+    "karyawanId": "kZRctcMa45Jsq5Dj9VzV",
+    "createdAt": {
+      "_seconds": 1788697712,
+      "_nanoseconds": 676000000
+    }
+  },
+  {
+    "id": "QSh0SPnqL5lsc0B0P3ql",
+    "tanggal": "2026-08-11",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Gaji Tia",
+    "jumlah": 200000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1786416425,
+      "_nanoseconds": 797000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1786469261,
+      "_nanoseconds": 847000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "QXcC5QXTB1txJoMsMe5X",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - dr Rini (Periode 1 Sep 2026 s/d 28 Sep 2026)",
+    "jumlah": 962000,
+    "tanggal": "2026-09-28",
+    "tanggalBayar": "2026-09-28",
+    "bulan": "2026-09",
+    "status": "approved",
+    "karyawanId": "UGpJ7HDIkwr4kDZUO3z8",
+    "payrollHistoryId": "cdPNG5IGK2ZhW0uGKKBD",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1790594494,
+      "_nanoseconds": 379000000
+    }
+  },
+  {
+    "id": "QtAnKZTFF8KYE5wx4HcV",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - dr. Sindy (Periode 16 Agu 2026 s/d 31 Des 2026)",
+    "jumlah": 104000,
+    "grossPayroll": 104000,
+    "totalPotongan": 0,
+    "netPay": 104000,
+    "tanggal": "2026-12-31",
+    "tanggalBayar": "2026-12-31",
+    "bulan": "2026-12",
+    "status": "approved",
+    "karyawanId": "poHABa1f28plvid4ojxM",
+    "payrollHistoryId": "hqClqoAgq4A8mJsXK4ta",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1798694162,
+      "_nanoseconds": 256000000
+    }
+  },
+  {
+    "id": "RA7b6y5vIyPU27JlIt30",
+    "tanggal": "2026-08-13",
+    "kategori": "Peralatan Apotek & Furniture",
+    "akunDebit": "1-2200",
+    "keterangan": "Pembelian Termometer (2)",
+    "jumlah": 85500,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1786595477,
+      "_nanoseconds": 793000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1786775099,
+      "_nanoseconds": 234000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "RRGnpXUFc4X8nMeSV06Z",
+    "tanggal": "2026-08-06",
+    "keterangan": "Pelunasan Hutang: PT CARMELLA GUSTAVINDO (Faktur A260701514)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 1188313,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "67xmZkLZZbo3jROoNJm3",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1785980205,
+      "_nanoseconds": 785000000
+    }
+  },
+  {
+    "id": "RbwT9flqcb6507mhh1vL",
+    "tanggal": "2026-08-27",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Konsinyasi Test Pack",
+    "jumlah": 170000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1787828793,
+      "_nanoseconds": 954000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1788177458,
+      "_nanoseconds": 684000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "RiOiyCPJy24Kqu3iyHdB",
+    "tanggal": "2026-08-03",
+    "keterangan": "Pelunasan Hutang: PT MENSA BINASUKSES (Faktur CD260763764)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 1826394,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "2m1dhi55qZboMUElr7Nf",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1785775979,
+      "_nanoseconds": 309000000
+    }
+  },
+  {
+    "id": "RleznFJeCncfUj7DvzeH",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 2609203122934)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 1844512,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "CPIC3wDbkZKlP1ptuaCX",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287951,
+      "_nanoseconds": 241000000
+    }
+  },
+  {
+    "id": "Ru5D3BgxvBJOFl6uDdcR",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 26092003122934)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 1388520,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "Nx7uAp93CGpaakUOhQoZ",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287955,
+      "_nanoseconds": 378000000
+    }
+  },
+  {
+    "id": "S1LcXi2fKGYnoZ4tmD8o",
+    "kategori": "gaji",
+    "karyawanId": "YH8jTRBAEz7Q1PBdzpfc",
+    "diprosesOleh": "Deplover",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Mia (Periode 1 Agu 2026 s/d 31 Agu 2026)",
+    "status": "approved",
+    "jumlah": 1751702.78125,
+    "tanggalBayar": "2026-09-01",
+    "payrollHistoryId": "ktVp2hM60iMR1geWMw1t",
+    "tanggal": "2026-08-31",
+    "bulan": "2026-08",
+    "createdAt": {
+      "_seconds": 1788697620,
+      "_nanoseconds": 970000000
+    }
+  },
+  {
+    "id": "SCSjr8RlzdvXA6fNYvV1",
+    "tanggal": "2026-09-02",
+    "inputOleh": "Andilla",
+    "keterangan": "Sampah",
+    "akunDebit": "5-2300",
+    "jumlah": 100000,
+    "kategori": "Beban Operasional",
+    "createdAt": {
+      "_seconds": 1788304985,
+      "_nanoseconds": 355000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1788750961,
+      "_nanoseconds": 290000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "SKuF29CYKmF7gT61yFXj",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Mira (Periode 1 Nov 2026 s/d 30 Nov 2026)",
+    "jumlah": 713394.8851925,
+    "grossPayroll": 713394.8851925,
+    "totalPotongan": 0,
+    "netPay": 713394.8851925,
+    "tanggal": "2026-11-30",
+    "tanggalBayar": "2026-11-30",
+    "bulan": "2026-11",
+    "status": "approved",
+    "karyawanId": "lniZkSz2Fe2RNqVpobF2",
+    "payrollHistoryId": "4a26M2AOik4JsauWDkyE",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1796056361,
+      "_nanoseconds": 738000000
+    }
+  },
+  {
+    "id": "SPmp4ZyxfEQlGFx3CIh9",
+    "jumlah": 76590,
+    "role": "keuangan",
+    "keterangan": "Pelunasan Hutang: PT BINA SAN PRIMA (Faktur FKCRB/202607/04653)",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "status": "approved",
+    "kategori": "Hutang Usaha",
+    "inputOleh": "Deplover",
+    "tipeArusKas": "pelunasan_hutang",
+    "tanggal": "2026-08-31",
+    "referenceId": "BjLWVj2Y0cgaZjP4Pcuq",
+    "createdAt": {
+      "_seconds": 1788177789,
+      "_nanoseconds": 848000000
+    }
+  },
+  {
+    "id": "SU0EhxS85qkYIpFxVuCQ",
+    "tanggal": "2026-10-15",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Pembelian Pipa, dll.",
+    "jumlah": 988000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1792059014,
+      "_nanoseconds": 539000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178535,
+      "_nanoseconds": 814000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "Sbftpk0m9qsdrUAStrQE",
+    "tanggal": "2026-09-09",
+    "akunDebit": "1-2200",
+    "jumlah": 163000,
+    "keterangan": "Pembelian Kipas Angin",
+    "inputOleh": "Andilla",
+    "kategori": "Peralatan Apotek & Furniture",
+    "createdAt": {
+      "_seconds": 1788949656,
+      "_nanoseconds": 908000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1789556181,
+      "_nanoseconds": 148000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "T4Wke6SWZakAgSWJ2a5z",
+    "tanggal": "2026-08-13",
+    "kategori": "Beban Operasional",
+    "akunDebit": "5-2300",
+    "keterangan": "Pembayaran Listrik",
+    "jumlah": 201500,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1786578061,
+      "_nanoseconds": 777000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1786775096,
+      "_nanoseconds": 851000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "TBJNCX9ekrswpeUMRkJL",
+    "tanggal": "2026-10-27",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Fee. P",
+    "jumlah": 40000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1793098172,
+      "_nanoseconds": 731000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178566,
+      "_nanoseconds": 853000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "TGNSe9EZM6779jSZVEvF",
+    "tanggal": "2026-07-06",
+    "kategori": "Harian",
+    "keterangan": "Pembayaran Stick Cholesterol (Hilda)",
+    "jumlah": 165000,
+    "inputOleh": "Apotek",
+    "createdAt": {
+      "_seconds": 1783310962,
+      "_nanoseconds": 572000000
+    },
+    "status": "rejected"
+  },
+  {
+    "id": "TSTH9I20mTCG8Cq3oQvG",
+    "tanggal": "2026-12-16",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Maintenance Aplikasi",
+    "jumlah": 500000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1797417170,
+      "_nanoseconds": 153000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1798287881,
+      "_nanoseconds": 438000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "TWOrgx8qI21X3zVir4pT",
+    "tanggal": "2026-10-01",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "ATK",
+    "jumlah": 50000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1790844240,
+      "_nanoseconds": 896000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178422,
+      "_nanoseconds": 8000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "TdIdKYhH9nAoHh9dJCMY",
+    "tanggal": "2026-07-31",
+    "kategori": "Peralatan Apotek & Furniture",
+    "akunDebit": "1-2200",
+    "keterangan": "Surya Elektronik",
+    "jumlah": 220000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1785496888,
+      "_nanoseconds": 764000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1785505542,
+      "_nanoseconds": 483000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "U3bseUkyvQhxkuE5NT6B",
+    "tanggal": "2026-10-13",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Plastik",
+    "jumlah": 119000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1791884070,
+      "_nanoseconds": 778000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178530,
+      "_nanoseconds": 658000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "UWjc5nRqeWQKpQ7MWeYR",
+    "inputOleh": "Admin Utama",
+    "kategori": "Hutang Usaha",
+    "keterangan": "Pelunasan Faktur: DAUMVFNX",
+    "status": "approved",
+    "referenceId": "DAUmVFNx0eBtysUMT34D",
+    "tanggal": "2026-07-22",
+    "createdAt": {
+      "_seconds": 1784688231,
+      "_nanoseconds": 996000000
+    },
+    "jumlah": 380444
+  },
+  {
+    "id": "VE2k2upEdG7j7qGYj3XS",
+    "tanggal": "2026-10-05",
+    "kategori": "Peralatan Apotek & Furniture",
+    "akunDebit": "1-2200",
+    "keterangan": "Duplikat Kunci",
+    "jumlah": 20000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1791189582,
+      "_nanoseconds": 2000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178478,
+      "_nanoseconds": 259000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "VbCDNL9teGFBoOmIBo4y",
+    "tanggal": "2026-11-19",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Parfum 12 (Konsi)",
+    "jumlah": 57000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1795086000,
+      "_nanoseconds": 132000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1796025942,
+      "_nanoseconds": 188000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "VrlbWTPpGMtkrzPtG1Rj",
+    "tanggal": "2026-10-08",
+    "kategori": "Peralatan Apotek & Furniture",
+    "akunDebit": "1-2200",
+    "keterangan": "Pembelian APAR",
+    "jumlah": 243000,
+    "inputOleh": "Nadia Riska Septiani",
+    "createdAt": {
+      "_seconds": 1791459089,
+      "_nanoseconds": 39000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178501,
+      "_nanoseconds": 955000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "W123mhXqdSZFUvLnq8tF",
+    "tanggal": "2026-12-29",
+    "keterangan": "Pelunasan Hutang: UD. DUTA AIR MENTARI (Faktur FT426002931)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 115590,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "7GREQgkt0Rkx8IrF10ts",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798548282,
+      "_nanoseconds": 205000000
+    }
+  },
+  {
+    "id": "WLcO4LPTSIski440XiVp",
+    "tanggal": "2026-08-10",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Akomodasi Mia",
+    "jumlah": 50000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1786351610,
+      "_nanoseconds": 898000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1786362818,
+      "_nanoseconds": 512000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "X0RaroCGk1J8HpvVNrGF",
+    "tanggal": "2026-07-06",
+    "kategori": "Harian",
+    "keterangan": "Materai",
+    "jumlah": 13000,
+    "inputOleh": "Keuangan PSA",
+    "createdAt": {
+      "_seconds": 1783324779,
+      "_nanoseconds": 366000000
+    },
+    "approvedBy": "Keuangan PSA",
+    "approvedAt": {
+      "_seconds": 1783324781,
+      "_nanoseconds": 645000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "X4k3X1HEpRquvTxlIX6B",
+    "inputOleh": "Apotek",
+    "tanggal": "2026-07-22",
+    "keterangan": "Pembelian Sealer",
+    "jumlah": 181500,
+    "kategori": "Harian",
+    "createdAt": {
+      "_seconds": 1784710101,
+      "_nanoseconds": 29000000
+    },
+    "approvedBy": "Mia",
+    "approvedAt": {
+      "_seconds": 1784886959,
+      "_nanoseconds": 818000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "XFceSjpz9PQB5FesKMCR",
+    "keterangan": "Pelunasan Hutang: PT SAPTA SARI TAMA (Faktur 2612061028270)",
+    "inputOleh": "Owner PSA",
+    "tanggal": "2026-07-25",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "ZgKqxUVSfthr5ySxav0V",
+    "jumlah": 175320,
+    "role": "psa",
+    "status": "approved",
+    "kategori": "Hutang Usaha",
+    "createdAt": {
+      "_seconds": 1784944227,
+      "_nanoseconds": 905000000
+    }
+  },
+  {
+    "id": "XKOVBPXFJY1Ddeklcdad",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "kategori": "Hutang Usaha",
+    "jumlah": 213120,
+    "keterangan": "Pelunasan Hutang: PT BINA SAN PRIMA (Faktur FKCRB/202607/04680)",
+    "tanggal": "2026-08-31",
+    "status": "approved",
+    "tipeArusKas": "pelunasan_hutang",
+    "role": "keuangan",
+    "referenceId": "Rwl6QeXl87TD5YpEh8mq",
+    "inputOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1788177770,
+      "_nanoseconds": 424000000
+    }
+  },
+  {
+    "id": "XWYQz24iIhZQQoMiiiHA",
+    "tanggal": "2026-11-05",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Ensevel (konsinyasi)",
+    "jumlah": 21500,
+    "inputOleh": "Nadia Riska Septiani",
+    "createdAt": {
+      "_seconds": 1793869514,
+      "_nanoseconds": 588000000
+    },
+    "approvedBy": "Mia",
+    "approvedAt": {
+      "_seconds": 1794228537,
+      "_nanoseconds": 110000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "XaIh8pHg6DnkioyZwcdB",
+    "inputOleh": "Apotek",
+    "keterangan": "PT. MENSA BINASUKSES",
+    "kategori": "Harian",
+    "jumlah": 177000,
+    "tanggal": "2026-07-20",
+    "createdAt": {
+      "_seconds": 1784545867,
+      "_nanoseconds": 869000000
+    },
+    "approvedBy": "Admin Utama",
+    "approvedAt": {
+      "_seconds": 1784688309,
+      "_nanoseconds": 480000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "XlYkRSbTb50E0OA0mrSH",
+    "tanggal": "2026-08-20",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian Stock Plastik",
+    "jumlah": 80000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1787220661,
+      "_nanoseconds": 841000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1787369376,
+      "_nanoseconds": 716000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "Y7JmlYpKczjjLHSKi9oO",
+    "kategori": "gaji",
+    "keterangan": "Pembayaran Gaji Karyawan - Sri Mulyati (Periode 1 Jul 2026 s/d 31 Jul 2026)",
+    "jumlah": 1042666.77675,
+    "tanggal": "2026-07-31",
+    "tanggalBayar": "2026-08-01",
+    "bulan": "2026-07",
+    "status": "approved",
+    "karyawanId": "kZRctcMa45Jsq5Dj9VzV",
+    "payrollHistoryId": "wKWPCssvVjiAQF1nooz8",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1785526323,
+      "_nanoseconds": 254000000
+    }
+  },
+  {
+    "id": "YUBRKn0rS2yiNBDp1YDG",
+    "tanggal": "2026-12-14",
+    "kategori": "Peralatan Apotek & Furniture",
+    "akunDebit": "1-2200",
+    "keterangan": "Beli senter (klinik)",
+    "jumlah": 40000,
+    "inputOleh": "Nadia Riska Septiani",
+    "createdAt": {
+      "_seconds": 1797243822,
+      "_nanoseconds": 193000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1798287875,
+      "_nanoseconds": 340000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "YWvb27KYAyXwot07llqL",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 2609203122934)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 777500,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "fNwlpVZPcevp358s273G",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287960,
+      "_nanoseconds": 891000000
+    }
+  },
+  {
+    "id": "YnCNTLDAgfPQ1LcnhAAP",
+    "tanggal": "2026-10-30",
+    "keterangan": "Pelunasan Hutang: PT. PARIT PADANG GLOBAL (Faktur 3290233277)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 510484,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "32LygmBzseQVHo4Uyx9q",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1793353519,
+      "_nanoseconds": 16000000
+    }
+  },
+  {
+    "id": "ZBJluGHFR42alni3krUO",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Andilla (Periode 1 Okt 2026 s/d 31 Okt 2026)",
+    "jumlah": 1610854.8153025,
+    "grossPayroll": 1610854.8153025,
+    "totalPotongan": 0,
+    "netPay": 1610854.8153025,
+    "tanggal": "2026-10-31",
+    "tanggalBayar": "2026-11-03",
+    "bulan": "2026-10",
+    "status": "approved",
+    "karyawanId": "CIASIv4wtoKh5RBQYkYU",
+    "payrollHistoryId": "dTuItop28z9iprv32Xcg",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1793796708,
+      "_nanoseconds": 157000000
+    }
+  },
+  {
+    "id": "ZawvZEGlmhHU9jvX9Af3",
+    "tanggal": "2026-07-15",
+    "kategori": "Bulanan",
+    "keterangan": "Pembayaran Aplikasi e-Clinic",
+    "jumlah": 444000,
+    "inputOleh": "Apotek",
+    "createdAt": {
+      "_seconds": 1784108791,
+      "_nanoseconds": 893000000
+    },
+    "approvedBy": "Admin Utama",
+    "approvedAt": {
+      "_seconds": 1784687832,
+      "_nanoseconds": 569000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "ZkNTeAAIhRO6eRMozdzq",
+    "role": "keuangan",
+    "tanggal": "2026-08-31",
+    "inputOleh": "Deplover",
+    "kategori": "Hutang Usaha",
+    "status": "approved",
+    "tipeArusKas": "pelunasan_hutang",
+    "keterangan": "Pelunasan Hutang: PT BINA SAN PRIMA (Faktur FKCRB/202607/04645)",
+    "jumlah": 51060,
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "HkCaSp9NSLv3GYqx8Rus",
+    "createdAt": {
+      "_seconds": 1788177781,
+      "_nanoseconds": 833000000
+    }
+  },
+  {
+    "id": "ZlBRGnzsq48JjSrpW1nR",
+    "payrollHistoryId": "RIVgWb6LvNVP9aMbzYLA",
+    "tipeArusKas": "gaji_payroll",
+    "tanggalBayar": "2026-09-01",
+    "kategori": "gaji",
+    "tanggal": "2026-08-31",
+    "karyawanId": "oK7sKrjeqRD7mm28mFpM",
+    "diprosesOleh": "Deplover",
+    "status": "approved",
+    "jumlah": 3412700,
+    "keterangan": "Pembayaran Gaji Karyawan - dr Ani Masrifah (Periode 1 Agu 2026 s/d 31 Agu 2026)",
+    "bulan": "2026-08",
+    "createdAt": {
+      "_seconds": 1788697787,
+      "_nanoseconds": 275000000
+    }
+  },
+  {
+    "id": "a61ADLY2sIDVl9JQJFe8",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: UD. DUTA AIR MENTARI (Faktur FT326002475)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 123687,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "qwmi5yGAkjVqqIoq2BiE",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287991,
+      "_nanoseconds": 692000000
+    }
+  },
+  {
+    "id": "a6A3LpXC5Yg72ILp1JTg",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Nadia Riska Septiani (Periode 1 Okt 2026 s/d 31 Okt 2026)",
+    "jumlah": 1158099.6653025001,
+    "grossPayroll": 1158099.6653025001,
+    "totalPotongan": 0,
+    "netPay": 1158099.6653025001,
+    "tanggal": "2026-10-31",
+    "tanggalBayar": "2026-11-03",
+    "bulan": "2026-10",
+    "status": "approved",
+    "karyawanId": "ubvO0nDktqSWhEK3SLwV",
+    "payrollHistoryId": "urhucoyhOKKmFrqOnACi",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1793796741,
+      "_nanoseconds": 836000000
+    }
+  },
+  {
+    "id": "aBRsZrdJM4Ye8cf7zt9B",
+    "tanggal": "2026-10-27",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Fee",
+    "jumlah": 300000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1793098155,
+      "_nanoseconds": 139000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178562,
+      "_nanoseconds": 291000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "abIEITa1kQD3ny5AydoF",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Mira (Periode 1 Okt 2026 s/d 15 Okt 2026)",
+    "jumlah": 445303.0348625,
+    "grossPayroll": 445303.0348625,
+    "totalPotongan": 0,
+    "netPay": 445303.0348625,
+    "tanggal": "2026-10-15",
+    "tanggalBayar": "2026-10-15",
+    "bulan": "2026-10",
+    "status": "approved",
+    "karyawanId": "lniZkSz2Fe2RNqVpobF2",
+    "payrollHistoryId": "wpHJqr9jLiCnWpsIFOek",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1792067931,
+      "_nanoseconds": 706000000
+    }
+  },
+  {
+    "id": "b8zlRGKwYXaYrwkFOB2V",
+    "tanggal": "2026-07-09",
+    "kategori": "Harian",
+    "keterangan": "CV. GALANG ABINAYA (Habustrong konsinyasi)",
+    "jumlah": 275000,
+    "inputOleh": "Apotek",
+    "createdAt": {
+      "_seconds": 1783590590,
+      "_nanoseconds": 349000000
+    },
+    "approvedBy": "Admin Utama",
+    "approvedAt": {
+      "_seconds": 1783776034,
+      "_nanoseconds": 827000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "bHazzWoJFwygnJ9j7AeP",
+    "tanggal": "2026-10-30",
+    "keterangan": "Pelunasan Hutang: PT. TRIYANTO SUKSES MANDIRI (Faktur FT42008328)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 106496,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "GwLpvvj7H9BR1poCBe5J",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1793342527,
+      "_nanoseconds": 638000000
+    }
+  },
+  {
+    "id": "bfqkWenmTxDyVuGpOzqj",
+    "tanggal": "2026-09-16",
+    "keterangan": "Pelunasan Hutang: PT PENTA VALENT (Faktur 40-0208-26-000-5994)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 110700,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "pH29kFZ52vESbF2OJrOh",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1789556362,
+      "_nanoseconds": 390000000
+    }
+  },
+  {
+    "id": "bwaxlFFfQVXvn7VKewgC",
+    "tanggal": "2026-08-12",
+    "keterangan": "Pelunasan Hutang: PT WINGS (Faktur 194858548)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 132358,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "NKKlbzi5NrmCFqrs6cwd",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786469206,
+      "_nanoseconds": 768000000
+    }
+  },
+  {
+    "id": "c0lqgLxUKhTawv2PBgkT",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - dr Ani Masrifah (Periode 1 Nov 2026 s/d 30 Nov 2026)",
+    "jumlah": 3483220,
+    "grossPayroll": 3483220,
+    "totalPotongan": 0,
+    "netPay": 3483220,
+    "tanggal": "2026-11-30",
+    "tanggalBayar": "2026-11-30",
+    "bulan": "2026-11",
+    "status": "approved",
+    "karyawanId": "oK7sKrjeqRD7mm28mFpM",
+    "payrollHistoryId": "WIDLHBxQGn769wQdGqWa",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1796056361,
+      "_nanoseconds": 738000000
+    }
+  },
+  {
+    "id": "cZdn4NDbfYQCLKcvl1eS",
+    "tanggal": "2026-10-05",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Herbal ACB",
+    "jumlah": 55000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1791158957,
+      "_nanoseconds": 28000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178460,
+      "_nanoseconds": 492000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "cbAChsHFhMy0yfTd6im4",
+    "tanggal": "2026-08-03",
+    "kategori": "Peralatan Apotek & Furniture",
+    "akunDebit": "1-2200",
+    "keterangan": "Pasang Listrik Apotek dan Klinik",
+    "jumlah": 1632250,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1785730089,
+      "_nanoseconds": 548000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1786006680,
+      "_nanoseconds": 875000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "cfOlbH1BAzpZpUuCGJmd",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Mira (Periode 16 Okt 2026 s/d 31 Okt 2026)",
+    "jumlah": 390719.78044,
+    "grossPayroll": 390719.78044,
+    "totalPotongan": 0,
+    "netPay": 390719.78044,
+    "tanggal": "2026-10-31",
+    "tanggalBayar": "2026-10-31",
+    "bulan": "2026-10",
+    "status": "approved",
+    "karyawanId": "lniZkSz2Fe2RNqVpobF2",
+    "payrollHistoryId": "IaxkjvE73vjgPJbb5IPq",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1793449829,
+      "_nanoseconds": 655000000
+    }
+  },
+  {
+    "id": "cgobhSFG3DP2Dgfpmq4u",
+    "keterangan": "Gaji Tia",
+    "kategori": "Beban Lain-lain",
+    "tanggal": "2026-09-07",
+    "akunDebit": "5-3000",
+    "inputOleh": "Andilla",
+    "jumlah": 200000,
+    "createdAt": {
+      "_seconds": 1788770564,
+      "_nanoseconds": 882000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1789556165,
+      "_nanoseconds": 44000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "cidNUDIE38oYi5KlMnoi",
+    "tanggal": "2026-10-12",
+    "kategori": "Beban Operasional",
+    "akunDebit": "5-2300",
+    "keterangan": "PDAM",
+    "jumlah": 800500,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1791799457,
+      "_nanoseconds": 26000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178527,
+      "_nanoseconds": 82000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "cl3LKqKGuvlJqKEwfqy9",
+    "tanggal": "2026-12-22",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian kresek",
+    "jumlah": 91500,
+    "inputOleh": "Nadia Riska Septiani",
+    "createdAt": {
+      "_seconds": 1797943453,
+      "_nanoseconds": 300000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1798287884,
+      "_nanoseconds": 75000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "crDAWLsWZgaU57ZJd9w1",
+    "tanggal": "2026-10-30",
+    "keterangan": "Pelunasan Hutang: PT. MENSA BINASUKSES (Faktur CD261020814)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 371211,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "5gVL224STX0fH78I8YVO",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1793353494,
+      "_nanoseconds": 963000000
+    }
+  },
+  {
+    "id": "csnNGZHSYQ1roB2OTjRr",
+    "tanggal": "2026-09-16",
+    "kategori": "Peralatan Medis",
+    "akunDebit": "1-2100",
+    "keterangan": "Pembelian Alat Tensi",
+    "jumlah": 360000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1789546872,
+      "_nanoseconds": 710000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1789556183,
+      "_nanoseconds": 425000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "d671YzYmZTcP9PCAcCYY",
+    "tanggal": "2026-10-30",
+    "keterangan": "Pelunasan Hutang: PT. Marga Nusantara Jaya (Faktur 14A0284)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 100992,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "G4r8l6DHbMTLEAQvkAO9",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1793342484,
+      "_nanoseconds": 895000000
+    }
+  },
+  {
+    "id": "dSnEvmaVchY2KOLNF26f",
+    "tanggal": "2026-07-16",
+    "kategori": "Harian",
+    "keterangan": "SUMBANGAN",
+    "jumlah": 20000,
+    "inputOleh": "Apotek",
+    "createdAt": {
+      "_seconds": 1784198126,
+      "_nanoseconds": 593000000
+    },
+    "approvedBy": "Admin Utama",
+    "approvedAt": {
+      "_seconds": 1784687807,
+      "_nanoseconds": 426000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "dXAFVOYt8KjusPq1wZ3Y",
+    "tanggal": "2026-10-31",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian Tempat Obat",
+    "jumlah": 135500,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1793437636,
+      "_nanoseconds": 187000000
+    },
+    "approvedBy": "Mia",
+    "approvedAt": {
+      "_seconds": 1794228546,
+      "_nanoseconds": 750000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "e0dySptlxctSBnvN8D0N",
+    "tanggal": "2026-11-02",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian Tempat Obat",
+    "jumlah": 140500,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1793612964,
+      "_nanoseconds": 645000000
+    },
+    "approvedBy": "Mia",
+    "approvedAt": {
+      "_seconds": 1794228543,
+      "_nanoseconds": 111000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "eIxLAfqzMoTg19EYpSiZ",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 26091603004348)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 1698600,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "rSSooaXYd3CviLhqw8Yk",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287962,
+      "_nanoseconds": 823000000
+    }
+  },
+  {
+    "id": "eQCQliZfYz3rjsAG2D3m",
+    "tanggal": "2026-08-06",
+    "keterangan": "Pelunasan Hutang: PT  CARMELLA GUSTAVINDO (Faktur E260709769)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 363274,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "6dZNrsRNNxxZej62piiE",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786006804,
+      "_nanoseconds": 342000000
+    }
+  },
+  {
+    "id": "eQQYyIiGpJCf3NK6js5M",
+    "inputOleh": "Admin Utama",
+    "kategori": "Hutang Usaha",
+    "keterangan": "Pelunasan Faktur: 3VW8DFUP",
+    "status": "approved",
+    "referenceId": "3vw8dFupY7uUyIDAevit",
+    "tanggal": "2026-07-22",
+    "createdAt": {
+      "_seconds": 1784688150,
+      "_nanoseconds": 987000000
+    },
+    "jumlah": 589812
+  },
+  {
+    "id": "elewkh4kBtjZmmgh3zmK",
+    "tanggal": "2026-10-27",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Dahlia (Konsi)",
+    "jumlah": 40000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1793079004,
+      "_nanoseconds": 601000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178560,
+      "_nanoseconds": 68000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "fBFySNJ2MmIe0icuR5iO",
+    "tanggal": "2026-12-29",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Akomodasi",
+    "jumlah": 160000,
+    "inputOleh": "Nadia Riska Septiani",
+    "createdAt": {
+      "_seconds": 1798535462,
+      "_nanoseconds": 536000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1798548264,
+      "_nanoseconds": 964000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "fFU2Za4AJrEAnPGfyVRu",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Mia (Periode 1 Sep 2026 s/d 30 Sep 2026)",
+    "jumlah": 1763041.03875,
+    "grossPayroll": 1763041.03875,
+    "totalPotongan": 0,
+    "netPay": 1763041.03875,
+    "tanggal": "2026-09-30",
+    "tanggalBayar": "2026-10-01",
+    "bulan": "2026-09",
+    "status": "approved",
+    "karyawanId": "YH8jTRBAEz7Q1PBdzpfc",
+    "payrollHistoryId": "oyVyCDt7lt9mwlJaDyPG",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1790819459,
+      "_nanoseconds": 38000000
+    }
+  },
+  {
+    "id": "fbh4EG56DFcDfXMnJZog",
+    "tanggal": "2026-07-06",
+    "kategori": "Harian",
+    "keterangan": "19 resep",
+    "jumlah": 494000,
+    "inputOleh": "Keuangan PSA",
+    "createdAt": {
+      "_seconds": 1783324763,
+      "_nanoseconds": 381000000
+    },
+    "approvedBy": "Keuangan PSA",
+    "approvedAt": {
+      "_seconds": 1783324765,
+      "_nanoseconds": 288000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "g7JmBhI0wzTatWvAa9T7",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Andilla (Periode 1 Nov 2026 s/d 30 Nov 2026)",
+    "jumlah": 1585446.1351925,
+    "grossPayroll": 1585446.1351925,
+    "totalPotongan": 0,
+    "netPay": 1585446.1351925,
+    "tanggal": "2026-11-30",
+    "tanggalBayar": "2026-11-30",
+    "bulan": "2026-11",
+    "status": "approved",
+    "karyawanId": "CIASIv4wtoKh5RBQYkYU",
+    "payrollHistoryId": "9BFqxK8Zs93TTFnEvzGn",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1796056361,
+      "_nanoseconds": 738000000
+    }
+  },
+  {
+    "id": "gHkBVZBFIJzVjyhs332e",
+    "tanggal": "2026-11-30",
+    "keterangan": "Pelunasan Hutang: PT. SAPTA SARI TAMA (Faktur 2612061043549)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 90910,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "44ju3GvE752Aw5sSJabn",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1796025974,
+      "_nanoseconds": 200000000
+    }
+  },
+  {
+    "id": "gIkkZ75m4lRbR5uKEzyn",
+    "tanggal": "2026-08-10",
+    "kategori": "Peralatan Apotek & Furniture",
+    "akunDebit": "1-2200",
+    "keterangan": "Surya Elektronik",
+    "jumlah": 148000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1786351648,
+      "_nanoseconds": 185000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1786775110,
+      "_nanoseconds": 178000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "gNJ6f1rfhNfyEewpe6K6",
+    "tanggal": "2026-09-29",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "ATK (Pulpen+Tinta)",
+    "jumlah": 20000,
+    "status": "pending",
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1790676871,
+      "_nanoseconds": 404000000
+    }
+  },
+  {
+    "id": "gdlpvIugO9RmHupo02z7",
+    "tanggal": "2026-09-03",
+    "jumlah": 337000,
+    "inputOleh": "Andilla",
+    "keterangan": "Penutupan Internet",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "createdAt": {
+      "_seconds": 1788417335,
+      "_nanoseconds": 491000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1788750965,
+      "_nanoseconds": 981000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "hCJUHCXAJlnPIvXJ5czB",
+    "tanggal": "2026-08-12",
+    "keterangan": "Pelunasan Hutang: PT WINGS (Faktur 194858551)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 122400,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "BBIfcmFQM3IwTdT6xUJj",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786469209,
+      "_nanoseconds": 708000000
+    }
+  },
+  {
+    "id": "haWvciScapyqKGf17ofv",
+    "tanggal": "2026-08-03",
+    "keterangan": "Pelunasan Hutang: PT MENSA BINASUKSES (Faktur CD260763730)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 1201076,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "RJds4ntDB7vz91AxnAwg",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1785775983,
+      "_nanoseconds": 38000000
+    }
+  },
+  {
+    "id": "hckzBZThZeCmN2AQzARa",
+    "tanggal": "2026-10-03",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Insentif",
+    "jumlah": 1000000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1791021152,
+      "_nanoseconds": 877000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178448,
+      "_nanoseconds": 389000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "hqkKc8oR7Z22MVNNTCRi",
+    "tanggal": "2026-11-06",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Gaji Tia",
+    "jumlah": 200000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1793934475,
+      "_nanoseconds": 969000000
+    },
+    "approvedBy": "Mia",
+    "approvedAt": {
+      "_seconds": 1794228534,
+      "_nanoseconds": 810000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "iJTMBOY8D3fSVmx0th1S",
+    "tanggal": "2026-10-30",
+    "keterangan": "Pelunasan Hutang: APOTEK NUSANTARA (Faktur TJ260900046)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 1994826,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "HWWCRWxqEo4WUHQ7fQxo",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1793353517,
+      "_nanoseconds": 263000000
+    }
+  },
+  {
+    "id": "iV3PxoXE6WGnMpwsbhAv",
+    "tanggal": "2026-08-14",
+    "keterangan": "Pelunasan Hutang: PT SAPTA SARI TAMA (Faktur 2612061029331)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 527377,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "ssvLdfZbpYWuEqQtGplG",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786671370,
+      "_nanoseconds": 815000000
+    }
+  },
+  {
+    "id": "ig5yTmGR52uVQWITnlvK",
+    "akunDebit": "5-2300",
+    "keterangan": "Sewa Bangunan",
+    "kategori": "Beban Operasional",
+    "tanggal": "2026-09-03",
+    "jumlah": 2000000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1788417377,
+      "_nanoseconds": 775000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1788750967,
+      "_nanoseconds": 970000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "ip8uA5oyfkYfNHbFMjgc",
+    "tanggal": "2026-10-05",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Insentif. M",
+    "jumlah": 500000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1791189658,
+      "_nanoseconds": 16000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178496,
+      "_nanoseconds": 334000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "j03iDoAHeWvAr59xW86X",
+    "tanggal": "2026-08-06",
+    "keterangan": "Pelunasan Hutang: PT  CARMELLA GUSTAVINDO (Faktur E260709172)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 1693488,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "SYTKz8N4NuMo3lcV6SR1",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786006862,
+      "_nanoseconds": 719000000
+    }
+  },
+  {
+    "id": "jFKTc4U5KRGDhJLZbuqx",
+    "tanggal": "2026-10-20",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Bayar Tukang",
+    "jumlah": 500000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1792469677,
+      "_nanoseconds": 812000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178545,
+      "_nanoseconds": 396000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "jSdXBstaAxAhaTjgji3n",
+    "tanggal": "2026-11-30",
+    "keterangan": "Pelunasan Hutang: PT. PENTA VALENT TBK (Faktur 40-0208-26-0008179)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 224400,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "amoWbHaxleQb7ug8R9JB",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1796025978,
+      "_nanoseconds": 985000000
+    }
+  },
+  {
+    "id": "jYDuxxyS9yXfEY3tXNKE",
+    "tanggal": "2026-08-06",
+    "keterangan": "Pelunasan Hutang: PT KIMIA FARMA (Faktur 01200807)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 161172,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "KQyvta4EX1aNemM5bx7C",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786006871,
+      "_nanoseconds": 399000000
+    }
+  },
+  {
+    "id": "jcvGkWM3hLgOmMvG1l6x",
+    "tanggal": "2026-07-30",
+    "keterangan": "Pelunasan Hutang: PT KRISMA MULTI DIMENSI (Faktur 25-0726183/PTKMD)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 847292,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "1WOhpCYYCXItSMfKvgvg",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1785383568,
+      "_nanoseconds": 388000000
+    }
+  },
+  {
+    "id": "jgiJBz9fR8VM4ZNOTTkn",
+    "tanggal": "2026-11-25",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Gantungan",
+    "jumlah": 20000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1795610257,
+      "_nanoseconds": 399000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1796025934,
+      "_nanoseconds": 176000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "jpNTZcxbDNEN9Fqv5Qr1",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Mia (Periode 1 Okt 2026 s/d 30 Nov 2026)",
+    "jumlah": 1691666.400165,
+    "grossPayroll": 1691666.400165,
+    "totalPotongan": 0,
+    "netPay": 1691666.400165,
+    "tanggal": "2026-11-30",
+    "tanggalBayar": "2026-11-30",
+    "bulan": "2026-11",
+    "status": "approved",
+    "karyawanId": "YH8jTRBAEz7Q1PBdzpfc",
+    "payrollHistoryId": "MsyMcb1Rx8O10zllSgf6",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1796056361,
+      "_nanoseconds": 738000000
+    }
+  },
+  {
+    "id": "jvYUpPLeNJNZNCDaRUWy",
+    "inputOleh": "Admin Utama",
+    "kategori": "Hutang Usaha",
+    "keterangan": "Pelunasan Faktur: R3MHPIYE",
+    "referenceId": "R3mHpIYel90NUGoFSv6n",
+    "status": "approved",
+    "tanggal": "2026-07-22",
+    "createdAt": {
+      "_seconds": 1784688209,
+      "_nanoseconds": 670000000
+    },
+    "jumlah": 363387
+  },
+  {
+    "id": "kCH2qjYwGn2Ds2bjURIm",
+    "tanggal": "2026-10-21",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Double Tape (2pcs)",
+    "jumlah": 84000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1792556193,
+      "_nanoseconds": 790000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178548,
+      "_nanoseconds": 109000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "kOmiNYaDOTyIXb82KI4C",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - dr Ani Masrifah (Periode 1 Okt 2026 s/d 31 Okt 2026)",
+    "jumlah": 4431810,
+    "grossPayroll": 4631810,
+    "totalPotongan": 200000,
+    "netPay": 4431810,
+    "tanggal": "2026-10-31",
+    "tanggalBayar": "2026-11-04",
+    "bulan": "2026-10",
+    "status": "approved",
+    "karyawanId": "oK7sKrjeqRD7mm28mFpM",
+    "payrollHistoryId": "IMONbmu6x0n8zb9Xrqpd",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1793796690,
+      "_nanoseconds": 180000000
+    }
+  },
+  {
+    "id": "kdI6K2hils2If2fCPwvP",
+    "tanggal": "2026-09-21",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian Safety Box",
+    "jumlah": 52000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1789987983,
+      "_nanoseconds": 787000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1790235309,
+      "_nanoseconds": 878000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "khsHQewh2W3bA7OeOUrO",
+    "kategori": "gaji",
+    "keterangan": "Pembayaran Gaji Karyawan - Andilla (Periode 1 Jul 2026 s/d 31 Jul 2026)",
+    "jumlah": 1735767.57675,
+    "tanggal": "2026-07-31",
+    "tanggalBayar": "2026-08-01",
+    "bulan": "2026-07",
+    "status": "approved",
+    "karyawanId": "CIASIv4wtoKh5RBQYkYU",
+    "payrollHistoryId": "9MAzQkqXrVFdUn7WlVbw",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1785526250,
+      "_nanoseconds": 914000000
+    }
+  },
+  {
+    "id": "knB9TQmCOW7gfqKapcWA",
+    "kategori": "gaji",
+    "keterangan": "Pembayaran Gaji Karyawan - dr. Sindy (Periode 1 Agu 2026 s/d 4 Agu 2026)",
+    "jumlah": 78000,
+    "tanggal": "2026-08-04",
+    "tanggalBayar": "2026-08-04",
+    "bulan": "2026-08",
+    "status": "approved",
+    "karyawanId": "poHABa1f28plvid4ojxM",
+    "payrollHistoryId": "qS6SIdpocR4pAEgvqsTt",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1785809759,
+      "_nanoseconds": 643000000
+    }
+  },
+  {
+    "id": "kplEdO0iOwMQ7SrDngsE",
+    "tanggal": "2026-07-09",
+    "kategori": "Harian",
+    "keterangan": "PT SAPTA SARI TAMA",
+    "jumlah": 133000,
+    "inputOleh": "Apotek",
+    "createdAt": {
+      "_seconds": 1783589080,
+      "_nanoseconds": 779000000
+    },
+    "approvedBy": "Admin Utama",
+    "approvedAt": {
+      "_seconds": 1783776037,
+      "_nanoseconds": 754000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "ktmzCDXcYKay1UhNU7Z3",
+    "inputOleh": "Andilla",
+    "kategori": "Beban Lain-lain",
+    "keterangan": "CV. PURI SATU (Teh Hijau)",
+    "tanggal": "2026-09-02",
+    "jumlah": 144000,
+    "akunDebit": "5-3000",
+    "createdAt": {
+      "_seconds": 1788335829,
+      "_nanoseconds": 933000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1788750964,
+      "_nanoseconds": 81000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "lJKrOb7MhKGsEUtCccT4",
+    "kategori": "gaji",
+    "keterangan": "Pembayaran Gaji Karyawan - dr Ani Masrifah (Periode 1 Jul 2026 s/d 31 Jul 2026)",
+    "jumlah": 4827900,
+    "tanggal": "2026-07-31",
+    "tanggalBayar": "2026-08-01",
+    "bulan": "2026-07",
+    "status": "approved",
+    "karyawanId": "oK7sKrjeqRD7mm28mFpM",
+    "payrollHistoryId": "xeReGqMbZ8NGZVfUFFfM",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1785526424,
+      "_nanoseconds": 12000000
+    }
+  },
+  {
+    "id": "lUcyemQm0Be9toqyBFCx",
+    "akunDebit": "1-1500",
+    "jumlah": 145000,
+    "inputOleh": "Andilla",
+    "kategori": "Perlengkapan & ATK",
+    "keterangan": "Pembelian Hand Sanitizer",
+    "tanggal": "2026-09-03",
+    "createdAt": {
+      "_seconds": 1788417465,
+      "_nanoseconds": 832000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1788750970,
+      "_nanoseconds": 521000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "lci3VcQEB0xuPZFP9yD9",
+    "tanggal": "2026-11-09",
+    "keterangan": "Pelunasan Hutang: UD. DUTA AIR MENTARI (Tissue Montiss) (Faktur FT426002439)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 115598,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "rh5WcSwCnn3UR75WeRx1",
+    "inputOleh": "Mia",
+    "role": "admin",
+    "createdAt": {
+      "_seconds": 1794228450,
+      "_nanoseconds": 431000000
+    }
+  },
+  {
+    "id": "llbLoDWDrJngsSvwEAHU",
+    "tanggal": "2026-12-05",
+    "kategori": "Beban Operasional",
+    "akunDebit": "5-2300",
+    "keterangan": "Pembayaran Wifi",
+    "jumlah": 167000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1796471490,
+      "_nanoseconds": 532000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1797158549,
+      "_nanoseconds": 106000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "lrEQi54bLNaQA4g0KEnJ",
+    "tanggal": "2026-08-31",
+    "diprosesOleh": "Deplover",
+    "karyawanId": "CIASIv4wtoKh5RBQYkYU",
+    "tipeArusKas": "gaji_payroll",
+    "kategori": "gaji",
+    "payrollHistoryId": "hdoRDmc6Q0JZVU8tH7YK",
+    "bulan": "2026-08",
+    "jumlah": 1639932.16875,
+    "status": "approved",
+    "tanggalBayar": "2026-09-01",
+    "keterangan": "Pembayaran Gaji Karyawan - Andilla (Periode 1 Agu 2026 s/d 31 Agu 2026)",
+    "createdAt": {
+      "_seconds": 1788697596,
+      "_nanoseconds": 692000000
+    }
+  },
+  {
+    "id": "lvIEUdZHZQMlk5Jzy6U9",
+    "tanggal": "2026-08-14",
+    "keterangan": "Pelunasan Hutang: PT MERAPI UTAMA PHARMA (Faktur 260201014431)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 308150,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "JXMCrdT0zTm0RoCTMGUk",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786671382,
+      "_nanoseconds": 29000000
+    }
+  },
+  {
+    "id": "m8IzXXsXSTW232TRnUhw",
+    "tanggal": "2026-08-12",
+    "keterangan": "Pelunasan Hutang: APOTEK NUSANTARA (Faktur TJ260700004)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 1387622,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "wOamhhLKc3m0mqWA6PAs",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786469214,
+      "_nanoseconds": 568000000
+    }
+  },
+  {
+    "id": "mboQlKyvw0NqguGqgoZ1",
+    "tanggal": "2026-12-16",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Ms. Tellme (Konsinyasi)",
+    "jumlah": 156500,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1797417125,
+      "_nanoseconds": 836000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1798287877,
+      "_nanoseconds": 636000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "mg1uehuQAIyYJa3mXqbJ",
+    "tanggal": "2026-10-07",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Perfume 7",
+    "jumlah": 60000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1791369237,
+      "_nanoseconds": 127000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178498,
+      "_nanoseconds": 584000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "mzxdfTAQLUyXc7cDrB7c",
+    "keterangan": "Listrik",
+    "tanggal": "2026-09-01",
+    "inputOleh": "Andilla",
+    "jumlah": 51500,
+    "akunDebit": "5-2300",
+    "kategori": "Beban Operasional",
+    "createdAt": {
+      "_seconds": 1788219100,
+      "_nanoseconds": 837000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1788750959,
+      "_nanoseconds": 182000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "n0trzVb1Ghu9b5gf0Obs",
+    "jumlah": 50838,
+    "tipeArusKas": "pelunasan_hutang",
+    "inputOleh": "Deplover",
+    "status": "approved",
+    "kategori": "Hutang Usaha",
+    "referenceId": "foZY4noVSwYGoq3q4kt2",
+    "role": "keuangan",
+    "keterangan": "Pelunasan Hutang: PT BINA SAN PRIMA (Faktur FKCRB/202607/04674)",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "tanggal": "2026-08-31",
+    "createdAt": {
+      "_seconds": 1788177767,
+      "_nanoseconds": 561000000
+    }
+  },
+  {
+    "id": "nA9hk5h4XYLDnOuW5cNx",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - dr Ani Masrifah (Periode 1 Sep 2026 s/d 30 Sep 2026)",
+    "jumlah": 8829000,
+    "grossPayroll": 8879000,
+    "totalPotongan": 50000,
+    "netPay": 8829000,
+    "tanggal": "2026-09-30",
+    "tanggalBayar": "2026-10-01",
+    "bulan": "2026-09",
+    "status": "approved",
+    "karyawanId": "oK7sKrjeqRD7mm28mFpM",
+    "payrollHistoryId": "fHnOjSjddLL7PFUdljr9",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1790819068,
+      "_nanoseconds": 355000000
+    }
+  },
+  {
+    "id": "nB3njw9DBaUuXZiZ2CqF",
+    "tanggal": "2026-12-31",
+    "keterangan": "Pelunasan Hutang: PT. PENTA VALENT TBK (Faktur 40-0208-26-0009826)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 30720,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "ysaO3CWsn3K4QIlPZi6Q",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798676479,
+      "_nanoseconds": 71000000
+    }
+  },
+  {
+    "id": "nVoyC6BIS0bZZy5tTzYS",
+    "tanggal": "2026-07-06",
+    "kategori": "Harian",
+    "keterangan": "PT Viktoria",
+    "jumlah": 209000,
+    "inputOleh": "Keuangan PSA",
+    "createdAt": {
+      "_seconds": 1783323093,
+      "_nanoseconds": 61000000
+    },
+    "approvedBy": "Keuangan PSA",
+    "approvedAt": {
+      "_seconds": 1783323097,
+      "_nanoseconds": 279000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "oEsMyFCvLauuclNvZAwu",
+    "status": "approved",
+    "tanggal": "2026-08-31",
+    "keterangan": "Pelunasan Hutang: PT BINA SAN PRIMA (Faktur FKCRB/202607/04645)",
+    "jumlah": 302475,
+    "kategori": "Hutang Usaha",
+    "inputOleh": "Deplover",
+    "tipeArusKas": "pelunasan_hutang",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "role": "keuangan",
+    "referenceId": "Dvm6vt2sur71Go0Hm8Uv",
+    "createdAt": {
+      "_seconds": 1788177786,
+      "_nanoseconds": 70000000
+    }
+  },
+  {
+    "id": "oQp4NRGdvXGYO6JChdF3",
+    "tanggal": "2026-08-03",
+    "kategori": "Peralatan Apotek & Furniture",
+    "akunDebit": "1-2200",
+    "keterangan": "Pembuatan Rekening (500k admin/2000k saldo)",
+    "jumlah": 2500000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1785730226,
+      "_nanoseconds": 177000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1786006657,
+      "_nanoseconds": 378000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "oWMqTdapomw9id7u9V72",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Sri Mulyati (Periode 1 Okt 2026 s/d 15 Okt 2026)",
+    "jumlah": 519463.0348625,
+    "grossPayroll": 519463.0348625,
+    "totalPotongan": 0,
+    "netPay": 519463.0348625,
+    "tanggal": "2026-10-15",
+    "tanggalBayar": "2026-10-15",
+    "bulan": "2026-10",
+    "status": "approved",
+    "karyawanId": "kZRctcMa45Jsq5Dj9VzV",
+    "payrollHistoryId": "zdEo2YCaIJlrjePicMBE",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1792067939,
+      "_nanoseconds": 899000000
+    }
+  },
+  {
+    "id": "os1HK0X6968glVzUzqsH",
+    "tanggal": "2026-08-24",
+    "kategori": "Peralatan Apotek & Furniture",
+    "akunDebit": "1-2200",
+    "keterangan": "Alat Kebersihan (2)",
+    "jumlah": 165000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1787541682,
+      "_nanoseconds": 496000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1788177461,
+      "_nanoseconds": 773000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "p8yVHzm6s7VwtPuWIA51",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 26092003122934)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 2039000,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "Jb2BOBGryqxq8TG4kDNc",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287953,
+      "_nanoseconds": 139000000
+    }
+  },
+  {
+    "id": "pUvLRCtaZFu6BllTUzT9",
+    "tanggal": "2026-07-22",
+    "inputOleh": "Admin Utama",
+    "kategori": "Hutang Usaha",
+    "keterangan": "Pelunasan Faktur: S4PAB6CY",
+    "status": "approved",
+    "referenceId": "s4pAB6CYtFHUOHRTfxQm",
+    "createdAt": {
+      "_seconds": 1784688187,
+      "_nanoseconds": 446000000
+    },
+    "jumlah": 109212
+  },
+  {
+    "id": "pWAhxGLGmz48xLrh1COM",
+    "tanggal": "2026-08-06",
+    "keterangan": "Pelunasan Hutang: PT  CARMELLA GUSTAVINDO (Faktur E260709181)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 900674,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "s9Bl9ecffKt0RBzBh82o",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786006867,
+      "_nanoseconds": 959000000
+    }
+  },
+  {
+    "id": "ps64mXTL4utZrlU26Sey",
+    "tanggal": "2026-10-29",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Akomodasi",
+    "jumlah": 220000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1793248776,
+      "_nanoseconds": 611000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1796054962,
+      "_nanoseconds": 703000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "q805X4wews65J3MzEYZG",
+    "kategori": "gaji",
+    "keterangan": "Pembayaran Gaji Karyawan - dr. Sindy (Periode 5 Agu 2026 s/d 15 Agu 2026)",
+    "jumlah": 104000,
+    "tanggal": "2026-08-14",
+    "tanggalBayar": "2026-08-14",
+    "bulan": "2026-08",
+    "status": "approved",
+    "karyawanId": "poHABa1f28plvid4ojxM",
+    "payrollHistoryId": "IAXA701UeeYStpWJlEFi",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1786774973,
+      "_nanoseconds": 477000000
+    }
+  },
+  {
+    "id": "qnSFzldN2NgUYDROWR42",
+    "tanggal": "2026-08-06",
+    "keterangan": "Pelunasan Hutang: PT MARGA NUSANTARA JAYA (Faktur 02254-08961)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 82680,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "bNQgD6j1mlzl6HfPHk8p",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786006795,
+      "_nanoseconds": 132000000
+    }
+  },
+  {
+    "id": "r0M992DcyzyFox318913",
+    "tanggal": "2026-07-15",
+    "kategori": "Harian",
+    "keterangan": "CV. GALANG ABINAYA (Habustrong konsinyasi)",
+    "jumlah": 351500,
+    "inputOleh": "Apotek",
+    "createdAt": {
+      "_seconds": 1784109203,
+      "_nanoseconds": 406000000
+    },
+    "approvedBy": "Admin Utama",
+    "approvedAt": {
+      "_seconds": 1784688292,
+      "_nanoseconds": 10000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "rEboSmFpZ9CLBaT9ZaR0",
+    "tanggal": "2026-12-11",
+    "keterangan": "Pelunasan Hutang: PT. TRIYANTO SUKSES MANDIRI (Faktur FT426011615)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 142981,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "bXPQ7fNXRBHaAadwOcee",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1796955661,
+      "_nanoseconds": 943000000
+    }
+  },
+  {
+    "id": "rwqfd111Tcd5Yvta85NR",
+    "tanggal": "2026-10-01",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Materai 10.000",
+    "jumlah": 12000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1790844221,
+      "_nanoseconds": 238000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178418,
+      "_nanoseconds": 887000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "sBU6ZJEGLO1yWsqiq7xl",
+    "tanggal": "2026-11-30",
+    "keterangan": "Pelunasan Hutang: APOTEK NUSANTARA (Faktur TJ261000062)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 1686574,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "fcznxC51qJcpwJyDScYj",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1796026003,
+      "_nanoseconds": 520000000
+    }
+  },
+  {
+    "id": "sJ5WfvcWUtokNzjxzPO5",
+    "keterangan": "Pelunasan Hutang: PT SAPTA SARI TAMA (Faktur 2612061028331)",
+    "inputOleh": "Owner PSA",
+    "tanggal": "2026-07-25",
+    "referenceId": "91wjbBoUSVpPzyM0IMBl",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "role": "psa",
+    "jumlah": 466367,
+    "status": "approved",
+    "kategori": "Hutang Usaha",
+    "createdAt": {
+      "_seconds": 1784944256,
+      "_nanoseconds": 510000000
+    }
+  },
+  {
+    "id": "sUm29QL7lu6JD71jMPsO",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "eyOcJbLcS1lYwnFwn7EH",
+    "jumlah": 173743,
+    "role": "psa",
+    "keterangan": "Pelunasan Hutang: PT SAPTA SARI TAMA (Faktur 2612061028330)",
+    "inputOleh": "Owner PSA",
+    "tanggal": "2026-07-25",
+    "kategori": "Hutang Usaha",
+    "status": "approved",
+    "createdAt": {
+      "_seconds": 1784944264,
+      "_nanoseconds": 35000000
+    }
+  },
+  {
+    "id": "sd3HWw6VF8F62VvDMkSb",
+    "tanggal": "2026-09-23",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Galon",
+    "jumlah": 22000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1790161026,
+      "_nanoseconds": 19000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1790235322,
+      "_nanoseconds": 148000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "t1x8GfqypiggJQcNvO01",
+    "tanggal": "2026-07-24",
+    "inputOleh": "Andilla",
+    "kategori": "Harian",
+    "jumlah": 18000,
+    "keterangan": "ATK (Buku Klinik)",
+    "createdAt": {
+      "_seconds": 1784888708,
+      "_nanoseconds": 99000000
+    },
+    "approvedBy": "Owner PSA",
+    "approvedAt": {
+      "_seconds": 1784955562,
+      "_nanoseconds": 487000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "tBGUX78jB41rsTkfejhs",
+    "jumlah": 444000,
+    "kategori": "Beban Lain-lain",
+    "inputOleh": "Andilla",
+    "tanggal": "2026-09-05",
+    "keterangan": "Pembayaran Aplikasi e-Clinic",
+    "akunDebit": "5-3000",
+    "createdAt": {
+      "_seconds": 1788573451,
+      "_nanoseconds": 284000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1788750977,
+      "_nanoseconds": 649000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "tPnvoZDgym2PJEKbqBQS",
+    "inputOleh": "Admin Utama",
+    "kategori": "Hutang Usaha",
+    "keterangan": "Pelunasan Faktur: SE1WCEAI",
+    "status": "approved",
+    "referenceId": "se1WCEaIFcriByseDoSZ",
+    "tanggal": "2026-07-22",
+    "createdAt": {
+      "_seconds": 1784688180,
+      "_nanoseconds": 643000000
+    },
+    "jumlah": 572980
+  },
+  {
+    "id": "tZcW9p9lUlIlDYWLbvPJ",
+    "tipeArusKas": "pelunasan_hutang",
+    "inputOleh": "Deplover",
+    "jumlah": 293040,
+    "kategori": "Hutang Usaha",
+    "referenceId": "KLZ5Uh5lgmc3FGAKZBzV",
+    "keterangan": "Pelunasan Hutang: PT BINA SAN PRIMA (Faktur FKCRB/202607/04644)",
+    "status": "approved",
+    "role": "keuangan",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "tanggal": "2026-08-31",
+    "createdAt": {
+      "_seconds": 1788177777,
+      "_nanoseconds": 804000000
+    }
+  },
+  {
+    "id": "tc83BBCUMMBIcuvef3Yy",
+    "tanggal": "2026-08-05",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "CV. GALANG ABINAYA (Habustrong konsinyasi)",
+    "jumlah": 545000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1785912077,
+      "_nanoseconds": 282000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1786006644,
+      "_nanoseconds": 131000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "tfrtSePEvP4mLUZxKUqd",
+    "tanggal": "2026-12-31",
+    "kategori": "Perlengkapan & ATK",
+    "akunDebit": "1-1500",
+    "keterangan": "Pembelian ATK (Double Tape)",
+    "jumlah": 40000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1798674056,
+      "_nanoseconds": 79000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1798676491,
+      "_nanoseconds": 738000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "twS0kkjPRrsSRaHhsyEX",
+    "tanggal": "2026-10-30",
+    "keterangan": "Pelunasan Hutang: PT. Marga Nusantara Jaya (Faktur 14A028)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 52086,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "G5AHjnE6tTbis19KmsD3",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1793342480,
+      "_nanoseconds": 251000000
+    }
+  },
+  {
+    "id": "uRoSSPU2kWu6ojxVyrQ1",
+    "tipeArusKas": "gaji_payroll",
+    "tanggal": "2026-08-31",
+    "diprosesOleh": "Deplover",
+    "jumlah": 598000,
+    "kategori": "gaji",
+    "karyawanId": "UGpJ7HDIkwr4kDZUO3z8",
+    "tanggalBayar": "2026-08-31",
+    "status": "approved",
+    "bulan": "2026-08",
+    "keterangan": "Pembayaran Gaji Karyawan - dr Rini (Periode 20 Agu 2026 s/d 31 Agu 2026)",
+    "payrollHistoryId": "sFg1A7A2mentJwX9mHUx",
+    "createdAt": {
+      "_seconds": 1788176504,
+      "_nanoseconds": 413000000
+    }
+  },
+  {
+    "id": "vG0XxOVQz6fona4YcuVO",
+    "tanggal": "2026-10-10",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Galon",
+    "jumlah": 23000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1791615851,
+      "_nanoseconds": 867000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178504,
+      "_nanoseconds": 908000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "vHjcv2pI8kLSr0xx7IRS",
+    "tanggal": "2026-07-16",
+    "kategori": "Harian",
+    "keterangan": "PT. SELARAS KUSUMA (Juni)",
+    "jumlah": 120001,
+    "inputOleh": "Apotek",
+    "createdAt": {
+      "_seconds": 1784186628,
+      "_nanoseconds": 979000000
+    },
+    "approvedBy": "Admin Utama",
+    "approvedAt": {
+      "_seconds": 1784688303,
+      "_nanoseconds": 92000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "vLd1WCbc91FKMAeGYxwD",
+    "tanggal": "2026-08-06",
+    "keterangan": "Pelunasan Hutang: PT  CARMELLA GUSTAVINDO (Faktur A260701513)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 604866,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "rU57I7E5vyvG9htFCo7d",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1786006865,
+      "_nanoseconds": 455000000
+    }
+  },
+  {
+    "id": "vNCVwo11GQI70roqOCAo",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Sri Mulyati (Periode 1 Des 2026 s/d 31 Des 2026)",
+    "jumlah": 379842.2106325,
+    "grossPayroll": 824842.2106325,
+    "totalPotongan": 445000,
+    "netPay": 379842.2106325,
+    "tanggal": "2026-12-31",
+    "tanggalBayar": "2027-01-01",
+    "bulan": "2026-12",
+    "status": "approved",
+    "karyawanId": "kZRctcMa45Jsq5Dj9VzV",
+    "payrollHistoryId": "alP7Le2vvoOFt0UNQX26",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1798731178,
+      "_nanoseconds": 906000000
+    }
+  },
+  {
+    "id": "vRUaCqTyOCk69GYlYbT5",
+    "tanggal": "2026-12-12",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Gaji Tia",
+    "jumlah": 200000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1797045913,
+      "_nanoseconds": 816000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1797158556,
+      "_nanoseconds": 62000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "vl3l2kbYDnoNcsoGNrY5",
+    "tanggal": "2026-07-06",
+    "kategori": "Harian",
+    "keterangan": "Air minum Cleo",
+    "jumlah": 22000,
+    "inputOleh": "Keuangan PSA",
+    "createdAt": {
+      "_seconds": 1783324684,
+      "_nanoseconds": 846000000
+    },
+    "approvedBy": "Keuangan PSA",
+    "approvedAt": {
+      "_seconds": 1783324686,
+      "_nanoseconds": 755000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "vr9D4ISmuuRCB5OEiTIr",
+    "tanggal": "2026-08-04",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Akomodasi Acong",
+    "jumlah": 120000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1785841553,
+      "_nanoseconds": 98000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1786006648,
+      "_nanoseconds": 43000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "xGlW6MtWKwKmPJnrkJaD",
+    "tanggal": "2026-10-30",
+    "keterangan": "Pelunasan Hutang: PT. APL (Faktur 822215278)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 97824,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "a7xIPBPjlPlMo0QMSaVD",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1793353501,
+      "_nanoseconds": 127000000
+    }
+  },
+  {
+    "id": "xK11ISIdgJjsQh2LEzs8",
+    "kategori": "gaji",
+    "tipeArusKas": "gaji_payroll",
+    "keterangan": "Pembayaran Gaji Karyawan - Mia (Periode 1 Des 2026 s/d 31 Des 2026)",
+    "jumlah": 1596539.7368775,
+    "grossPayroll": 1596539.7368775,
+    "totalPotongan": 0,
+    "netPay": 1596539.7368775,
+    "tanggal": "2026-12-31",
+    "tanggalBayar": "2027-01-01",
+    "bulan": "2026-12",
+    "status": "approved",
+    "karyawanId": "YH8jTRBAEz7Q1PBdzpfc",
+    "payrollHistoryId": "KGKJNfGteCpw6pk2iXFq",
+    "diprosesOleh": "Deplover",
+    "createdAt": {
+      "_seconds": 1798731178,
+      "_nanoseconds": 906000000
+    }
+  },
+  {
+    "id": "xkGtRmGSFv080lrYNa3M",
+    "kategori": "Bulanan",
+    "jumlah": 339000,
+    "keterangan": "WIFI",
+    "inputOleh": "Apotek",
+    "tanggal": "2026-07-22",
+    "createdAt": {
+      "_seconds": 1784710117,
+      "_nanoseconds": 624000000
+    },
+    "approvedBy": "Mia",
+    "approvedAt": {
+      "_seconds": 1784886953,
+      "_nanoseconds": 847000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "yGMHoJtMGjpeKRgbmX4V",
+    "tanggal": "2026-07-14",
+    "kategori": "Harian",
+    "keterangan": "L'amor Parfum (Titip)",
+    "jumlah": 110000,
+    "inputOleh": "Apotek",
+    "createdAt": {
+      "_seconds": 1783992776,
+      "_nanoseconds": 248000000
+    },
+    "approvedBy": "Admin Utama",
+    "approvedAt": {
+      "_seconds": 1784688320,
+      "_nanoseconds": 742000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "yOpMAgUmr5trdWDPvw9C",
+    "tanggal": "2026-09-16",
+    "keterangan": "Pelunasan Hutang: APOTEK NUSANTARA (Faktur TJ260800021)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 1334694,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "eXseM1RI62O2E7jW2NXh",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1789556366,
+      "_nanoseconds": 984000000
+    }
+  },
+  {
+    "id": "yQ6ZN4NMTD0rNMSwPchw",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 26091603004348)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 1897060,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "tlDgFB6ZmICiKJsxaHYZ",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287980,
+      "_nanoseconds": 615000000
+    }
+  },
+  {
+    "id": "yhaTy07ymcOdheo7xh72",
+    "tanggal": "2026-08-11",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "PITUTUR LUHUR HABAT ALI (Konsinyasi)",
+    "jumlah": 185000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1786420454,
+      "_nanoseconds": 940000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1786469259,
+      "_nanoseconds": 834000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "ywllVngNDZrEISGA5xPw",
+    "tanggal": "2026-07-30",
+    "keterangan": "Pelunasan Hutang: UD. DUTA AIR MENTARI (Faktur FT326001339)",
+    "kategori": "Hutang Usaha",
+    "jumlah": 221436,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "referenceId": "IdXkakAWj80P997Jv1N6",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1785383596,
+      "_nanoseconds": 541000000
+    }
+  },
+  {
+    "id": "z6FTZTFoMhnS3HyEqz1J",
+    "tanggal": "2026-10-27",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Lampu",
+    "jumlah": 18000,
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1793067683,
+      "_nanoseconds": 105000000
+    },
+    "approvedBy": "Deplover",
+    "approvedAt": {
+      "_seconds": 1793178555,
+      "_nanoseconds": 547000000
+    },
+    "status": "approved"
+  },
+  {
+    "id": "zNAz5HQZGTIzQnraTk1x",
+    "tanggal": "2026-12-26",
+    "keterangan": "Pelunasan Hutang: PT MERAPI UTAMA PHARMA (Faktur 260201025197)",
+    "kategori": "Hutang Usaha",
+    "tipeArusKas": "pelunasan_hutang",
+    "jumlah": 114650,
+    "status": "approved",
+    "sumberKas": "Kas Utama Klinik & Apotek",
+    "akunKas": "1-1100",
+    "referenceId": "C1IjFwFws4ImTXzuWvwV",
+    "inputOleh": "Deplover",
+    "role": "keuangan",
+    "createdAt": {
+      "_seconds": 1798287982,
+      "_nanoseconds": 782000000
+    }
+  },
+  {
+    "id": "zPzJbEV346W8DyFatDvH",
+    "tanggal": "2026-07-06",
+    "kategori": "Harian",
+    "keterangan": "Gaji Teh Tia",
+    "jumlah": 200000,
+    "inputOleh": "Keuangan PSA",
+    "createdAt": {
+      "_seconds": 1783324704,
+      "_nanoseconds": 89000000
+    },
+    "approvedBy": "Keuangan PSA",
+    "approvedAt": {
+      "_seconds": 1783324706,
+      "_nanoseconds": 606000000
+    },
+    "status": "approved"
+  }
+]

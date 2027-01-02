@@ -711,7 +711,9 @@ window.AppKeuanganAkuntansi = {
         }
         // Saldo legacy dan saldo pembukaan yang belum efektif tidak boleh masuk laporan historis.
 
-        var html = '<table class="w-full text-xs"><thead><tr class="bg-slate-50 dark:bg-slate-900 text-slate-500 uppercase">';
+        var openingWarning = this.currentMonth >= '2027-01' && !opening
+            ? '<div class="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">Pembukaan Buku v2 belum tercatat. Saldo awal belum tersedia; buku besar belum lengkap.</div>' : '';
+        var html = openingWarning + '<table class="w-full text-xs"><thead><tr class="bg-slate-50 dark:bg-slate-900 text-slate-500 uppercase">';
         html += '<th class="px-3 py-3 text-left">Tanggal</th><th class="px-3 py-3 text-left">Keterangan</th><th class="px-3 py-3 text-right">Debit</th><th class="px-3 py-3 text-right">Kredit</th><th class="px-3 py-3 text-right">Saldo</th>';
         html += '</tr></thead><tbody>';
         

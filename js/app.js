@@ -827,6 +827,7 @@ var menuStructure = {
         { id: 'laporan-keuangan',  label: 'Lap. Keuangan',       icon: 'bar-chart-3',    module: 'keuangan/laporanKeuangan'  },
         { id: 'rangkuman-bulanan', label: 'Rangkuman Aktivitas', icon: 'calendar-range', module: 'keuangan/rangkumanBulanan' },
         { id: 'akuntansi',         label: 'Akuntansi',           icon: 'book-open',      module: 'keuangan/akuntansi'        },
+        { id: 'saldo-awal-rinci',   label: 'Rincian Saldo Awal',   icon: 'clipboard-list', module: 'keuangan/saldoAwalRinci'   },
         { id: 'reset-data',        label: 'Reset Data',          icon: 'database-zap',   module: 'keuangan/resetData'        }
     ],
     pengaturan: [
@@ -860,7 +861,7 @@ var roleAccess = {
     // Dashboard Keuangan (keuangan.dashboard-keuangan) dikhususkan untuk role Keuangan saja.
     psa:      [
         'utama', 'klinik', 'apotek', 'laporan', 'manajemen',
-        'keuangan.payroll', 'keuangan.laporan-keuangan', 'keuangan.rangkuman-bulanan',
+        'keuangan.payroll', 'keuangan.laporan-keuangan', 'keuangan.rangkuman-bulanan', 'keuangan.saldo-awal-rinci',
         'pengaturan.profil', 'pengaturan.tindakan', 'pengaturan.gaji', 'pengaturan.display-antrian', 'pengaturan.satusehat', 'pengaturan.landing'
     ],
     keuangan: ['utama', 'klinik', 'apotek', 'laporan', 'manajemen', 'keuangan', 'pengaturan']

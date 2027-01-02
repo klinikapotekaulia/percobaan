@@ -191,6 +191,7 @@ service cloud.firestore {
       // PSA diizinkan membaca laporan akuntansi; perubahan jurnal tetap Admin/Keuangan.
       allow read: if isAdminKeuangan() || hasRole(['psa']);
       allow create, update, delete: if isAdminKeuangan();
+      allow create: if hasRole(['psa']) && request.resource.data.sourceCollection == 'pembayaranPiutangUsaha';
     }
     match /kasKeluar/{id} {
       allow read, create: if isApotekStaff();
@@ -208,6 +209,17 @@ service cloud.firestore {
     match /payrollHistory/{id} { allow read, write: if isAdminKeuangan() || hasRole(['psa']); }
     match /payrollPeriode/{id} { allow read, write: if isAdminKeuangan() || hasRole(['psa']); }
     match /piutangKaryawan/{id} { allow read, write: if isAdminKeuangan() || hasRole(['psa']); }
+    // Piutang pelanggan pembukaan buku; pembayaran diposting sebagai jurnal ke akun 1-1300.
+    match /piutangUsaha/{id} {
+      allow read: if isAdminKeuangan() || hasRole(['psa']);
+      allow create, update: if isAdminKeuangan() || hasRole(['psa']);
+      allow delete: if false;
+    }
+    match /pembayaranPiutangUsaha/{id} {
+      allow read: if isAdminKeuangan() || hasRole(['psa']);
+      allow create: if isAdminKeuangan() || hasRole(['psa']);
+      allow update, delete: if false;
+    }
     match /thrTabungan/{id} { allow read, write: if isAdminKeuangan() || hasRole(['psa']); }
     match /thrPembayaranHistory/{id} { allow read, write: if isAdminKeuangan() || hasRole(['psa']); }
     match /thrRekonsiliasi/{id} { allow read, write: if isAdminKeuangan() || hasRole(['psa']); }

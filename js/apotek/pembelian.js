@@ -430,7 +430,7 @@ window.AppApotekPembelian = {
 
         db.collection('pembelian').orderBy('createdAt', 'desc').limit(10).get().then(snap => {
             var riwayat = [];
-            snap.forEach(doc => { var d = doc.data(); d.id = doc.id; riwayat.push(d); });
+            snap.forEach(doc => { var d = doc.data(); d.id = doc.id; if (d.sumberHutang !== 'saldo_awal') riwayat.push(d); });
 
             if (riwayat.length === 0) { container.innerHTML = ''; return; }
 

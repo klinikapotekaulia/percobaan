@@ -134,10 +134,16 @@ assert.equal(employeeReceivablesPayrollUnlinked.balance,null);
 const employeeReceivablesOldPayroll = engine.summarizeEmployeeReceivables([
  {tanggal:'2026-12-20',jumlah:500,status:'belum_lunas'}
 ], '2026-12-31', [
- {tanggalBayar:'2026-12-25',potKasbon:100}
+ {tanggalBayar:'2026-12-25',bulan:'2026-12',potKasbon:100}
 ]);
 assert.equal(employeeReceivablesOldPayroll.verified,true);
 assert.equal(employeeReceivablesOldPayroll.balance,500);
+// Payroll Desember yang baru dibayar 1 Januari tetap termasuk penyelesaian buku lama.
+const employeeReceivablesOldPeriodPaidAfterCutoff = engine.summarizeEmployeeReceivables([], '2027-01-31', [
+ {tanggalBayar:'2027-01-01',bulan:'2026-12',potKasbon:825000}
+]);
+assert.equal(employeeReceivablesOldPeriodPaidAfterCutoff.verified,true);
+assert.equal(employeeReceivablesOldPeriodPaidAfterCutoff.balance,0);
 
 const journalPeriod = engine.summarizeJournal([
  {tanggal:'2026-12-31',akunKredit:'4-1100',kredit:900},

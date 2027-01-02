@@ -75,17 +75,17 @@ window.AppKeuanganDashboardKeuangan = {
 
         var pTrx = db.collection('transaksi').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         var pKasKeluarBulan = db.collection('kasKeluar').where('status', '==', 'approved').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
-        var pKasKeluarSemua = db.collection('kasKeluar').where('status', '==', 'approved').where('tanggal', '>=', '2027-01-01').where('tanggal', '<=', endDate).get();
+        var pKasKeluarSemua = db.collection('kasKeluar').where('status', '==', 'approved').get();
         var pKasKeluarPending = db.collection('kasKeluar').where('status', '==', 'pending').get();
         var pBeliStok = db.collection('pembelian').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
-        var pBeliSemua = db.collection('pembelian').where('tanggal', '>=', '2027-01-01').where('tanggal', '<=', endDate).get();
+        var pBeliSemua = db.collection('pembelian').get();
         var pGaji = db.collection('payrollHistory').where('bulan', '==', bulan).get();
         var pPiutang = db.collection('piutangKaryawan').get();
         // INTEGRASI: pendapatan non-operasional (modul Pendapatan Lain - sewa, bunga bank, komisi, dll)
         var pPendapatanLain = db.collection('pendapatanLain').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         var pKasMasuk = db.collection('kasMasuk').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         var pSaldoAwal = db.collection('saldoAwal').get();
-        var pReturHutang = db.collection('retur').where('status', '==', 'dikonfirmasi').where('tanggal', '>=', '2027-01-01').where('tanggal', '<=', endDate).get().catch(function(error) {
+        var pReturHutang = db.collection('retur').where('status', '==', 'dikonfirmasi').get().catch(function(error) {
             console.warn('[Dashboard Keuangan] Gagal memuat data retur; saldo utang pemasok tidak dapat diverifikasi:', error && (error.message || error));
             return { docs: [], sourceAvailable: false };
         });
@@ -325,21 +325,7 @@ window.AppKeuanganDashboardKeuangan = {
         r.beliSemua.forEach(function(b) {
             if (b.statusPelunasan === 'menunggu_approve') hutangMenunggu += (b.totalHarga || b.nominal || 0);
         });
-        // Sebelum dokumen pembukaan v2 tersedia, pertahankan ringkasan lama agar
-        // dashboard tidak menampilkan nol seolah-olah saldo utang sudah terverifikasi.
-        if (!openingBook) {
-            hutangCount = 0;
-            hutangBelumLunas = 0;
-            r.beliSemua.forEach(function(b) {
-                var val = b.totalHarga || b.nominal || 0;
-                if (b.statusPelunasan !== 'lunas' && b.statusPelunasan !== 'ditolak' && b.statusPelunasan !== 'menunggu_approve') {
-                    hutangBelumLunas += val;
-                    hutangCount++;
-                }
-            });
-        }
-
-        // Piutang karyawan dihitung sesuai posisi pada akhir periode terpilih.
+        // Tanpa pembukaan buku atau sumber lengkap, saldo utang tetap null/tidak terverifikasi.\n\n        // Piutang karyawan dihitung sesuai posisi pada akhir periode terpilih.
         var employeeReceivables = MesinKeuangan.summarizeEmployeeReceivables(r.piutang, r.endDate);
         var piutangBelumLunas = employeeReceivables.verified ? employeeReceivables.balance : null;
         var piutangCount = employeeReceivables.verified ? employeeReceivables.count : 0;

@@ -495,7 +495,7 @@
       totalDebit += debit; totalCredit += credit;
     });
     if (!Object.keys(coa).length) errors.push('Saldo akun neraca belum diisi.');
-    if (Math.round(totalDebit) !== Math.round(totalCredit)) errors.push('Saldo pembukaan tidak seimbang: total debit dan kredit harus sama.');
+    if (totalDebit !== totalCredit) errors.push('Saldo pembukaan tidak seimbang: total debit dan kredit harus sama.');
     var bankTotal = Object.keys(accountBalances).reduce(function (sum, id) { return sum + accountBalances[id]; }, 0);
     var cashCoa = coa['1-1100'] || { debit: 0, credit: 0 };
     var liquidCoa = coa['1-1200'] || { debit: 0, credit: 0 };

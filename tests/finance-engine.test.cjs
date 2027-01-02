@@ -268,6 +268,10 @@ assert.equal(engine.createOpeningBook({
  coaBalances:{'1-1100':{debit:1000},'1-1200':{debit:5750},'3-1000':{credit:6750}}
 }).valid,false);
 assert.equal(engine.createOpeningBook({
+ effectiveDate:'2027-01-01',cash:0.4,qris:0,bankAccounts:[],
+ coaBalances:{'1-1100':{debit:0.4},'1-1200':{debit:0},'2-1100':{credit:0.3}}
+}).valid,false);
+assert.equal(engine.createOpeningBook({
  effectiveDate:'2027-01-01',cash:999,qris:250,
  bankAccounts:[{id:'bca-01',amount:4000}],
  coaBalances:{'1-1100':{debit:1000},'1-1200':{debit:4250},'3-1000':{credit:5250}}

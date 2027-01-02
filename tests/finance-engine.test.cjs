@@ -1,6 +1,14 @@
 const assert = require('node:assert/strict');
 require('../js/keuangan/mesinKeuangan.js');
 const engine = globalThis.MesinKeuangan;
+
+// Regression guard: legacy saldoAwal rows must never seed the new accounting ledger.
+const fs = require('node:fs');
+const accountingSource = fs.readFileSync(require.resolve('../js/keuangan/akuntansi.js'), 'utf8');
+assert.doesNotMatch(
+ accountingSource,
+ /this\\.dataSaldoAwal\\.forEach\\(function\\(sa\\)\\s*\\{\\s*if \\(sa\\.akunId === akunId\\)/
+);
 const result = engine.calculate({
  opening:{cash:1000,qris:200,bank:5000,effectiveDate:'2027-01-01'},
  income:[

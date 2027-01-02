@@ -700,14 +700,14 @@ window.AppKeuanganAkuntansi = {
         var opening = this.dataSaldoAwal.find(function(sa) {
             return sa && sa.schemaVersion === 2 && sa.jenis === 'pembukaan_buku' && sa.status === 'posted';
         });
-        if (opening && opening.coaBalances && opening.coaBalances[akunId]) {
+        var openingDate = opening ? MesinKeuangan.dateKey(opening.tanggalEfektif) : null;
+        var reportEndDate = MesinKeuangan.periodEndDate(this.currentMonth);
+        if (opening && openingDate && reportEndDate && openingDate <= reportEndDate &&
+            opening.coaBalances && opening.coaBalances[akunId]) {
             var openingRow = opening.coaBalances[akunId];
             saldo = (Number(openingRow.debit) || 0) - (Number(openingRow.credit) || 0);
-        } else {
-            this.dataSaldoAwal.forEach(function(sa) {
-                if (sa.akunId === akunId) saldo = (sa.tipe === 'debit') ? sa.nominal : -sa.nominal;
-            });
         }
+        // Saldo legacy dan saldo pembukaan yang belum efektif tidak boleh masuk laporan historis.
 
         var html = '<table class="w-full text-xs"><thead><tr class="bg-slate-50 dark:bg-slate-900 text-slate-500 uppercase">';
         html += '<th class="px-3 py-3 text-left">Tanggal</th><th class="px-3 py-3 text-left">Keterangan</th><th class="px-3 py-3 text-right">Debit</th><th class="px-3 py-3 text-right">Kredit</th><th class="px-3 py-3 text-right">Saldo</th>';
@@ -1300,9 +1300,8 @@ window.AppKeuanganAkuntansi = {
         if (opening && openingDate && reportEndDate && openingDate <= reportEndDate && opening.coaBalances && opening.coaBalances[akunId]) {
             var openingRow = opening.coaBalances[akunId];
             saldo = (Number(openingRow.debit) || 0) - (Number(openingRow.credit) || 0);
-        } else if (!opening) {
-            this.dataSaldoAwal.forEach(function(sa) { if (sa.akunId === akunId) saldo = (sa.tipe === 'debit') ? sa.nominal : -sa.nominal; });
         }
+        // Jangan fallback ke saldoAwal legacy ketika pembukaan buku v2 belum berlaku.
 
         var data = [['Buku Besar: ' + akunId + ' - ' + akun.nama], ['Periode: ' + this.currentMonth], [], ['Tanggal', 'Keterangan', 'Debit', 'Kredit', 'Saldo']];
         data.push(['', 'Saldo Awal', '', '', (saldo >= 0 ? saldo : -saldo) + ' (' + (saldo >= 0 ? 'D' : 'K') + ')']);

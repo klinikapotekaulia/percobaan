@@ -13,6 +13,8 @@ assert.match(accountingSource, /openingDate && reportEndDate && openingDate <= r
 const ledgerDetailSource = accountingSource.split('renderBukuBesarDetail: function() {')[1].split('exportBukuBesarExcel: function() {')[0];
 assert.match(ledgerDetailSource, /journalDate <= reportEndDate/);
 assert.match(ledgerDetailSource, /journalDate >= openingDate/);
+assert.match(accountingSource, /Math\\.abs\\(totalAset - totalPasiva\\) > 0\\.01/);
+assert.ok(accountingSource.includes('Per " + new Date(MesinKeuangan.periodEndDate(this.currentMonth)'));
 const dashboardSource = fs.readFileSync(require.resolve('../js/keuangan/dashboardKeuangan.js'), 'utf8');
 assert.ok(dashboardSource.includes("var pBeliSemua = db.collection('pembelian').get();"));
 assert.ok(dashboardSource.includes("var pReturHutang = db.collection('retur').where('status', '==', 'dikonfirmasi').get()"));

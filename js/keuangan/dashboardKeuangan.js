@@ -86,8 +86,8 @@ window.AppKeuanganDashboardKeuangan = {
         var pKasMasuk = db.collection('kasMasuk').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         var pSaldoAwal = db.collection('saldoAwal').get();
         var pReturHutang = db.collection('retur').where('status', '==', 'dikonfirmasi').where('tanggal', '>=', '2027-01-01').where('tanggal', '<=', endDate).get().catch(function(error) {
-            console.warn('[Dashboard Keuangan] Gagal memuat data retur; laporan tetap dilanjutkan tanpa data retur:', error && (error.message || error));
-            return { docs: [] };
+            console.warn('[Dashboard Keuangan] Gagal memuat data retur; saldo utang pemasok tidak dapat diverifikasi:', error && (error.message || error));
+            return { docs: [], sourceAvailable: false };
         });
 
         Promise.all([pTrx, pKasKeluarBulan, pKasKeluarSemua, pKasKeluarPending, pBeliStok, pBeliSemua, pGaji, pPiutang, pPendapatanLain, pKasMasuk, pSaldoAwal, pReturHutang])
@@ -105,6 +105,7 @@ window.AppKeuanganDashboardKeuangan = {
                     kasMasuk: self._toArr(results[9]),
                     saldoAwal: self._toArr(results[10]),
                     returHutang: self._toArr(results[11]),
+                    returHutangAvailable: results[11].sourceAvailable !== false,
                     startDate: startDate,
                     endDate: endDate,
                     bulan: bulan
@@ -316,6 +317,7 @@ window.AppKeuanganDashboardKeuangan = {
             purchases: r.beliSemua,
             payments: r.kasKeluarSemua,
             returns: r.returHutang,
+            sourcesComplete: r.returHutangAvailable !== false,
             endDate: r.endDate
         });
         var hutangBelumLunas = supplierLiability.verified ? supplierLiability.balance : null;

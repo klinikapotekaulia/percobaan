@@ -715,7 +715,12 @@ window.AppKeuanganAkuntansi = {
         
         html += '<tr class="border-t font-bold"><td colspan="4" class="px-3 py-2">Saldo Awal</td><td class="px-3 py-2 text-right">' + Utils.formatRupiah(Math.abs(saldo)) + ' (' + (saldo >= 0 ? 'D' : 'K') + ')</td></tr>';
 
-        this.dataJurnal.filter(function(j) { return j.akunDebit === akunId || j.akunKredit === akunId; }).sort(function(a,b){return (a.tanggal||'').localeCompare(b.tanggal||'');}).forEach(function(j) {
+        this.dataJurnal.filter(function(j) {
+            var journalDate = MesinKeuangan.dateKey(j.tanggal);
+            return (j.akunDebit === akunId || j.akunKredit === akunId) &&
+                !!journalDate && !!reportEndDate && journalDate <= reportEndDate &&
+                (!openingDate || journalDate >= openingDate);
+        }).sort(function(a,b){return (a.tanggal||'').localeCompare(b.tanggal||'');}).forEach(function(j) {
             var debit = j.akunDebit === akunId ? (j.debit || 0) : 0;
             var kredit = j.akunKredit === akunId ? (j.kredit || 0) : 0;
             saldo += (debit - kredit);

@@ -6,6 +6,7 @@
 
 window.AppLaporanPendapatanLain = {
     data: [],
+    bankAccounts: [],
 
     KATEGORI_OPTIONS: [
         { value: 'sewa', label: 'Pendapatan Sewa' },
@@ -46,12 +47,18 @@ window.AppLaporanPendapatanLain = {
         }
 
         var self = this;
-        db.collection('pendapatanLain').orderBy('createdAt', 'desc').limit(50).get().then(snap => {
+        Promise.all([
+            db.collection('pendapatanLain').orderBy('createdAt', 'desc').limit(50).get(),
+            db.collection('rekeningSaldo').where('aktif', '==', true).get()
+        ]).then(function(results) {
             self.data = [];
-            snap.forEach(doc => { var d = doc.data(); d.id = doc.id; self.data.push(d); });
+            results[0].forEach(function(doc) { var d = doc.data(); d.id = doc.id; self.data.push(d); });
+            self.bankAccounts = [];
+            results[1].forEach(function(doc) { var d = doc.data(); d.id = doc.id; if (d.tipe === 'bank') self.bankAccounts.push(d); });
+            self.bankAccounts.sort(function(a,b) { return (a.nama || a.bank || a.id).localeCompare(b.nama || b.bank || b.id); });
             self.renderSummary();
             self.renderList();
-        }).catch(err => Utils.toast('Gagal memuat: ' + err.message, 'error'));
+        }).catch(function(err) { Utils.toast('Gagal memuat: ' + err.message, 'error'); });
     },
 
     renderSummary: function() {
@@ -123,6 +130,14 @@ window.AppLaporanPendapatanLain = {
         return found ? found.label : 'Lain-lain';
     },
 
+    toggleAccount: function(method) {
+        var wrap = document.getElementById('pl-bank-wrap');
+        var select = document.getElementById('pl-bank');
+        if (!wrap || !select) return;
+        wrap.classList.toggle('hidden', method !== 'transfer');
+        select.required = method === 'transfer';
+    },
+
     openForm: function() {
         var html = '<div class="p-6">';
         html += '<div class="flex items-center justify-between mb-5"><h3 class="text-lg font-semibold text-gray-800 dark:text-white">Catat Pendapatan Lain</h3><button onclick="Utils.closeModal()" class="p-1.5 hover:bg-slate-100 rounded-lg"><i data-lucide="x" class="w-5 h-5 text-slate-400"></i></button></div>';
@@ -135,7 +150,10 @@ window.AppLaporanPendapatanLain = {
         });
         html += '</select></div>';
 
-        html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Sumber Penerimaan *</label><select id="pl-metode" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm"><option value="cash">Tunai</option><option value="qris">QRIS</option><option value="transfer">Transfer rekening</option></select></div>';
+        html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Sumber Penerimaan *</label><select id="pl-metode" onchange="AppLaporanPendapatanLain.toggleAccount(this.value)" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm"><option value="cash">Tunai</option><option value="qris">QRIS</option><option value="transfer">Transfer rekening</option></select></div>';
+        html += '<div id="pl-bank-wrap" class="hidden"><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Rekening tujuan *</label><select id="pl-bank" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm"><option value="">Pilih rekening</option>';
+        this.bankAccounts.forEach(function(account) { html += '<option value="' + Utils.escapeHtml(account.id) + '">' + Utils.escapeHtml(account.nama || account.bank || account.id) + '</option>'; });
+        html += '</select>' + (this.bankAccounts.length ? '' : '<p class="mt-1 text-xs text-rose-600">Belum ada rekening bank aktif.</p>') + '</div>';
         html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Tanggal *</label><input type="date" id="pl-tanggal" required value="' + Utils.today() + '" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm"></div>';
         html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Keterangan *</label><input type="text" id="pl-ket" required class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm" placeholder="Contoh: Sewa ruang tunggu untuk bazar"></div>';
         html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Jumlah (Rp) *</label><input type="number" id="pl-jumlah" required min="0" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm" placeholder="500000"></div>';
@@ -160,9 +178,15 @@ window.AppLaporanPendapatanLain = {
                                        '#form-pendapatan-lain button[type="submit"]');
         if (!release) return;
 
+        var method = document.getElementById('pl-metode').value || 'cash';
+        var bankId = method === 'transfer' ? document.getElementById('pl-bank').value : null;
+        var bankAccount = bankId ? this.bankAccounts.find(function(account) { return account.id === bankId; }) : null;
+        if (method === 'transfer' && !bankId) { Utils.toast('Pilih rekening tujuan transfer.', 'error'); release(); return; }
         var obj = {
             tanggal: document.getElementById('pl-tanggal').value || Utils.today(),
-            metodeBayar: document.getElementById('pl-metode').value || 'cash',
+            metodeBayar: method,
+            rekeningTujuanId: bankId,
+            rekeningKodeAkun: bankAccount && bankAccount.kodeAkun || null,
             kategori: document.getElementById('pl-kategori').value,
             keterangan: document.getElementById('pl-ket').value.trim(),
             jumlah: parseFloat(document.getElementById('pl-jumlah').value) || 0,

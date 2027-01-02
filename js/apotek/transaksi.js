@@ -13,7 +13,8 @@ window.AppApotekTransaksi = {
     // Pembulatan aktif secara default untuk menjaga perilaku transaksi sebelumnya.
     pakaiPembulatan: true,
     masterObat: [],
-    masterTindakan: [], 
+    masterTindakan: [],
+    bankAccounts: [], 
     pengaturan: null,
     resepList: [],
     antrianList: [],
@@ -531,7 +532,8 @@ window.AppApotekTransaksi = {
             // yang benar-benar masih perlu diproses, bukan seluruh riwayat.
             db.collection('rekamMedis').where('statusResep', '==', 'menunggu').get(),
             db.collection('antrian').where('tanggal', '==', today).get(),
-            db.collection('masterTindakan').where('aktif', '==', true).get()
+            db.collection('masterTindakan').where('aktif', '==', true).get(),
+            db.collection('rekeningSaldo').where('aktif', '==', true).get()
         ]).then(function(results) {
 
             // Master Obat
@@ -546,6 +548,11 @@ window.AppApotekTransaksi = {
             results[4].forEach(function(doc) {
                 var d = doc.data(); d.id = doc.id; self.masterTindakan.push(d);
             });
+            self.bankAccounts = [];
+            results[5].forEach(function(doc) {
+                var d = doc.data(); d.id = doc.id; self.bankAccounts.push(d);
+            });
+            self.bankAccounts.sort(function(a, b) { return (a.nama || a.bank || a.id).localeCompare(b.nama || b.bank || b.id); });
 
             // Pengaturan Pembagian
             if (results[1].exists) {
@@ -624,10 +631,15 @@ window.AppApotekTransaksi = {
         html += '    <div class="flex flex-col gap-3 w-full lg:w-auto">';
         html += '      <div>';
         html += '        <label class="block text-xs font-medium text-slate-500 mb-1">Metode Pembayaran</label>';
-        html += '        <select id="trx-metode-bayar" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg text-sm">';
+        html += '        <select id="trx-metode-bayar" onchange="AppApotekTransaksi.onPaymentMethodChange(this.value)" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg text-sm">';
         html += '          <option value="cash">Cash</option><option value="transfer">Transfer</option><option value="qris">QRIS</option>';
         html += '        </select>';
         html += '      </div>';
+        html += '      <div id="trx-bank-account-wrap" class="hidden"><label class="block text-xs font-medium text-slate-500 mb-1">Rekening tujuan *</label><select id="trx-bank-account" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg text-sm"><option value="">Pilih rekening</option>';
+        this.bankAccounts.forEach(function(account) {
+            html += '<option value="' + Utils.escapeHtml(account.id) + '">' + Utils.escapeHtml(account.nama || account.bank || account.id) + '</option>';
+        });
+        html += '</select>' + (this.bankAccounts.length ? '' : '<p class="mt-1 text-xs text-rose-600">Belum ada rekening bank aktif; transaksi transfer tidak dapat disimpan.</p>') + '</div>';
         html += '      <div id="trx-pembulatan-toggle-wrap" class="' + (this.tipe === 'obat_bebas' ? '' : 'hidden') + ' flex items-center justify-between gap-3 rounded-lg border border-slate-200 dark:border-slate-600 px-3 py-2">';
         html += '        <div><p class="text-xs font-semibold text-gray-700 dark:text-gray-200">Pembulatan total</p><p class="text-[10px] text-slate-500">Naik ke kelipatan Rp 1.000</p></div>';
         html += '        <label class="relative inline-flex items-center cursor-pointer">';
@@ -687,6 +699,15 @@ window.AppApotekTransaksi = {
         this._cartRowSeq = 0;
         this.renderTindakanArea();
         this.hitungTotal();
+    },
+
+    onPaymentMethodChange: function(method) {
+        var wrap = document.getElementById('trx-bank-account-wrap');
+        var select = document.getElementById('trx-bank-account');
+        if (!wrap || !select) return;
+        var isTransfer = method === 'transfer';
+        wrap.classList.toggle('hidden', !isTransfer);
+        select.required = isTransfer;
     },
 
     setPembulatan: function(aktif) {
@@ -1287,6 +1308,14 @@ window.AppApotekTransaksi = {
         var totalRounded = pakaiPembulatan ? Math.ceil(totalRaw / 1000) * 1000 : totalRaw;
         var pembulatan = totalRounded - totalRaw;
         var metodeBayar = document.getElementById('trx-metode-bayar').value;
+        var rekeningTujuanId = null;
+        var rekeningTujuan = null;
+        if (metodeBayar === 'transfer') {
+            var rekeningSelect = document.getElementById('trx-bank-account');
+            rekeningTujuanId = rekeningSelect ? rekeningSelect.value : '';
+            if (!rekeningTujuanId) { Utils.toast('Pilih rekening bank tujuan untuk pembayaran transfer.', 'error'); _resetGuard(); return; }
+            rekeningTujuan = this.bankAccounts.find(function(account) { return account.id === rekeningTujuanId; }) || null;
+        }
 
         var totalPPNKeluaran = 0;
         items.forEach(function(item) {
@@ -1314,6 +1343,8 @@ window.AppApotekTransaksi = {
             pakaiPembulatan: pakaiPembulatan,
             totalAkhir: totalRounded,
             metodeBayar: metodeBayar,
+            rekeningTujuanId: rekeningTujuanId,
+            rekeningKodeAkun: rekeningTujuan && rekeningTujuan.kodeAkun || null,
             totalPPN: totalPPNKeluaran,
             nilaiBersih: totalRounded - totalPPNKeluaran,
             createdAt: firebase.firestore.FieldValue.serverTimestamp()

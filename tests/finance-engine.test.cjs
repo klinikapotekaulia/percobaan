@@ -246,10 +246,12 @@ assert.equal(historical.asOf,'2026-12-05');
 
 const openingValid = engine.createOpeningBook({
  effectiveDate:'2027-01-01',cash:1000,qris:250,
- bankAccounts:[{id:'bca-01',amount:4000},{id:'mandiri-02',amount:1500}],
+ bankAccounts:[{id:'bca-01',amount:4000,coaCode:'1-1210',nama:'BCA'},{id:'mandiri-02',amount:1500,coaCode:'1-1220',nama:'Mandiri'}],
  coaBalances:{
   '1-1100':{debit:1000,credit:0},
-  '1-1200':{debit:5750,credit:0},
+  '1-1200':{debit:250,credit:0},
+  '1-1210':{debit:4000,credit:0},
+  '1-1220':{debit:1500,credit:0},
   '1-1400':{debit:2000,credit:0},
   '2-1100':{debit:0,credit:1750},
   '3-1000':{debit:0,credit:7000}
@@ -261,16 +263,21 @@ assert.equal(engine.createOpeningBook({effectiveDate:'2026-12-31',cash:0,qris:0,
 assert.equal(engine.createOpeningBook({effectiveDate:'2027-01-01',qris:0,bankAccounts:[],coaBalances:{'1-1100':{debit:0},'1-1200':{debit:0}}}).valid,false);
 
 assert.equal(openingValid.record.rekeningBank['bca-01'],4000);
+assert.equal(openingValid.record.rekeningBankCoa['bca-01'],'1-1210');
 assert.equal(openingValid.record.tanggalEfektif,'2027-01-01');
 assert.equal(engine.createOpeningBook({
  effectiveDate:'2027-01-01',cash:1000,qris:250,
- bankAccounts:[{id:'bca-01',amount:4000},{id:'bca-01',amount:1}],
- coaBalances:{'1-1100':{debit:1000},'1-1200':{debit:5750},'3-1000':{credit:6750}}
+ bankAccounts:[{id:'bca-01',amount:4000,coaCode:'1-1210'},{id:'bca-01',amount:1,coaCode:'1-1220'}],
+ coaBalances:{'1-1100':{debit:1000},'1-1200':{debit:250},'1-1210':{debit:4000},'1-1220':{debit:1},'3-1000':{credit:5251}}
+}).valid,false);
+assert.equal(engine.createOpeningBook({
+ effectiveDate:'2027-01-01',cash:0.4,qris:0,bankAccounts:[],
+ coaBalances:{'1-1100':{debit:0.4},'1-1200':{debit:0},'2-1100':{credit:0.3}}
 }).valid,false);
 assert.equal(engine.createOpeningBook({
  effectiveDate:'2027-01-01',cash:999,qris:250,
- bankAccounts:[{id:'bca-01',amount:4000}],
- coaBalances:{'1-1100':{debit:1000},'1-1200':{debit:4250},'3-1000':{credit:5250}}
+ bankAccounts:[{id:'bca-01',amount:4000,coaCode:'1-1210'}],
+ coaBalances:{'1-1100':{debit:1000},'1-1200':{debit:250},'1-1210':{debit:4000},'3-1000':{credit:5250}}
 }).valid,false);
 const accountLedger=engine.calculateLedgerBalances({
  opening:openingValid.record,
@@ -343,18 +350,25 @@ assert.equal(payrollPeriodSummary.netProfit,-1200);
 const transferCashToBank = engine.normalizeTransfer({
  tanggal:'2026-12-15',nominal:750,dariId:'cash',keId:'bca-01',
  dariNama:'Kas Tunai',keNama:'BCA'
-});
+}, {'bca-01':'1-1210'});
 assert.equal(transferCashToBank.fromCode,'1-1100');
-assert.equal(transferCashToBank.toCode,'1-1200');
+assert.equal(transferCashToBank.toCode,'1-1210');
 assert.equal(transferCashToBank.amount,750);
 const transferBankToBank = engine.normalizeTransfer({
  tanggal:'2026-12-15',nominal:750,dariId:'bca-01',keId:'mandiri-02',
  dariNama:'BCA',keNama:'Mandiri'
-});
-assert.equal(transferBankToBank.fromCode,transferBankToBank.toCode);
+}, {'bca-01':'1-1210','mandiri-02':'1-1220'});
+assert.equal(transferBankToBank.fromCode,'1-1210');
+assert.equal(transferBankToBank.toCode,'1-1220');
 assert.equal(transferBankToBank.fromAccountId,'bca-01');
 assert.equal(transferBankToBank.toAccountId,'mandiri-02');
 assert.equal(transferBankToBank.fromAccountType,'bank');
+assert.equal(engine.normalizeTransfer({tanggal:'2026-12-15',nominal:750,dariId:'bca-01',keId:'qris',dariNama:'BCA',keNama:'QRIS'}).fromCode,null);
+assert.equal(engine.normalizeTransfer({tanggal:'2026-12-15',nominal:750,dariId:'1-1210',keId:'qris',dariNama:'BCA',keNama:'QRIS'}).fromCode,'1-1210');
+assert.equal(engine.paymentCoaCode({metodeBayar:'qris'},{}),'1-1200');
+assert.equal(engine.paymentCoaCode({metodeBayar:'transfer',rekeningId:'bca-01'},{'bca-01':'1-1210'},'incoming'),'1-1210');
+assert.equal(engine.paymentCoaCode({metodeBayar:'transfer',rekeningKodeAkun:'1-1220'},{},'incoming'),'1-1220');
+assert.equal(engine.paymentCoaCode({metodeBayar:'transfer'},{},'incoming'),null);
 
 
 

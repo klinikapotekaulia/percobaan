@@ -5,6 +5,7 @@
 
 window.AppLaporanPengeluaran = {
     data: [],
+    bankAccounts: [],
 
     render: function() {
         var role = window.currentRole || 'apotek';
@@ -28,11 +29,17 @@ window.AppLaporanPengeluaran = {
     init: function() {
         var self = this;
         // Ambil 50 pengeluaran terbaru
-        db.collection('kasKeluar').orderBy('createdAt', 'desc').limit(50).get().then(snap => {
+        Promise.all([
+            db.collection('kasKeluar').orderBy('createdAt', 'desc').limit(50).get(),
+            db.collection('rekeningSaldo').where('aktif', '==', true).get()
+        ]).then(function(results) {
             self.data = [];
-            snap.forEach(doc => { var d = doc.data(); d.id = doc.id; self.data.push(d); });
+            results[0].forEach(function(doc) { var d = doc.data(); d.id = doc.id; self.data.push(d); });
+            self.bankAccounts = [];
+            results[1].forEach(function(doc) { var d = doc.data(); d.id = doc.id; if (d.tipe === 'bank') self.bankAccounts.push(d); });
+            self.bankAccounts.sort(function(a,b) { return (a.nama || a.bank || a.id).localeCompare(b.nama || b.bank || b.id); });
             self.renderList();
-        }).catch(err => Utils.toast('Gagal memuat: ' + err.message, 'error'));
+        }).catch(function(err) { Utils.toast('Gagal memuat: ' + err.message, 'error'); });
     },
 
     renderList: function() {
@@ -101,6 +108,9 @@ window.AppLaporanPengeluaran = {
         html += '  <option value="1-2200" data-label="Peralatan Apotek & Furniture">Peralatan Apotek & Furniture (Aset Tetap - Meja, Kursi, Lemari Kaca, AC, dll)</option>';
         html += '  <option value="5-3000" data-label="Beban Lain-lain">Beban Lain-lain (Beban Non-Operasional)</option>';
         html += '</select></div>';
+        html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Sumber dana *</label><select id="pe-sumber" required class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm"><option value="cash">Kas tunai</option><option value="qris">QRIS</option>';
+        this.bankAccounts.forEach(function(account) { html += '<option value="' + Utils.escapeHtml(account.id) + '">' + Utils.escapeHtml(account.nama || account.bank || account.id) + '</option>'; });
+        html += '</select></div>';
         html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Keterangan *</label><input type="text" id="pe-ket" required class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm" placeholder="Contoh: Beli kertas A4 2 rim"></div>';
         html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Jumlah (Rp) *</label><input type="number" id="pe-jumlah" required min="0" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm" placeholder="50000"></div>';
         
@@ -133,10 +143,16 @@ window.AppLaporanPengeluaran = {
         var label = selectedOpt.getAttribute('data-label') || 'Operasional';
         var akunDebit = catSelect.value;
 
+        var sourceId = document.getElementById('pe-sumber').value;
+        var sourceAccount = this.bankAccounts.find(function(account) { return account.id === sourceId; }) || null;
         var obj = {
             tanggal: Utils.today(), // FIX: pakai tanggal lokal, bukan UTC
             kategori: label,
             akunDebit: akunDebit,
+            akunKas: sourceId,
+            metodePembayaran: sourceId === 'cash' ? 'tunai' : (sourceId === 'qris' ? 'qris' : 'transfer'),
+            rekeningId: ['cash','qris'].includes(sourceId) ? null : sourceId,
+            rekeningKodeAkun: sourceAccount && sourceAccount.kodeAkun || null,
             keterangan: document.getElementById('pe-ket').value.trim(),
             jumlah: parseFloat(document.getElementById('pe-jumlah').value) || 0,
             status: 'pending',
@@ -181,6 +197,11 @@ window.AppLaporanPengeluaran = {
             html += '  <option value="' + opt.value + '" data-label="' + Utils.escapeHtml(opt.label) + '"' + selected + '>' + Utils.escapeHtml(opt.label) + ' (' + Utils.escapeHtml(opt.desc) + ')</option>';
         });
         html += '</select></div>';
+        var selectedSource = item.akunKas || item.rekeningId || 'cash';
+        html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Sumber dana *</label><select id="pe-edit-sumber" required class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm">';
+        [['cash','Kas tunai'],['qris','QRIS']].forEach(function(pair) { html += '<option value="' + pair[0] + '"' + (selectedSource === pair[0] ? ' selected' : '') + '>' + pair[1] + '</option>'; });
+        this.bankAccounts.forEach(function(account) { var value = account.id; html += '<option value="' + Utils.escapeHtml(value) + '"' + (selectedSource === value ? ' selected' : '') + '>' + Utils.escapeHtml(account.nama || account.bank || account.id) + '</option>'; });
+        html += '</select></div>';
 
         html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Tanggal *</label><input type="date" id="pe-edit-tanggal" required value="' + (item.tanggal || Utils.today()) + '" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm"></div>';
         html += '<div><label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Keterangan *</label><input type="text" id="pe-edit-ket" required value="' + Utils.escapeHtml(item.keterangan || '') + '" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm"></div>';
@@ -211,6 +232,8 @@ window.AppLaporanPengeluaran = {
         var label = selectedOpt.getAttribute('data-label') || 'Operasional';
         var akunDebit = catSelect.value;
 
+        var editSourceId = document.getElementById('pe-edit-sumber').value;
+        var editSourceAccount = this.bankAccounts.find(function(account) { return account.id === editSourceId; }) || null;
         var jumlahBaru = parseFloat(document.getElementById('pe-edit-jumlah').value) || 0;
         if (jumlahBaru <= 0) { Utils.toast('Jumlah harus lebih dari 0', 'error'); return; }
 
@@ -218,6 +241,10 @@ window.AppLaporanPengeluaran = {
             tanggal: document.getElementById('pe-edit-tanggal').value || Utils.today(),
             kategori: label,
             akunDebit: akunDebit,
+            akunKas: editSourceId,
+            metodePembayaran: editSourceId === 'cash' ? 'tunai' : (editSourceId === 'qris' ? 'qris' : 'transfer'),
+            rekeningId: ['cash','qris'].includes(editSourceId) ? null : editSourceId,
+            rekeningKodeAkun: editSourceAccount && editSourceAccount.kodeAkun || null,
             keterangan: document.getElementById('pe-edit-ket').value.trim(),
             jumlah: jumlahBaru,
             edited: true,

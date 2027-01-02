@@ -5,6 +5,7 @@
 
 window.AppApotekPembelian = {
     obatList: [],
+    bankAccounts: [],
 
     render: function() {
         var html = '<div class="page-enter max-w-5xl">';
@@ -16,12 +17,15 @@ window.AppApotekPembelian = {
     },
 
     init: function() {
-        DataCache.getObat().then(snap => {
+        Promise.all([DataCache.getObat(), db.collection('rekeningSaldo').where('aktif', '==', true).get()]).then(function(results) {
             AppApotekPembelian.obatList = [];
-            snap.forEach(doc => { var d = doc.data(); d.id = doc.id; AppApotekPembelian.obatList.push(d); });
-            AppApotekPembelian.obatList.sort((a, b) => (a.namaObat || '').localeCompare(b.namaObat || ''));
+            results[0].forEach(function(doc) { var d = doc.data(); d.id = doc.id; AppApotekPembelian.obatList.push(d); });
+            AppApotekPembelian.obatList.sort(function(a, b) { return (a.namaObat || '').localeCompare(b.namaObat || ''); });
+            AppApotekPembelian.bankAccounts = [];
+            results[1].forEach(function(doc) { var d = doc.data(); d.id = doc.id; if (d.tipe === 'bank') AppApotekPembelian.bankAccounts.push(d); });
+            AppApotekPembelian.bankAccounts.sort(function(a, b) { return (a.nama || a.bank || a.id).localeCompare(b.nama || b.bank || b.id); });
             AppApotekPembelian.renderForm();
-        }).catch(err => Utils.toast('Gagal memuat: ' + err.message, 'error'));
+        }).catch(function(err) { Utils.toast('Gagal memuat: ' + err.message, 'error'); });
     },
 
     renderForm: function() {
@@ -38,8 +42,11 @@ window.AppApotekPembelian = {
         // TAMBAHAN: METODE PEMBAYARAN
         html += '<div><label class="block text-xs font-medium text-slate-500 mb-1">Metode Bayar *</label>';
         html += '<select id="beli-metode" onchange="AppApotekPembelian.toggleKredit()" class="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg text-sm" required>';
-        html += '<option value="tunai">Tunai (Cash)</option>';
+        html += '<option value="tunai">Tunai (Kas)</option><option value="qris">QRIS</option><option value="transfer">Transfer rekening</option>';
         html += '<option value="kredit">Kredit (Tempo)</option>';
+        html += '</select></div>';
+        html += '<div id="beli-rekening-wrapper" class="hidden"><label class="block text-xs font-medium text-slate-500 mb-1">Rekening sumber *</label><select id="beli-rekening" class="w-full px-3 py-2 border border-slate-300 dark:bg-slate-700 dark:text-white rounded-lg text-sm"><option value="">Pilih rekening</option>';
+        this.bankAccounts.forEach(function(account) { html += '<option value="' + Utils.escapeHtml(account.id) + '">' + Utils.escapeHtml(account.nama || account.bank || account.id) + '</option>'; });
         html += '</select></div>';
         html += '</div>';
 
@@ -82,11 +89,11 @@ window.AppApotekPembelian = {
     toggleKredit: function() {
         var metode = document.getElementById('beli-metode').value;
         var wrapper = document.getElementById('beli-kredit-wrapper');
-        if (metode === 'kredit') {
-            wrapper.classList.remove('hidden');
-        } else {
-            wrapper.classList.add('hidden');
-        }
+        var rekeningWrap = document.getElementById('beli-rekening-wrapper');
+        var rekeningSelect = document.getElementById('beli-rekening');
+        if (wrapper) wrapper.classList.toggle('hidden', metode !== 'kredit');
+        if (rekeningWrap) rekeningWrap.classList.toggle('hidden', metode !== 'transfer');
+        if (rekeningSelect) rekeningSelect.required = metode === 'transfer';
     },
 
     addItem: function() {
@@ -188,6 +195,12 @@ window.AppApotekPembelian = {
             Utils.toast('Lengkapi semua data header', 'error');
             _resetGuard(); return;
         }
+        var rekeningId = metode === 'transfer' ? document.getElementById('beli-rekening').value : null;
+        if (metode === 'transfer' && !rekeningId) {
+            Utils.toast('Pilih rekening sumber untuk pembayaran transfer.', 'error');
+            _resetGuard(); return;
+        }
+        var rekeningSumber = rekeningId ? this.bankAccounts.find(function(account) { return account.id === rekeningId; }) : null;
         if (metode === 'kredit' && !jatuhTempo) {
             Utils.toast('Jatuh tempo wajib diisi untuk pembelian kredit', 'error');
             _resetGuard(); return;
@@ -300,6 +313,9 @@ window.AppApotekPembelian = {
                     tanggal: tgl,
                     supplier: supplier,
                     metodePembayaran: metode,
+                    rekeningId: rekeningId,
+                    akunSumberId: rekeningId,
+                    rekeningKodeAkun: rekeningSumber && rekeningSumber.kodeAkun || null,
                     jatuhTempo: metode === 'kredit' ? jatuhTempo : null,
                     statusPelunasan: metode === 'kredit' ? 'belum_lunas' : 'lunas',
                     items: itemsFinal,

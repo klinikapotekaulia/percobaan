@@ -609,10 +609,23 @@
   // Saldo piutang karyawan dihitung berdasarkan posisi pada tanggal laporan,
   // bukan hanya status terkini. Pelunasan setelah tanggal laporan tetap dianggap
   // belum lunas pada tanggal historis tersebut.
-  function summarizeEmployeeReceivables(rows, endDate) {
+  function summarizeEmployeeReceivables(rows, endDate, payrollRows) {
     var cutoff = dateKey(endDate);
     var balance = 0, count = 0, warnings = [];
+    var openingDate = '2027-01-01';
     if (!cutoff) warnings.push('Tanggal akhir laporan piutang tidak valid.');
+    safeArray(payrollRows).forEach(function(row) {
+      var deduction = firstAmount(row, ['potKasbon']);
+      if (deduction <= 0) return;
+      var payrollDate = dateKey(row && (row.tanggalBayar || row.tanggal || row.createdAt));
+      if (!payrollDate) {
+        warnings.push('Tanggal potongan kasbon payroll tidak tersedia; saldo piutang belum dapat diverifikasi.');
+        return;
+      }
+      if (cutoff && payrollDate >= openingDate && payrollDate <= cutoff) {
+        warnings.push('Potongan kasbon payroll belum tertaut ke catatan piutang individual; saldo piutang belum dapat diverifikasi.');
+      }
+    });
     safeArray(rows).forEach(function(row) {
       var createdDate = dateKey(row && (row.tanggal || row.createdAt));
       if (!createdDate) {

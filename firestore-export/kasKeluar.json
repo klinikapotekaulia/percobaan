@@ -1,6 +1,5 @@
 [
   {
-    "id": "0EEWPN24h99pj9qucicd",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: APOTEK NUSANTARA (Faktur TJ261100041)",
     "kategori": "Hutang Usaha",
@@ -15,10 +14,10 @@
     "createdAt": {
       "_seconds": 1798287997,
       "_nanoseconds": 262000000
-    }
+    },
+    "id": "0EEWPN24h99pj9qucicd"
   },
   {
-    "id": "0PhoERVw2fn0NjpSSH6l",
     "tanggal": "2026-10-12",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -34,10 +33,10 @@
       "_seconds": 1793178511,
       "_nanoseconds": 416000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "0PhoERVw2fn0NjpSSH6l"
   },
   {
-    "id": "0QzZo9ucp3QdLnLTYzWf",
     "tanggal": "2026-07-22",
     "referenceId": "QAhml4tLWpFJDGO8a3Yu",
     "status": "approved",
@@ -48,10 +47,10 @@
       "_seconds": 1784688216,
       "_nanoseconds": 996000000
     },
-    "jumlah": 584271
+    "jumlah": 584271,
+    "id": "0QzZo9ucp3QdLnLTYzWf"
   },
   {
-    "id": "0xqs4CuSulWIoxyGwrQT",
     "tanggal": "2026-07-31",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -67,10 +66,10 @@
       "_seconds": 1785505536,
       "_nanoseconds": 575000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "0xqs4CuSulWIoxyGwrQT"
   },
   {
-    "id": "16vpBE8wQYmJo5JPq9jF",
     "tanggal": "2026-09-25",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -86,10 +85,10 @@
       "_seconds": 1790397077,
       "_nanoseconds": 894000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "16vpBE8wQYmJo5JPq9jF"
   },
   {
-    "id": "1Cl9SdUIVxhn9iKaC2nq",
     "tanggal": "2026-11-30",
     "keterangan": "Pelunasan Hutang: PT. MARGA NUSANTARA JAYA (Faktur 14A0284)",
     "kategori": "Hutang Usaha",
@@ -104,10 +103,10 @@
     "createdAt": {
       "_seconds": 1796025981,
       "_nanoseconds": 215000000
-    }
+    },
+    "id": "1Cl9SdUIVxhn9iKaC2nq"
   },
   {
-    "id": "1iWROAvpxq2Bz5BaOv95",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
     "jumlah": 10000,
@@ -123,10 +122,10 @@
       "_seconds": 1785422128,
       "_nanoseconds": 809000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "1iWROAvpxq2Bz5BaOv95"
   },
   {
-    "id": "1icWILp1efWsXWy3NKy9",
     "tanggal": "2026-11-07",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -142,10 +141,10 @@
       "_seconds": 1794228532,
       "_nanoseconds": 261000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "1icWILp1efWsXWy3NKy9"
   },
   {
-    "id": "2WwxweOWApMJPlMDqMp8",
     "tanggal": "2026-08-06",
     "keterangan": "Pelunasan Hutang: PT  CARMELLA GUSTAVINDO (Faktur E260709769)",
     "kategori": "Hutang Usaha",
@@ -158,10 +157,10 @@
     "createdAt": {
       "_seconds": 1786006805,
       "_nanoseconds": 2000000
-    }
+    },
+    "id": "2WwxweOWApMJPlMDqMp8"
   },
   {
-    "id": "2fjQfNtUYb9r2uIKoO75",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - dr Rini (Periode 30 Okt 2026 s/d 30 Nov 2026)",
@@ -179,10 +178,10 @@
     "createdAt": {
       "_seconds": 1796056361,
       "_nanoseconds": 738000000
-    }
+    },
+    "id": "2fjQfNtUYb9r2uIKoO75"
   },
   {
-    "id": "2hpizzatQuegbR2ipWds",
     "tanggal": "2026-12-31",
     "kategori": "Beban Operasional",
     "akunDebit": "5-2300",
@@ -198,10 +197,10 @@
       "_seconds": 1798731227,
       "_nanoseconds": 199000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "2hpizzatQuegbR2ipWds"
   },
   {
-    "id": "3054Ssm8FrJLIao7HOOv",
     "tanggal": "2026-09-25",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -212,10 +211,10 @@
     "createdAt": {
       "_seconds": 1790326221,
       "_nanoseconds": 998000000
-    }
+    },
+    "id": "3054Ssm8FrJLIao7HOOv"
   },
   {
-    "id": "3De2UEkTKb3zkSal9siV",
     "tanggal": "2026-11-30",
     "keterangan": "Pelunasan Hutang: PT. SAPTA SARI TAMA (Faktur 2612061046839)",
     "kategori": "Hutang Usaha",
@@ -230,10 +229,10 @@
     "createdAt": {
       "_seconds": 1796025976,
       "_nanoseconds": 602000000
-    }
+    },
+    "id": "3De2UEkTKb3zkSal9siV"
   },
   {
-    "id": "3H9RAl0NSKT5AhJuqFVB",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 26092003122934)",
     "kategori": "Hutang Usaha",
@@ -248,10 +247,10 @@
     "createdAt": {
       "_seconds": 1798287964,
       "_nanoseconds": 722000000
-    }
+    },
+    "id": "3H9RAl0NSKT5AhJuqFVB"
   },
   {
-    "id": "3WLJ4XweZfKSgDQ0wYid",
     "inputOleh": "Apotek",
     "keterangan": "Pembelian Alat-Alat Kebersihan",
     "jumlah": 60000,
@@ -266,10 +265,10 @@
       "_seconds": 1784687799,
       "_nanoseconds": 274000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "3WLJ4XweZfKSgDQ0wYid"
   },
   {
-    "id": "3h9p18uQglAwYxmV2mRe",
     "tanggal": "2026-11-25",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -285,10 +284,10 @@
       "_seconds": 1796025937,
       "_nanoseconds": 424000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "3h9p18uQglAwYxmV2mRe"
   },
   {
-    "id": "3lDk8c1J7ZIolVZwFoM5",
     "referenceId": "j6Tlu6QXMGV2pjtmwgnf",
     "status": "approved",
     "inputOleh": "Admin Utama",
@@ -299,10 +298,10 @@
       "_seconds": 1784688250,
       "_nanoseconds": 261000000
     },
-    "jumlah": 860493
+    "jumlah": 860493,
+    "id": "3lDk8c1J7ZIolVZwFoM5"
   },
   {
-    "id": "3pJOMoChC5xHjx4JAv7H",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 26092003122934)",
     "kategori": "Hutang Usaha",
@@ -317,10 +316,10 @@
     "createdAt": {
       "_seconds": 1798287957,
       "_nanoseconds": 223000000
-    }
+    },
+    "id": "3pJOMoChC5xHjx4JAv7H"
   },
   {
-    "id": "3zMVkTL0uAmsVykmq2PO",
     "tanggal": "2026-10-12",
     "kategori": "Peralatan Apotek & Furniture",
     "akunDebit": "1-2200",
@@ -336,10 +335,10 @@
       "_seconds": 1793178517,
       "_nanoseconds": 745000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "3zMVkTL0uAmsVykmq2PO"
   },
   {
-    "id": "4aKKYpYS9eR6Cv6MMp1y",
     "tanggal": "2026-08-03",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -355,10 +354,10 @@
       "_seconds": 1786006675,
       "_nanoseconds": 190000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "4aKKYpYS9eR6Cv6MMp1y"
   },
   {
-    "id": "5X5hsQWAh6xYjWsOl7vH",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Nadia Riska Septiani (Periode 1 Des 2026 s/d 31 Des 2026)",
@@ -376,10 +375,10 @@
     "createdAt": {
       "_seconds": 1798731178,
       "_nanoseconds": 906000000
-    }
+    },
+    "id": "5X5hsQWAh6xYjWsOl7vH"
   },
   {
-    "id": "5eLL9V9yGbW4ePKB2MKr",
     "kategori": "Peralatan Apotek & Furniture",
     "keterangan": "Pembelian Suhu",
     "akunDebit": "1-2200",
@@ -395,10 +394,10 @@
       "_seconds": 1788750972,
       "_nanoseconds": 289000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "5eLL9V9yGbW4ePKB2MKr"
   },
   {
-    "id": "5gln4rJB4aBc5mkx4ePk",
     "kategori": "gaji",
     "keterangan": "Pembayaran Gaji Karyawan - Mia (Periode 1 Jul 2026 s/d 31 Jul 2026)",
     "jumlah": 1843242.51125,
@@ -412,10 +411,10 @@
     "createdAt": {
       "_seconds": 1785526303,
       "_nanoseconds": 447000000
-    }
+    },
+    "id": "5gln4rJB4aBc5mkx4ePk"
   },
   {
-    "id": "6U9LxMbso1Ux7tCwG8ZK",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Mira (Periode 1 Des 2026 s/d 31 Des 2026)",
@@ -433,10 +432,10 @@
     "createdAt": {
       "_seconds": 1798731178,
       "_nanoseconds": 906000000
-    }
+    },
+    "id": "6U9LxMbso1Ux7tCwG8ZK"
   },
   {
-    "id": "6WjwHuSZ1XGpfPafhbUk",
     "tanggal": "2026-10-29",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -452,10 +451,10 @@
       "_seconds": 1796054964,
       "_nanoseconds": 744000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "6WjwHuSZ1XGpfPafhbUk"
   },
   {
-    "id": "6j5RUfd4NfjjqT64Xcdm",
     "tanggal": "2026-11-16",
     "kategori": "Peralatan Apotek & Furniture",
     "akunDebit": "1-2200",
@@ -471,10 +470,10 @@
       "_seconds": 1796025952,
       "_nanoseconds": 655000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "6j5RUfd4NfjjqT64Xcdm"
   },
   {
-    "id": "7G2y5reFpoJSIm2Min7J",
     "tanggal": "2026-09-29",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -485,10 +484,10 @@
     "createdAt": {
       "_seconds": 1790676674,
       "_nanoseconds": 527000000
-    }
+    },
+    "id": "7G2y5reFpoJSIm2Min7J"
   },
   {
-    "id": "7XfuxPFDVxHQtlYkQAC3",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: PT. PENTA VALENT TBK (Faktur 40-0208-26-0008979)",
     "kategori": "Hutang Usaha",
@@ -503,10 +502,10 @@
     "createdAt": {
       "_seconds": 1798287984,
       "_nanoseconds": 947000000
-    }
+    },
+    "id": "7XfuxPFDVxHQtlYkQAC3"
   },
   {
-    "id": "7kDfjlJl6wMlipCSC6du",
     "tanggal": "2026-10-19",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -522,10 +521,10 @@
       "_seconds": 1793178542,
       "_nanoseconds": 958000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "7kDfjlJl6wMlipCSC6du"
   },
   {
-    "id": "8ACojykQ7ucZL2dysXAH",
     "tanggal": "2026-07-24",
     "inputOleh": "Andilla",
     "kategori": "Harian",
@@ -540,10 +539,10 @@
       "_seconds": 1784887524,
       "_nanoseconds": 626000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "8ACojykQ7ucZL2dysXAH"
   },
   {
-    "id": "8DCIAW8BkXInjFJ3oSXx",
     "tanggal": "2026-09-24",
     "kategori": "Peralatan Apotek & Furniture",
     "akunDebit": "1-2200",
@@ -559,10 +558,10 @@
       "_seconds": 1790235324,
       "_nanoseconds": 448000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "8DCIAW8BkXInjFJ3oSXx"
   },
   {
-    "id": "8IJXHgA5dmsCe7nTuyXU",
     "tanggal": "2026-10-27",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -578,10 +577,10 @@
       "_seconds": 1793178557,
       "_nanoseconds": 598000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "8IJXHgA5dmsCe7nTuyXU"
   },
   {
-    "id": "8U3WXvRCf8OgyWGKsxJc",
     "tanggal": "2026-09-07",
     "inputOleh": "Andilla",
     "akunDebit": "1-2100",
@@ -597,10 +596,10 @@
       "_seconds": 1789556162,
       "_nanoseconds": 947000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "8U3WXvRCf8OgyWGKsxJc"
   },
   {
-    "id": "8qflzJsEDc8fjHiDZK6k",
     "tanggal": "2026-11-12",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -616,10 +615,10 @@
       "_seconds": 1796025954,
       "_nanoseconds": 41000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "8qflzJsEDc8fjHiDZK6k"
   },
   {
-    "id": "9X8IcUBVfD4q7wOWpBDg",
     "tanggal": "2026-08-21",
     "kategori": "Beban Operasional",
     "akunDebit": "5-2300",
@@ -635,10 +634,10 @@
       "_seconds": 1787369374,
       "_nanoseconds": 554000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "9X8IcUBVfD4q7wOWpBDg"
   },
   {
-    "id": "9lVDbLv5uhVsfEqUIA8N",
     "keterangan": "Pelunasan Faktur: THDAK4RK",
     "inputOleh": "Mia",
     "tanggal": "2026-09-04",
@@ -649,10 +648,10 @@
       "_seconds": 1788486893,
       "_nanoseconds": 925000000
     },
-    "jumlah": 60175
+    "jumlah": 60175,
+    "id": "9lVDbLv5uhVsfEqUIA8N"
   },
   {
-    "id": "A0qtyTaRLv9i4VPJsJaq",
     "tanggal": "2026-10-03",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -668,10 +667,10 @@
       "_seconds": 1793178453,
       "_nanoseconds": 166000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "A0qtyTaRLv9i4VPJsJaq"
   },
   {
-    "id": "A2uDTvB8lq7Y1UGSJYLx",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Sri Mulyati (Periode 1 Sep 2026 s/d 30 Sep 2026)",
@@ -689,10 +688,10 @@
     "createdAt": {
       "_seconds": 1790819416,
       "_nanoseconds": 877000000
-    }
+    },
+    "id": "A2uDTvB8lq7Y1UGSJYLx"
   },
   {
-    "id": "AAvGsvN1TibOpTNWIbhz",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - dr Rini (Periode 29 Sep 2026 s/d 29 Okt 2026)",
@@ -710,10 +709,10 @@
     "createdAt": {
       "_seconds": 1793238871,
       "_nanoseconds": 892000000
-    }
+    },
+    "id": "AAvGsvN1TibOpTNWIbhz"
   },
   {
-    "id": "AR85koOlQfGYWbnf5hME",
     "tanggal": "2026-08-06",
     "keterangan": "Pelunasan Hutang: PT MARGA NUSANTARA JAYA (Faktur 02255-08961)",
     "kategori": "Hutang Usaha",
@@ -726,10 +725,10 @@
     "createdAt": {
       "_seconds": 1786006800,
       "_nanoseconds": 973000000
-    }
+    },
+    "id": "AR85koOlQfGYWbnf5hME"
   },
   {
-    "id": "AZurRezOz0qujTuqHLZr",
     "tanggal": "2026-07-15",
     "kategori": "Harian",
     "keterangan": "PT. PITUTUR LUHUR (Habat Ali (Konsinyasi))",
@@ -744,10 +743,10 @@
       "_seconds": 1784688297,
       "_nanoseconds": 712000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "AZurRezOz0qujTuqHLZr"
   },
   {
-    "id": "AhUrWCPfPsjw3sc8TlxY",
     "tanggal": "2026-10-27",
     "kategori": "Beban Operasional",
     "akunDebit": "5-2300",
@@ -763,10 +762,10 @@
       "_seconds": 1793178553,
       "_nanoseconds": 20000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "AhUrWCPfPsjw3sc8TlxY"
   },
   {
-    "id": "Ak2Au55jWFhkvazo9mW4",
     "tanggal": "2026-10-30",
     "keterangan": "Pelunasan Hutang: PT. Merapi Utama Pharma (Faktur 260201020217)",
     "kategori": "Hutang Usaha",
@@ -781,10 +780,10 @@
     "createdAt": {
       "_seconds": 1793353508,
       "_nanoseconds": 699000000
-    }
+    },
+    "id": "Ak2Au55jWFhkvazo9mW4"
   },
   {
-    "id": "B8YLY8G6kKFrdcnntfz0",
     "jumlah": 455000,
     "kategori": "Harian",
     "inputOleh": "Apotek",
@@ -799,10 +798,10 @@
       "_seconds": 1784886976,
       "_nanoseconds": 443000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "B8YLY8G6kKFrdcnntfz0"
   },
   {
-    "id": "BEQYkWoK0X0bdy7pqeNk",
     "kategori": "Beban Lain-lain",
     "jumlah": 119000,
     "akunDebit": "5-3000",
@@ -818,10 +817,10 @@
       "_seconds": 1785422126,
       "_nanoseconds": 248000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "BEQYkWoK0X0bdy7pqeNk"
   },
   {
-    "id": "BZAQMx0i8ea9mS0Hv628",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 2609203122934)",
     "kategori": "Hutang Usaha",
@@ -836,10 +835,10 @@
     "createdAt": {
       "_seconds": 1798287949,
       "_nanoseconds": 106000000
-    }
+    },
+    "id": "BZAQMx0i8ea9mS0Hv628"
   },
   {
-    "id": "BhEMCFSz6Gaoj5rp62ru",
     "tanggal": "2026-12-11",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -855,10 +854,10 @@
       "_seconds": 1797158553,
       "_nanoseconds": 451000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "BhEMCFSz6Gaoj5rp62ru"
   },
   {
-    "id": "BhGqAeyr59pjPSWOnt3I",
     "tanggal": "2026-11-30",
     "keterangan": "Pelunasan Hutang: PT. MARGA NUSANTARA JAYA (Faktur 14A0284)",
     "kategori": "Hutang Usaha",
@@ -873,10 +872,10 @@
     "createdAt": {
       "_seconds": 1796025990,
       "_nanoseconds": 422000000
-    }
+    },
+    "id": "BhGqAeyr59pjPSWOnt3I"
   },
   {
-    "id": "Bo98FU3eH8BYVTLfQu5S",
     "tanggal": "2026-12-28",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -892,10 +891,10 @@
       "_seconds": 1798548267,
       "_nanoseconds": 339000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "Bo98FU3eH8BYVTLfQu5S"
   },
   {
-    "id": "Bynlpnq57MwkuygCKl8o",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Mira (Periode 1 Sep 2026 s/d 30 Sep 2026)",
@@ -913,10 +912,10 @@
     "createdAt": {
       "_seconds": 1790819302,
       "_nanoseconds": 463000000
-    }
+    },
+    "id": "Bynlpnq57MwkuygCKl8o"
   },
   {
-    "id": "C7FbwgHpfEqqBqMi6EhJ",
     "tanggal": "2026-10-12",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -932,10 +931,10 @@
       "_seconds": 1793178520,
       "_nanoseconds": 317000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "C7FbwgHpfEqqBqMi6EhJ"
   },
   {
-    "id": "CFBFDJ7h8OFEcgY5feFg",
     "tanggal": "2026-10-30",
     "keterangan": "Pelunasan Hutang: PT. TRIYANTO SUKSES MANDIRI (Faktur FT426009605)",
     "kategori": "Hutang Usaha",
@@ -950,10 +949,10 @@
     "createdAt": {
       "_seconds": 1793353520,
       "_nanoseconds": 704000000
-    }
+    },
+    "id": "CFBFDJ7h8OFEcgY5feFg"
   },
   {
-    "id": "CSUXg7JfS8D29jaocO4N",
     "tanggal": "2026-07-11",
     "kategori": "Harian",
     "keterangan": "Pembelian Tempat Obat",
@@ -968,10 +967,10 @@
       "_seconds": 1783776030,
       "_nanoseconds": 873000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "CSUXg7JfS8D29jaocO4N"
   },
   {
-    "id": "CSkguFhWtDjbNtRPxC7F",
     "tanggal": "2026-07-13",
     "kategori": "Harian",
     "keterangan": "Pembelian Klip Plastik Obat",
@@ -986,10 +985,10 @@
       "_seconds": 1784686597,
       "_nanoseconds": 84000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "CSkguFhWtDjbNtRPxC7F"
   },
   {
-    "id": "CcJKf1s9V27TokXQ5INU",
     "tanggal": "2026-08-03",
     "kategori": "Beban Operasional",
     "akunDebit": "5-2300",
@@ -1005,10 +1004,10 @@
       "_seconds": 1785809818,
       "_nanoseconds": 722000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "CcJKf1s9V27TokXQ5INU"
   },
   {
-    "id": "Cky8ULCR4uqd7lLbXvzu",
     "jumlah": 75000,
     "akunDebit": "5-3000",
     "inputOleh": "Andilla",
@@ -1024,10 +1023,10 @@
       "_seconds": 1789556170,
       "_nanoseconds": 828000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "Cky8ULCR4uqd7lLbXvzu"
   },
   {
-    "id": "CmmMVLDTqzVglv1OWJ1a",
     "tanggal": "2026-08-14",
     "keterangan": "Pelunasan Hutang: PT SAPTA SARI TAMA (Faktur 2612061029324)",
     "kategori": "Hutang Usaha",
@@ -1040,10 +1039,10 @@
     "createdAt": {
       "_seconds": 1786671363,
       "_nanoseconds": 375000000
-    }
+    },
+    "id": "CmmMVLDTqzVglv1OWJ1a"
   },
   {
-    "id": "CwrviS2e19zpLSIKcecx",
     "tanggal": "2026-11-09",
     "keterangan": "Pelunasan Hutang: MENSA BINASUKSES PT (Faktur CD261179969)",
     "kategori": "Hutang Usaha",
@@ -1058,10 +1057,10 @@
     "createdAt": {
       "_seconds": 1794228457,
       "_nanoseconds": 30000000
-    }
+    },
+    "id": "CwrviS2e19zpLSIKcecx"
   },
   {
-    "id": "D0qaJPVArDQWpNm144EF",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Nadia Riska Septiani (Periode 1 Nov 2026 s/d 30 Nov 2026)",
@@ -1079,10 +1078,10 @@
     "createdAt": {
       "_seconds": 1796056361,
       "_nanoseconds": 738000000
-    }
+    },
+    "id": "D0qaJPVArDQWpNm144EF"
   },
   {
-    "id": "D8b4sP3aYthBt5cnfAKu",
     "tanggal": "2026-09-22",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -1098,10 +1097,10 @@
       "_seconds": 1790235317,
       "_nanoseconds": 518000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "D8b4sP3aYthBt5cnfAKu"
   },
   {
-    "id": "DLUvCwlzDCQ3ob2fUNUu",
     "tanggal": "2026-10-30",
     "keterangan": "Pelunasan Hutang: UD. DUTA AIR MENTARI (Faktur FT326001777)",
     "kategori": "Hutang Usaha",
@@ -1116,10 +1115,10 @@
     "createdAt": {
       "_seconds": 1793342493,
       "_nanoseconds": 772000000
-    }
+    },
+    "id": "DLUvCwlzDCQ3ob2fUNUu"
   },
   {
-    "id": "Dgin2QvpTmapPvhQhBvF",
     "tanggal": "2026-08-19",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -1135,10 +1134,10 @@
       "_seconds": 1787133645,
       "_nanoseconds": 216000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "Dgin2QvpTmapPvhQhBvF"
   },
   {
-    "id": "E01Qwyc7lITsU65IEo9q",
     "kategori": "Hutang Usaha",
     "tipeArusKas": "pelunasan_hutang",
     "inputOleh": "Deplover",
@@ -1152,10 +1151,10 @@
     "createdAt": {
       "_seconds": 1788177792,
       "_nanoseconds": 106000000
-    }
+    },
+    "id": "E01Qwyc7lITsU65IEo9q"
   },
   {
-    "id": "EBkYwgdeavIuJT86ZhVD",
     "tanggal": "2026-11-03",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -1171,10 +1170,10 @@
       "_seconds": 1794228541,
       "_nanoseconds": 394000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "EBkYwgdeavIuJT86ZhVD"
   },
   {
-    "id": "EjCNCQGK8Glc8Ow4q3cC",
     "tanggal": "2026-07-22",
     "referenceId": "Vd35QESI6nuxlJyhmmCz",
     "status": "approved",
@@ -1185,10 +1184,10 @@
       "_seconds": 1784688202,
       "_nanoseconds": 574000000
     },
-    "jumlah": 587160
+    "jumlah": 587160,
+    "id": "EjCNCQGK8Glc8Ow4q3cC"
   },
   {
-    "id": "F1G5GUZvWXCXNM0FZxMY",
     "tanggal": "2026-07-30",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -1204,10 +1203,10 @@
       "_seconds": 1785422132,
       "_nanoseconds": 815000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "F1G5GUZvWXCXNM0FZxMY"
   },
   {
-    "id": "FT1a8uvSOeMBkuhj8Sti",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - dr Rini (Periode 1 Des 2026 s/d 31 Des 2026)",
@@ -1225,10 +1224,10 @@
     "createdAt": {
       "_seconds": 1798731178,
       "_nanoseconds": 906000000
-    }
+    },
+    "id": "FT1a8uvSOeMBkuhj8Sti"
   },
   {
-    "id": "FrUXFMBAszx0yOSEGsF7",
     "tanggal": "2026-07-07",
     "kategori": "Harian",
     "keterangan": "Yakult",
@@ -1243,10 +1242,10 @@
       "_seconds": 1783428018,
       "_nanoseconds": 466000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "FrUXFMBAszx0yOSEGsF7"
   },
   {
-    "id": "Fsj6xVC7vPKD5xE9MzuF",
     "tanggal": "2026-08-12",
     "keterangan": "Pelunasan Hutang: UD. DUTA AIR MENTARI (Faktur FT426001706)",
     "kategori": "Hutang Usaha",
@@ -1259,10 +1258,10 @@
     "createdAt": {
       "_seconds": 1786469217,
       "_nanoseconds": 439000000
-    }
+    },
+    "id": "Fsj6xVC7vPKD5xE9MzuF"
   },
   {
-    "id": "GnT0qpsIrNgu2MTfFnbC",
     "tanggal": "2026-08-04",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -1278,10 +1277,10 @@
       "_seconds": 1786006651,
       "_nanoseconds": 211000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "GnT0qpsIrNgu2MTfFnbC"
   },
   {
-    "id": "GzL0E354lxrAjve3HxCT",
     "tanggal": "2026-10-05",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -1297,10 +1296,10 @@
       "_seconds": 1793178462,
       "_nanoseconds": 882000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "GzL0E354lxrAjve3HxCT"
   },
   {
-    "id": "HLGmUz2RrNpcfXSCuS0d",
     "tanggal": "2026-10-01",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -1316,10 +1315,10 @@
       "_seconds": 1792840587,
       "_nanoseconds": 715000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "HLGmUz2RrNpcfXSCuS0d"
   },
   {
-    "id": "HQkm7q4450KUZGV9Ydm1",
     "tanggal": "2026-12-23",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -1335,10 +1334,10 @@
       "_seconds": 1798287885,
       "_nanoseconds": 860000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "HQkm7q4450KUZGV9Ydm1"
   },
   {
-    "id": "Hse5DLgQk7K3YBRkNNI0",
     "tanggal": "2026-09-19",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -1354,10 +1353,10 @@
       "_seconds": 1790235306,
       "_nanoseconds": 733000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "Hse5DLgQk7K3YBRkNNI0"
   },
   {
-    "id": "IW08zodPzXPnEPLkzZDy",
     "tanggal": "2026-10-12",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -1373,10 +1372,10 @@
       "_seconds": 1793178514,
       "_nanoseconds": 968000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "IW08zodPzXPnEPLkzZDy"
   },
   {
-    "id": "IveusnrDNsglyELhsIRI",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 26091603004348)",
     "kategori": "Hutang Usaha",
@@ -1391,10 +1390,10 @@
     "createdAt": {
       "_seconds": 1798287944,
       "_nanoseconds": 793000000
-    }
+    },
+    "id": "IveusnrDNsglyELhsIRI"
   },
   {
-    "id": "JCee8SnBSFZIlgtZXv4X",
     "tanggal": "2026-07-11",
     "kategori": "Harian",
     "keterangan": "Pembelian Tempat Obat",
@@ -1409,10 +1408,10 @@
       "_seconds": 1783776028,
       "_nanoseconds": 418000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "JCee8SnBSFZIlgtZXv4X"
   },
   {
-    "id": "JOSgTCW8s9RhDPx7OUG9",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Sri Mulyati (Periode 16 Okt 2026 s/d 31 Okt 2026)",
@@ -1430,10 +1429,10 @@
     "createdAt": {
       "_seconds": 1793796728,
       "_nanoseconds": 567000000
-    }
+    },
+    "id": "JOSgTCW8s9RhDPx7OUG9"
   },
   {
-    "id": "JT1Bi84A1MenQLivjRcm",
     "tanggal": "2026-07-06",
     "kategori": "Bulanan",
     "keterangan": "Sampah",
@@ -1448,10 +1447,10 @@
       "_seconds": 1783324722,
       "_nanoseconds": 705000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "JT1Bi84A1MenQLivjRcm"
   },
   {
-    "id": "JWc9fhVNK7eYKmOATOY4",
     "tanggal": "2026-11-30",
     "keterangan": "Pelunasan Hutang: PT. SAPTA SARI TAMA (Faktur 2612061048153)",
     "kategori": "Hutang Usaha",
@@ -1466,10 +1465,10 @@
     "createdAt": {
       "_seconds": 1796025984,
       "_nanoseconds": 813000000
-    }
+    },
+    "id": "JWc9fhVNK7eYKmOATOY4"
   },
   {
-    "id": "JtaqPTqsiMuc73Ki0seZ",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Sri Mulyati (Periode 1 Nov 2026 s/d 30 Nov 2026)",
@@ -1487,10 +1486,10 @@
     "createdAt": {
       "_seconds": 1796056361,
       "_nanoseconds": 738000000
-    }
+    },
+    "id": "JtaqPTqsiMuc73Ki0seZ"
   },
   {
-    "id": "KCwVSZjmCE9hS9rqlqbp",
     "tanggal": "2026-08-03",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -1506,10 +1505,10 @@
       "_seconds": 1786006670,
       "_nanoseconds": 840000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "KCwVSZjmCE9hS9rqlqbp"
   },
   {
-    "id": "KDKnLCgJOHNUldvYTcvS",
     "tanggal": "2026-09-04",
     "akunDebit": "1-1500",
     "kategori": "Perlengkapan & ATK",
@@ -1525,10 +1524,10 @@
       "_seconds": 1788750975,
       "_nanoseconds": 885000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "KDKnLCgJOHNUldvYTcvS"
   },
   {
-    "id": "KKHcSM2dNpPCWkXmLJpQ",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Andilla (Periode 1 Sep 2026 s/d 30 Sep 2026)",
@@ -1546,10 +1545,10 @@
     "createdAt": {
       "_seconds": 1790819474,
       "_nanoseconds": 657000000
-    }
+    },
+    "id": "KKHcSM2dNpPCWkXmLJpQ"
   },
   {
-    "id": "KuMd9kdJdIzTSPMNnk90",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Andilla (Periode 1 Des 2026 s/d 31 Des 2026)",
@@ -1567,10 +1566,10 @@
     "createdAt": {
       "_seconds": 1798731178,
       "_nanoseconds": 906000000
-    }
+    },
+    "id": "KuMd9kdJdIzTSPMNnk90"
   },
   {
-    "id": "KwHV4p0CVygwQHtlq35H",
     "tanggal": "2026-12-03",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -1586,10 +1585,10 @@
       "_seconds": 1797158543,
       "_nanoseconds": 421000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "KwHV4p0CVygwQHtlq35H"
   },
   {
-    "id": "LYIjGsffCeNqnmfeypyS",
     "tanggal": "2026-10-30",
     "keterangan": "Pelunasan Hutang: PT. Triyanto Sukses Mandiri (Faktur FT426009027)",
     "kategori": "Hutang Usaha",
@@ -1604,10 +1603,10 @@
     "createdAt": {
       "_seconds": 1793353505,
       "_nanoseconds": 813000000
-    }
+    },
+    "id": "LYIjGsffCeNqnmfeypyS"
   },
   {
-    "id": "LvD1aC5tNmDoMvtCHwtz",
     "tanggal": "2026-10-30",
     "keterangan": "Pelunasan Hutang: PT. MERAPI UTAMA PHARMA (Faktur 260201019083)",
     "kategori": "Hutang Usaha",
@@ -1622,10 +1621,10 @@
     "createdAt": {
       "_seconds": 1793353497,
       "_nanoseconds": 773000000
-    }
+    },
+    "id": "LvD1aC5tNmDoMvtCHwtz"
   },
   {
-    "id": "M23OUHNQn3bwtEIoYKBi",
     "tanggal": "2026-08-10",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -1641,10 +1640,10 @@
       "_seconds": 1786775108,
       "_nanoseconds": 40000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "M23OUHNQn3bwtEIoYKBi"
   },
   {
-    "id": "M4Brgz8P9m8VVby6ua2V",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: PT. PENTA VALENT TBK (Faktur 40-0208-26-0008980)",
     "kategori": "Hutang Usaha",
@@ -1659,10 +1658,10 @@
     "createdAt": {
       "_seconds": 1798287988,
       "_nanoseconds": 267000000
-    }
+    },
+    "id": "M4Brgz8P9m8VVby6ua2V"
   },
   {
-    "id": "M9GvRVTzEeMIH6TEo0rY",
     "tanggal": "2026-08-06",
     "keterangan": "Pelunasan Hutang: PT MARGA NUSANTARA JAYA (Faktur 02253-08961)",
     "kategori": "Hutang Usaha",
@@ -1675,10 +1674,10 @@
     "createdAt": {
       "_seconds": 1786006790,
       "_nanoseconds": 338000000
-    }
+    },
+    "id": "M9GvRVTzEeMIH6TEo0rY"
   },
   {
-    "id": "ML5PKxEZ8YGT3Fg86hdf",
     "tanggal": "2026-07-22",
     "referenceId": "msjXo6HXeWXXg4WEnxKF",
     "status": "approved",
@@ -1689,10 +1688,10 @@
       "_seconds": 1784688195,
       "_nanoseconds": 606000000
     },
-    "jumlah": 256709
+    "jumlah": 256709,
+    "id": "ML5PKxEZ8YGT3Fg86hdf"
   },
   {
-    "id": "MZaE1QcY5ERcfV2oL5b6",
     "jumlah": 75000,
     "inputOleh": "Andilla",
     "akunDebit": "1-1500",
@@ -1708,10 +1707,10 @@
       "_seconds": 1789556168,
       "_nanoseconds": 49000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "MZaE1QcY5ERcfV2oL5b6"
   },
   {
-    "id": "MjwlqkMEpLtuwUYZ480b",
     "tanggal": "2026-10-30",
     "keterangan": "Pelunasan Hutang: PT. APL (Faktur 8222152790)",
     "kategori": "Hutang Usaha",
@@ -1726,10 +1725,10 @@
     "createdAt": {
       "_seconds": 1793353503,
       "_nanoseconds": 287000000
-    }
+    },
+    "id": "MjwlqkMEpLtuwUYZ480b"
   },
   {
-    "id": "MmXK4wfXn2nrNz9cygUJ",
     "tanggal": "2026-07-14",
     "kategori": "Harian",
     "keterangan": "Pembelian Tempat Obat",
@@ -1744,10 +1743,10 @@
       "_seconds": 1784687825,
       "_nanoseconds": 364000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "MmXK4wfXn2nrNz9cygUJ"
   },
   {
-    "id": "MzsUGbXXGqEN4dOFgKKR",
     "tanggal": "2026-08-11",
     "kategori": "Beban Operasional",
     "akunDebit": "5-2300",
@@ -1763,10 +1762,10 @@
       "_seconds": 1786469251,
       "_nanoseconds": 696000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "MzsUGbXXGqEN4dOFgKKR"
   },
   {
-    "id": "N0boAIqcpfn2ud2xejUb",
     "status": "approved",
     "inputOleh": "Admin Utama",
     "tanggal": "2026-07-21",
@@ -1777,10 +1776,10 @@
       "_seconds": 1784615546,
       "_nanoseconds": 890000000
     },
-    "jumlah": 71200
+    "jumlah": 71200,
+    "id": "N0boAIqcpfn2ud2xejUb"
   },
   {
-    "id": "N6GDHdSkcM41aGWLmuPk",
     "status": "approved",
     "inputOleh": "Deplover",
     "role": "keuangan",
@@ -1794,10 +1793,10 @@
     "createdAt": {
       "_seconds": 1788177763,
       "_nanoseconds": 973000000
-    }
+    },
+    "id": "N6GDHdSkcM41aGWLmuPk"
   },
   {
-    "id": "NbwKqRd88cvMdmxLAmkd",
     "referenceId": "PbfDyuoOpHQ1MW0zx72S",
     "status": "approved",
     "inputOleh": "Admin Utama",
@@ -1808,10 +1807,10 @@
       "_seconds": 1784688225,
       "_nanoseconds": 192000000
     },
-    "jumlah": 344819
+    "jumlah": 344819,
+    "id": "NbwKqRd88cvMdmxLAmkd"
   },
   {
-    "id": "Ncvvc4EdySKpKmR80GlM",
     "kategori": "gaji",
     "keterangan": "Pembayaran Gaji Karyawan - Mira (Periode 1 Jul 2026 s/d 31 Jul 2026)",
     "jumlah": 876346.77675,
@@ -1825,10 +1824,10 @@
     "createdAt": {
       "_seconds": 1785526343,
       "_nanoseconds": 87000000
-    }
+    },
+    "id": "Ncvvc4EdySKpKmR80GlM"
   },
   {
-    "id": "NdrYBc1DQp4x2CgOFmda",
     "referenceId": "T6TMA0lu83bWLbmDgJEo",
     "status": "approved",
     "tipeArusKas": "pelunasan_hutang",
@@ -1842,10 +1841,10 @@
     "createdAt": {
       "_seconds": 1788177773,
       "_nanoseconds": 815000000
-    }
+    },
+    "id": "NdrYBc1DQp4x2CgOFmda"
   },
   {
-    "id": "O9wbzsHMHYQ8sC4AzWJa",
     "tanggal": "2026-07-09",
     "kategori": "Harian",
     "keterangan": "PT ENSEVAL PUTERA MEGATRADING Tbk.  (-retur)",
@@ -1860,10 +1859,10 @@
       "_seconds": 1783776033,
       "_nanoseconds": 5000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "O9wbzsHMHYQ8sC4AzWJa"
   },
   {
-    "id": "OHb06EwPYL71JjaoE2hV",
     "tanggal": "2026-09-23",
     "kategori": "Peralatan Apotek & Furniture",
     "akunDebit": "1-2200",
@@ -1879,10 +1878,10 @@
       "_seconds": 1790235319,
       "_nanoseconds": 538000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "OHb06EwPYL71JjaoE2hV"
   },
   {
-    "id": "ObX2bhFFeCSQIwEslvwJ",
     "tanggal": "2026-08-06",
     "keterangan": "Pelunasan Hutang: PT  CARMELLA GUSTAVINDO (Faktur E260709187)",
     "kategori": "Hutang Usaha",
@@ -1895,10 +1894,10 @@
     "createdAt": {
       "_seconds": 1786006859,
       "_nanoseconds": 686000000
-    }
+    },
+    "id": "ObX2bhFFeCSQIwEslvwJ"
   },
   {
-    "id": "Oc7MvPW4M3JuGHtJT42A",
     "tanggal": "2026-10-31",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -1914,10 +1913,10 @@
       "_seconds": 1794228548,
       "_nanoseconds": 657000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "Oc7MvPW4M3JuGHtJT42A"
   },
   {
-    "id": "PAeP1lBskyqi2wsoepSK",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - dr Ani Masrifah (Periode 1 Des 2026 s/d 31 Des 2026)",
@@ -1935,10 +1934,10 @@
     "createdAt": {
       "_seconds": 1798731178,
       "_nanoseconds": 906000000
-    }
+    },
+    "id": "PAeP1lBskyqi2wsoepSK"
   },
   {
-    "id": "PFYaKprDUDpZeg0BcU7t",
     "kategori": "gaji",
     "keterangan": "Pembayaran Gaji Karyawan - dr Rini (Periode 2 Agu 2026 s/d 19 Agu 2026)",
     "jumlah": 182000,
@@ -1952,10 +1951,10 @@
     "createdAt": {
       "_seconds": 1787133617,
       "_nanoseconds": 3000000
-    }
+    },
+    "id": "PFYaKprDUDpZeg0BcU7t"
   },
   {
-    "id": "PFhyEI7xXKRyzF5f5rwm",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 2609203122934)",
     "kategori": "Hutang Usaha",
@@ -1970,10 +1969,10 @@
     "createdAt": {
       "_seconds": 1798287959,
       "_nanoseconds": 72000000
-    }
+    },
+    "id": "PFhyEI7xXKRyzF5f5rwm"
   },
   {
-    "id": "PZYvuK8fLJ24StyWxiAf",
     "tanggal": "2026-08-31",
     "tipeArusKas": "gaji_payroll",
     "status": "approved",
@@ -1988,10 +1987,10 @@
     "createdAt": {
       "_seconds": 1788697742,
       "_nanoseconds": 226000000
-    }
+    },
+    "id": "PZYvuK8fLJ24StyWxiAf"
   },
   {
-    "id": "Pnm1qf0IOpTqNQ6JxO4R",
     "tanggal": "2026-11-09",
     "keterangan": "Pelunasan Hutang: PT. WINGS (Faktur 198271380)",
     "kategori": "Hutang Usaha",
@@ -2006,10 +2005,10 @@
     "createdAt": {
       "_seconds": 1794228453,
       "_nanoseconds": 971000000
-    }
+    },
+    "id": "Pnm1qf0IOpTqNQ6JxO4R"
   },
   {
-    "id": "Px1khWs1Hr3DUQ69GQxJ",
     "tanggal": "2026-12-12",
     "kategori": "Beban Operasional",
     "akunDebit": "5-2300",
@@ -2025,10 +2024,10 @@
       "_seconds": 1797158559,
       "_nanoseconds": 839000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "Px1khWs1Hr3DUQ69GQxJ"
   },
   {
-    "id": "QHWWcnVY6SKQDmeS5ngG",
     "tipeArusKas": "gaji_payroll",
     "diprosesOleh": "Deplover",
     "tanggal": "2026-08-31",
@@ -2043,10 +2042,10 @@
     "createdAt": {
       "_seconds": 1788697712,
       "_nanoseconds": 676000000
-    }
+    },
+    "id": "QHWWcnVY6SKQDmeS5ngG"
   },
   {
-    "id": "QSh0SPnqL5lsc0B0P3ql",
     "tanggal": "2026-08-11",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -2062,10 +2061,10 @@
       "_seconds": 1786469261,
       "_nanoseconds": 847000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "QSh0SPnqL5lsc0B0P3ql"
   },
   {
-    "id": "QXcC5QXTB1txJoMsMe5X",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - dr Rini (Periode 1 Sep 2026 s/d 28 Sep 2026)",
@@ -2080,10 +2079,10 @@
     "createdAt": {
       "_seconds": 1790594494,
       "_nanoseconds": 379000000
-    }
+    },
+    "id": "QXcC5QXTB1txJoMsMe5X"
   },
   {
-    "id": "QtAnKZTFF8KYE5wx4HcV",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - dr. Sindy (Periode 16 Agu 2026 s/d 31 Des 2026)",
@@ -2101,10 +2100,10 @@
     "createdAt": {
       "_seconds": 1798694162,
       "_nanoseconds": 256000000
-    }
+    },
+    "id": "QtAnKZTFF8KYE5wx4HcV"
   },
   {
-    "id": "RA7b6y5vIyPU27JlIt30",
     "tanggal": "2026-08-13",
     "kategori": "Peralatan Apotek & Furniture",
     "akunDebit": "1-2200",
@@ -2120,10 +2119,10 @@
       "_seconds": 1786775099,
       "_nanoseconds": 234000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "RA7b6y5vIyPU27JlIt30"
   },
   {
-    "id": "RRGnpXUFc4X8nMeSV06Z",
     "tanggal": "2026-08-06",
     "keterangan": "Pelunasan Hutang: PT CARMELLA GUSTAVINDO (Faktur A260701514)",
     "kategori": "Hutang Usaha",
@@ -2136,10 +2135,10 @@
     "createdAt": {
       "_seconds": 1785980205,
       "_nanoseconds": 785000000
-    }
+    },
+    "id": "RRGnpXUFc4X8nMeSV06Z"
   },
   {
-    "id": "RbwT9flqcb6507mhh1vL",
     "tanggal": "2026-08-27",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -2155,10 +2154,10 @@
       "_seconds": 1788177458,
       "_nanoseconds": 684000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "RbwT9flqcb6507mhh1vL"
   },
   {
-    "id": "RiOiyCPJy24Kqu3iyHdB",
     "tanggal": "2026-08-03",
     "keterangan": "Pelunasan Hutang: PT MENSA BINASUKSES (Faktur CD260763764)",
     "kategori": "Hutang Usaha",
@@ -2171,10 +2170,10 @@
     "createdAt": {
       "_seconds": 1785775979,
       "_nanoseconds": 309000000
-    }
+    },
+    "id": "RiOiyCPJy24Kqu3iyHdB"
   },
   {
-    "id": "RleznFJeCncfUj7DvzeH",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 2609203122934)",
     "kategori": "Hutang Usaha",
@@ -2189,10 +2188,10 @@
     "createdAt": {
       "_seconds": 1798287951,
       "_nanoseconds": 241000000
-    }
+    },
+    "id": "RleznFJeCncfUj7DvzeH"
   },
   {
-    "id": "Ru5D3BgxvBJOFl6uDdcR",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 26092003122934)",
     "kategori": "Hutang Usaha",
@@ -2207,10 +2206,10 @@
     "createdAt": {
       "_seconds": 1798287955,
       "_nanoseconds": 378000000
-    }
+    },
+    "id": "Ru5D3BgxvBJOFl6uDdcR"
   },
   {
-    "id": "S1LcXi2fKGYnoZ4tmD8o",
     "kategori": "gaji",
     "karyawanId": "YH8jTRBAEz7Q1PBdzpfc",
     "diprosesOleh": "Deplover",
@@ -2225,10 +2224,10 @@
     "createdAt": {
       "_seconds": 1788697620,
       "_nanoseconds": 970000000
-    }
+    },
+    "id": "S1LcXi2fKGYnoZ4tmD8o"
   },
   {
-    "id": "SCSjr8RlzdvXA6fNYvV1",
     "tanggal": "2026-09-02",
     "inputOleh": "Andilla",
     "keterangan": "Sampah",
@@ -2244,10 +2243,10 @@
       "_seconds": 1788750961,
       "_nanoseconds": 290000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "SCSjr8RlzdvXA6fNYvV1"
   },
   {
-    "id": "SKuF29CYKmF7gT61yFXj",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Mira (Periode 1 Nov 2026 s/d 30 Nov 2026)",
@@ -2265,10 +2264,10 @@
     "createdAt": {
       "_seconds": 1796056361,
       "_nanoseconds": 738000000
-    }
+    },
+    "id": "SKuF29CYKmF7gT61yFXj"
   },
   {
-    "id": "SPmp4ZyxfEQlGFx3CIh9",
     "jumlah": 76590,
     "role": "keuangan",
     "keterangan": "Pelunasan Hutang: PT BINA SAN PRIMA (Faktur FKCRB/202607/04653)",
@@ -2282,10 +2281,10 @@
     "createdAt": {
       "_seconds": 1788177789,
       "_nanoseconds": 848000000
-    }
+    },
+    "id": "SPmp4ZyxfEQlGFx3CIh9"
   },
   {
-    "id": "SU0EhxS85qkYIpFxVuCQ",
     "tanggal": "2026-10-15",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -2301,10 +2300,10 @@
       "_seconds": 1793178535,
       "_nanoseconds": 814000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "SU0EhxS85qkYIpFxVuCQ"
   },
   {
-    "id": "Sbftpk0m9qsdrUAStrQE",
     "tanggal": "2026-09-09",
     "akunDebit": "1-2200",
     "jumlah": 163000,
@@ -2320,10 +2319,10 @@
       "_seconds": 1789556181,
       "_nanoseconds": 148000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "Sbftpk0m9qsdrUAStrQE"
   },
   {
-    "id": "T4Wke6SWZakAgSWJ2a5z",
     "tanggal": "2026-08-13",
     "kategori": "Beban Operasional",
     "akunDebit": "5-2300",
@@ -2339,10 +2338,10 @@
       "_seconds": 1786775096,
       "_nanoseconds": 851000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "T4Wke6SWZakAgSWJ2a5z"
   },
   {
-    "id": "TBJNCX9ekrswpeUMRkJL",
     "tanggal": "2026-10-27",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -2358,10 +2357,10 @@
       "_seconds": 1793178566,
       "_nanoseconds": 853000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "TBJNCX9ekrswpeUMRkJL"
   },
   {
-    "id": "TGNSe9EZM6779jSZVEvF",
     "tanggal": "2026-07-06",
     "kategori": "Harian",
     "keterangan": "Pembayaran Stick Cholesterol (Hilda)",
@@ -2371,10 +2370,10 @@
       "_seconds": 1783310962,
       "_nanoseconds": 572000000
     },
-    "status": "rejected"
+    "status": "rejected",
+    "id": "TGNSe9EZM6779jSZVEvF"
   },
   {
-    "id": "TSTH9I20mTCG8Cq3oQvG",
     "tanggal": "2026-12-16",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -2390,10 +2389,10 @@
       "_seconds": 1798287881,
       "_nanoseconds": 438000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "TSTH9I20mTCG8Cq3oQvG"
   },
   {
-    "id": "TWOrgx8qI21X3zVir4pT",
     "tanggal": "2026-10-01",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -2409,10 +2408,10 @@
       "_seconds": 1793178422,
       "_nanoseconds": 8000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "TWOrgx8qI21X3zVir4pT"
   },
   {
-    "id": "TdIdKYhH9nAoHh9dJCMY",
     "tanggal": "2026-07-31",
     "kategori": "Peralatan Apotek & Furniture",
     "akunDebit": "1-2200",
@@ -2428,10 +2427,10 @@
       "_seconds": 1785505542,
       "_nanoseconds": 483000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "TdIdKYhH9nAoHh9dJCMY"
   },
   {
-    "id": "U3bseUkyvQhxkuE5NT6B",
     "tanggal": "2026-10-13",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -2447,10 +2446,10 @@
       "_seconds": 1793178530,
       "_nanoseconds": 658000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "U3bseUkyvQhxkuE5NT6B"
   },
   {
-    "id": "UWjc5nRqeWQKpQ7MWeYR",
     "inputOleh": "Admin Utama",
     "kategori": "Hutang Usaha",
     "keterangan": "Pelunasan Faktur: DAUMVFNX",
@@ -2461,10 +2460,10 @@
       "_seconds": 1784688231,
       "_nanoseconds": 996000000
     },
-    "jumlah": 380444
+    "jumlah": 380444,
+    "id": "UWjc5nRqeWQKpQ7MWeYR"
   },
   {
-    "id": "VE2k2upEdG7j7qGYj3XS",
     "tanggal": "2026-10-05",
     "kategori": "Peralatan Apotek & Furniture",
     "akunDebit": "1-2200",
@@ -2480,10 +2479,10 @@
       "_seconds": 1793178478,
       "_nanoseconds": 259000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "VE2k2upEdG7j7qGYj3XS"
   },
   {
-    "id": "VbCDNL9teGFBoOmIBo4y",
     "tanggal": "2026-11-19",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -2499,10 +2498,10 @@
       "_seconds": 1796025942,
       "_nanoseconds": 188000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "VbCDNL9teGFBoOmIBo4y"
   },
   {
-    "id": "VrlbWTPpGMtkrzPtG1Rj",
     "tanggal": "2026-10-08",
     "kategori": "Peralatan Apotek & Furniture",
     "akunDebit": "1-2200",
@@ -2518,10 +2517,10 @@
       "_seconds": 1793178501,
       "_nanoseconds": 955000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "VrlbWTPpGMtkrzPtG1Rj"
   },
   {
-    "id": "W123mhXqdSZFUvLnq8tF",
     "tanggal": "2026-12-29",
     "keterangan": "Pelunasan Hutang: UD. DUTA AIR MENTARI (Faktur FT426002931)",
     "kategori": "Hutang Usaha",
@@ -2536,10 +2535,10 @@
     "createdAt": {
       "_seconds": 1798548282,
       "_nanoseconds": 205000000
-    }
+    },
+    "id": "W123mhXqdSZFUvLnq8tF"
   },
   {
-    "id": "WLcO4LPTSIski440XiVp",
     "tanggal": "2026-08-10",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -2555,10 +2554,10 @@
       "_seconds": 1786362818,
       "_nanoseconds": 512000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "WLcO4LPTSIski440XiVp"
   },
   {
-    "id": "X0RaroCGk1J8HpvVNrGF",
     "tanggal": "2026-07-06",
     "kategori": "Harian",
     "keterangan": "Materai",
@@ -2573,10 +2572,10 @@
       "_seconds": 1783324781,
       "_nanoseconds": 645000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "X0RaroCGk1J8HpvVNrGF"
   },
   {
-    "id": "X4k3X1HEpRquvTxlIX6B",
     "inputOleh": "Apotek",
     "tanggal": "2026-07-22",
     "keterangan": "Pembelian Sealer",
@@ -2591,10 +2590,10 @@
       "_seconds": 1784886959,
       "_nanoseconds": 818000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "X4k3X1HEpRquvTxlIX6B"
   },
   {
-    "id": "XFceSjpz9PQB5FesKMCR",
     "keterangan": "Pelunasan Hutang: PT SAPTA SARI TAMA (Faktur 2612061028270)",
     "inputOleh": "Owner PSA",
     "tanggal": "2026-07-25",
@@ -2607,10 +2606,10 @@
     "createdAt": {
       "_seconds": 1784944227,
       "_nanoseconds": 905000000
-    }
+    },
+    "id": "XFceSjpz9PQB5FesKMCR"
   },
   {
-    "id": "XKOVBPXFJY1Ddeklcdad",
     "sumberKas": "Kas Utama Klinik & Apotek",
     "kategori": "Hutang Usaha",
     "jumlah": 213120,
@@ -2624,10 +2623,10 @@
     "createdAt": {
       "_seconds": 1788177770,
       "_nanoseconds": 424000000
-    }
+    },
+    "id": "XKOVBPXFJY1Ddeklcdad"
   },
   {
-    "id": "XWYQz24iIhZQQoMiiiHA",
     "tanggal": "2026-11-05",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -2643,10 +2642,10 @@
       "_seconds": 1794228537,
       "_nanoseconds": 110000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "XWYQz24iIhZQQoMiiiHA"
   },
   {
-    "id": "XaIh8pHg6DnkioyZwcdB",
     "inputOleh": "Apotek",
     "keterangan": "PT. MENSA BINASUKSES",
     "kategori": "Harian",
@@ -2661,10 +2660,10 @@
       "_seconds": 1784688309,
       "_nanoseconds": 480000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "XaIh8pHg6DnkioyZwcdB"
   },
   {
-    "id": "XlYkRSbTb50E0OA0mrSH",
     "tanggal": "2026-08-20",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -2680,10 +2679,10 @@
       "_seconds": 1787369376,
       "_nanoseconds": 716000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "XlYkRSbTb50E0OA0mrSH"
   },
   {
-    "id": "Y7JmlYpKczjjLHSKi9oO",
     "kategori": "gaji",
     "keterangan": "Pembayaran Gaji Karyawan - Sri Mulyati (Periode 1 Jul 2026 s/d 31 Jul 2026)",
     "jumlah": 1042666.77675,
@@ -2697,10 +2696,10 @@
     "createdAt": {
       "_seconds": 1785526323,
       "_nanoseconds": 254000000
-    }
+    },
+    "id": "Y7JmlYpKczjjLHSKi9oO"
   },
   {
-    "id": "YUBRKn0rS2yiNBDp1YDG",
     "tanggal": "2026-12-14",
     "kategori": "Peralatan Apotek & Furniture",
     "akunDebit": "1-2200",
@@ -2716,10 +2715,10 @@
       "_seconds": 1798287875,
       "_nanoseconds": 340000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "YUBRKn0rS2yiNBDp1YDG"
   },
   {
-    "id": "YWvb27KYAyXwot07llqL",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 2609203122934)",
     "kategori": "Hutang Usaha",
@@ -2734,10 +2733,10 @@
     "createdAt": {
       "_seconds": 1798287960,
       "_nanoseconds": 891000000
-    }
+    },
+    "id": "YWvb27KYAyXwot07llqL"
   },
   {
-    "id": "YnCNTLDAgfPQ1LcnhAAP",
     "tanggal": "2026-10-30",
     "keterangan": "Pelunasan Hutang: PT. PARIT PADANG GLOBAL (Faktur 3290233277)",
     "kategori": "Hutang Usaha",
@@ -2752,10 +2751,10 @@
     "createdAt": {
       "_seconds": 1793353519,
       "_nanoseconds": 16000000
-    }
+    },
+    "id": "YnCNTLDAgfPQ1LcnhAAP"
   },
   {
-    "id": "ZBJluGHFR42alni3krUO",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Andilla (Periode 1 Okt 2026 s/d 31 Okt 2026)",
@@ -2773,10 +2772,10 @@
     "createdAt": {
       "_seconds": 1793796708,
       "_nanoseconds": 157000000
-    }
+    },
+    "id": "ZBJluGHFR42alni3krUO"
   },
   {
-    "id": "ZawvZEGlmhHU9jvX9Af3",
     "tanggal": "2026-07-15",
     "kategori": "Bulanan",
     "keterangan": "Pembayaran Aplikasi e-Clinic",
@@ -2791,10 +2790,10 @@
       "_seconds": 1784687832,
       "_nanoseconds": 569000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "ZawvZEGlmhHU9jvX9Af3"
   },
   {
-    "id": "ZkNTeAAIhRO6eRMozdzq",
     "role": "keuangan",
     "tanggal": "2026-08-31",
     "inputOleh": "Deplover",
@@ -2808,10 +2807,10 @@
     "createdAt": {
       "_seconds": 1788177781,
       "_nanoseconds": 833000000
-    }
+    },
+    "id": "ZkNTeAAIhRO6eRMozdzq"
   },
   {
-    "id": "ZlBRGnzsq48JjSrpW1nR",
     "payrollHistoryId": "RIVgWb6LvNVP9aMbzYLA",
     "tipeArusKas": "gaji_payroll",
     "tanggalBayar": "2026-09-01",
@@ -2826,10 +2825,10 @@
     "createdAt": {
       "_seconds": 1788697787,
       "_nanoseconds": 275000000
-    }
+    },
+    "id": "ZlBRGnzsq48JjSrpW1nR"
   },
   {
-    "id": "a61ADLY2sIDVl9JQJFe8",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: UD. DUTA AIR MENTARI (Faktur FT326002475)",
     "kategori": "Hutang Usaha",
@@ -2844,10 +2843,10 @@
     "createdAt": {
       "_seconds": 1798287991,
       "_nanoseconds": 692000000
-    }
+    },
+    "id": "a61ADLY2sIDVl9JQJFe8"
   },
   {
-    "id": "a6A3LpXC5Yg72ILp1JTg",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Nadia Riska Septiani (Periode 1 Okt 2026 s/d 31 Okt 2026)",
@@ -2865,10 +2864,10 @@
     "createdAt": {
       "_seconds": 1793796741,
       "_nanoseconds": 836000000
-    }
+    },
+    "id": "a6A3LpXC5Yg72ILp1JTg"
   },
   {
-    "id": "aBRsZrdJM4Ye8cf7zt9B",
     "tanggal": "2026-10-27",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -2884,10 +2883,10 @@
       "_seconds": 1793178562,
       "_nanoseconds": 291000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "aBRsZrdJM4Ye8cf7zt9B"
   },
   {
-    "id": "abIEITa1kQD3ny5AydoF",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Mira (Periode 1 Okt 2026 s/d 15 Okt 2026)",
@@ -2905,10 +2904,10 @@
     "createdAt": {
       "_seconds": 1792067931,
       "_nanoseconds": 706000000
-    }
+    },
+    "id": "abIEITa1kQD3ny5AydoF"
   },
   {
-    "id": "b8zlRGKwYXaYrwkFOB2V",
     "tanggal": "2026-07-09",
     "kategori": "Harian",
     "keterangan": "CV. GALANG ABINAYA (Habustrong konsinyasi)",
@@ -2923,10 +2922,10 @@
       "_seconds": 1783776034,
       "_nanoseconds": 827000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "b8zlRGKwYXaYrwkFOB2V"
   },
   {
-    "id": "bHazzWoJFwygnJ9j7AeP",
     "tanggal": "2026-10-30",
     "keterangan": "Pelunasan Hutang: PT. TRIYANTO SUKSES MANDIRI (Faktur FT42008328)",
     "kategori": "Hutang Usaha",
@@ -2941,10 +2940,10 @@
     "createdAt": {
       "_seconds": 1793342527,
       "_nanoseconds": 638000000
-    }
+    },
+    "id": "bHazzWoJFwygnJ9j7AeP"
   },
   {
-    "id": "bfqkWenmTxDyVuGpOzqj",
     "tanggal": "2026-09-16",
     "keterangan": "Pelunasan Hutang: PT PENTA VALENT (Faktur 40-0208-26-000-5994)",
     "kategori": "Hutang Usaha",
@@ -2958,10 +2957,10 @@
     "createdAt": {
       "_seconds": 1789556362,
       "_nanoseconds": 390000000
-    }
+    },
+    "id": "bfqkWenmTxDyVuGpOzqj"
   },
   {
-    "id": "bwaxlFFfQVXvn7VKewgC",
     "tanggal": "2026-08-12",
     "keterangan": "Pelunasan Hutang: PT WINGS (Faktur 194858548)",
     "kategori": "Hutang Usaha",
@@ -2974,10 +2973,10 @@
     "createdAt": {
       "_seconds": 1786469206,
       "_nanoseconds": 768000000
-    }
+    },
+    "id": "bwaxlFFfQVXvn7VKewgC"
   },
   {
-    "id": "c0lqgLxUKhTawv2PBgkT",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - dr Ani Masrifah (Periode 1 Nov 2026 s/d 30 Nov 2026)",
@@ -2995,10 +2994,10 @@
     "createdAt": {
       "_seconds": 1796056361,
       "_nanoseconds": 738000000
-    }
+    },
+    "id": "c0lqgLxUKhTawv2PBgkT"
   },
   {
-    "id": "cZdn4NDbfYQCLKcvl1eS",
     "tanggal": "2026-10-05",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -3014,10 +3013,10 @@
       "_seconds": 1793178460,
       "_nanoseconds": 492000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "cZdn4NDbfYQCLKcvl1eS"
   },
   {
-    "id": "cbAChsHFhMy0yfTd6im4",
     "tanggal": "2026-08-03",
     "kategori": "Peralatan Apotek & Furniture",
     "akunDebit": "1-2200",
@@ -3033,10 +3032,10 @@
       "_seconds": 1786006680,
       "_nanoseconds": 875000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "cbAChsHFhMy0yfTd6im4"
   },
   {
-    "id": "cfOlbH1BAzpZpUuCGJmd",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Mira (Periode 16 Okt 2026 s/d 31 Okt 2026)",
@@ -3054,10 +3053,10 @@
     "createdAt": {
       "_seconds": 1793449829,
       "_nanoseconds": 655000000
-    }
+    },
+    "id": "cfOlbH1BAzpZpUuCGJmd"
   },
   {
-    "id": "cgobhSFG3DP2Dgfpmq4u",
     "keterangan": "Gaji Tia",
     "kategori": "Beban Lain-lain",
     "tanggal": "2026-09-07",
@@ -3073,10 +3072,10 @@
       "_seconds": 1789556165,
       "_nanoseconds": 44000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "cgobhSFG3DP2Dgfpmq4u"
   },
   {
-    "id": "cidNUDIE38oYi5KlMnoi",
     "tanggal": "2026-10-12",
     "kategori": "Beban Operasional",
     "akunDebit": "5-2300",
@@ -3092,10 +3091,10 @@
       "_seconds": 1793178527,
       "_nanoseconds": 82000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "cidNUDIE38oYi5KlMnoi"
   },
   {
-    "id": "cl3LKqKGuvlJqKEwfqy9",
     "tanggal": "2026-12-22",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -3111,10 +3110,10 @@
       "_seconds": 1798287884,
       "_nanoseconds": 75000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "cl3LKqKGuvlJqKEwfqy9"
   },
   {
-    "id": "crDAWLsWZgaU57ZJd9w1",
     "tanggal": "2026-10-30",
     "keterangan": "Pelunasan Hutang: PT. MENSA BINASUKSES (Faktur CD261020814)",
     "kategori": "Hutang Usaha",
@@ -3129,10 +3128,10 @@
     "createdAt": {
       "_seconds": 1793353494,
       "_nanoseconds": 963000000
-    }
+    },
+    "id": "crDAWLsWZgaU57ZJd9w1"
   },
   {
-    "id": "csnNGZHSYQ1roB2OTjRr",
     "tanggal": "2026-09-16",
     "kategori": "Peralatan Medis",
     "akunDebit": "1-2100",
@@ -3148,10 +3147,10 @@
       "_seconds": 1789556183,
       "_nanoseconds": 425000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "csnNGZHSYQ1roB2OTjRr"
   },
   {
-    "id": "d671YzYmZTcP9PCAcCYY",
     "tanggal": "2026-10-30",
     "keterangan": "Pelunasan Hutang: PT. Marga Nusantara Jaya (Faktur 14A0284)",
     "kategori": "Hutang Usaha",
@@ -3166,10 +3165,10 @@
     "createdAt": {
       "_seconds": 1793342484,
       "_nanoseconds": 895000000
-    }
+    },
+    "id": "d671YzYmZTcP9PCAcCYY"
   },
   {
-    "id": "dSnEvmaVchY2KOLNF26f",
     "tanggal": "2026-07-16",
     "kategori": "Harian",
     "keterangan": "SUMBANGAN",
@@ -3184,10 +3183,10 @@
       "_seconds": 1784687807,
       "_nanoseconds": 426000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "dSnEvmaVchY2KOLNF26f"
   },
   {
-    "id": "dXAFVOYt8KjusPq1wZ3Y",
     "tanggal": "2026-10-31",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -3203,10 +3202,10 @@
       "_seconds": 1794228546,
       "_nanoseconds": 750000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "dXAFVOYt8KjusPq1wZ3Y"
   },
   {
-    "id": "e0dySptlxctSBnvN8D0N",
     "tanggal": "2026-11-02",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -3222,10 +3221,10 @@
       "_seconds": 1794228543,
       "_nanoseconds": 111000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "e0dySptlxctSBnvN8D0N"
   },
   {
-    "id": "eIxLAfqzMoTg19EYpSiZ",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 26091603004348)",
     "kategori": "Hutang Usaha",
@@ -3240,10 +3239,10 @@
     "createdAt": {
       "_seconds": 1798287962,
       "_nanoseconds": 823000000
-    }
+    },
+    "id": "eIxLAfqzMoTg19EYpSiZ"
   },
   {
-    "id": "eQCQliZfYz3rjsAG2D3m",
     "tanggal": "2026-08-06",
     "keterangan": "Pelunasan Hutang: PT  CARMELLA GUSTAVINDO (Faktur E260709769)",
     "kategori": "Hutang Usaha",
@@ -3256,10 +3255,10 @@
     "createdAt": {
       "_seconds": 1786006804,
       "_nanoseconds": 342000000
-    }
+    },
+    "id": "eQCQliZfYz3rjsAG2D3m"
   },
   {
-    "id": "eQQYyIiGpJCf3NK6js5M",
     "inputOleh": "Admin Utama",
     "kategori": "Hutang Usaha",
     "keterangan": "Pelunasan Faktur: 3VW8DFUP",
@@ -3270,10 +3269,10 @@
       "_seconds": 1784688150,
       "_nanoseconds": 987000000
     },
-    "jumlah": 589812
+    "jumlah": 589812,
+    "id": "eQQYyIiGpJCf3NK6js5M"
   },
   {
-    "id": "elewkh4kBtjZmmgh3zmK",
     "tanggal": "2026-10-27",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -3289,10 +3288,10 @@
       "_seconds": 1793178560,
       "_nanoseconds": 68000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "elewkh4kBtjZmmgh3zmK"
   },
   {
-    "id": "fBFySNJ2MmIe0icuR5iO",
     "tanggal": "2026-12-29",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -3308,10 +3307,10 @@
       "_seconds": 1798548264,
       "_nanoseconds": 964000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "fBFySNJ2MmIe0icuR5iO"
   },
   {
-    "id": "fFU2Za4AJrEAnPGfyVRu",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Mia (Periode 1 Sep 2026 s/d 30 Sep 2026)",
@@ -3329,10 +3328,10 @@
     "createdAt": {
       "_seconds": 1790819459,
       "_nanoseconds": 38000000
-    }
+    },
+    "id": "fFU2Za4AJrEAnPGfyVRu"
   },
   {
-    "id": "fbh4EG56DFcDfXMnJZog",
     "tanggal": "2026-07-06",
     "kategori": "Harian",
     "keterangan": "19 resep",
@@ -3347,10 +3346,10 @@
       "_seconds": 1783324765,
       "_nanoseconds": 288000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "fbh4EG56DFcDfXMnJZog"
   },
   {
-    "id": "g7JmBhI0wzTatWvAa9T7",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Andilla (Periode 1 Nov 2026 s/d 30 Nov 2026)",
@@ -3368,10 +3367,10 @@
     "createdAt": {
       "_seconds": 1796056361,
       "_nanoseconds": 738000000
-    }
+    },
+    "id": "g7JmBhI0wzTatWvAa9T7"
   },
   {
-    "id": "gHkBVZBFIJzVjyhs332e",
     "tanggal": "2026-11-30",
     "keterangan": "Pelunasan Hutang: PT. SAPTA SARI TAMA (Faktur 2612061043549)",
     "kategori": "Hutang Usaha",
@@ -3386,10 +3385,10 @@
     "createdAt": {
       "_seconds": 1796025974,
       "_nanoseconds": 200000000
-    }
+    },
+    "id": "gHkBVZBFIJzVjyhs332e"
   },
   {
-    "id": "gIkkZ75m4lRbR5uKEzyn",
     "tanggal": "2026-08-10",
     "kategori": "Peralatan Apotek & Furniture",
     "akunDebit": "1-2200",
@@ -3405,10 +3404,10 @@
       "_seconds": 1786775110,
       "_nanoseconds": 178000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "gIkkZ75m4lRbR5uKEzyn"
   },
   {
-    "id": "gNJ6f1rfhNfyEewpe6K6",
     "tanggal": "2026-09-29",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -3419,10 +3418,10 @@
     "createdAt": {
       "_seconds": 1790676871,
       "_nanoseconds": 404000000
-    }
+    },
+    "id": "gNJ6f1rfhNfyEewpe6K6"
   },
   {
-    "id": "gdlpvIugO9RmHupo02z7",
     "tanggal": "2026-09-03",
     "jumlah": 337000,
     "inputOleh": "Andilla",
@@ -3438,10 +3437,10 @@
       "_seconds": 1788750965,
       "_nanoseconds": 981000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "gdlpvIugO9RmHupo02z7"
   },
   {
-    "id": "hCJUHCXAJlnPIvXJ5czB",
     "tanggal": "2026-08-12",
     "keterangan": "Pelunasan Hutang: PT WINGS (Faktur 194858551)",
     "kategori": "Hutang Usaha",
@@ -3454,10 +3453,10 @@
     "createdAt": {
       "_seconds": 1786469209,
       "_nanoseconds": 708000000
-    }
+    },
+    "id": "hCJUHCXAJlnPIvXJ5czB"
   },
   {
-    "id": "haWvciScapyqKGf17ofv",
     "tanggal": "2026-08-03",
     "keterangan": "Pelunasan Hutang: PT MENSA BINASUKSES (Faktur CD260763730)",
     "kategori": "Hutang Usaha",
@@ -3470,10 +3469,10 @@
     "createdAt": {
       "_seconds": 1785775983,
       "_nanoseconds": 38000000
-    }
+    },
+    "id": "haWvciScapyqKGf17ofv"
   },
   {
-    "id": "hckzBZThZeCmN2AQzARa",
     "tanggal": "2026-10-03",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -3489,10 +3488,10 @@
       "_seconds": 1793178448,
       "_nanoseconds": 389000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "hckzBZThZeCmN2AQzARa"
   },
   {
-    "id": "hqkKc8oR7Z22MVNNTCRi",
     "tanggal": "2026-11-06",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -3508,10 +3507,10 @@
       "_seconds": 1794228534,
       "_nanoseconds": 810000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "hqkKc8oR7Z22MVNNTCRi"
   },
   {
-    "id": "iJTMBOY8D3fSVmx0th1S",
     "tanggal": "2026-10-30",
     "keterangan": "Pelunasan Hutang: APOTEK NUSANTARA (Faktur TJ260900046)",
     "kategori": "Hutang Usaha",
@@ -3526,10 +3525,10 @@
     "createdAt": {
       "_seconds": 1793353517,
       "_nanoseconds": 263000000
-    }
+    },
+    "id": "iJTMBOY8D3fSVmx0th1S"
   },
   {
-    "id": "iV3PxoXE6WGnMpwsbhAv",
     "tanggal": "2026-08-14",
     "keterangan": "Pelunasan Hutang: PT SAPTA SARI TAMA (Faktur 2612061029331)",
     "kategori": "Hutang Usaha",
@@ -3542,10 +3541,10 @@
     "createdAt": {
       "_seconds": 1786671370,
       "_nanoseconds": 815000000
-    }
+    },
+    "id": "iV3PxoXE6WGnMpwsbhAv"
   },
   {
-    "id": "ig5yTmGR52uVQWITnlvK",
     "akunDebit": "5-2300",
     "keterangan": "Sewa Bangunan",
     "kategori": "Beban Operasional",
@@ -3561,10 +3560,10 @@
       "_seconds": 1788750967,
       "_nanoseconds": 970000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "ig5yTmGR52uVQWITnlvK"
   },
   {
-    "id": "ip8uA5oyfkYfNHbFMjgc",
     "tanggal": "2026-10-05",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -3580,10 +3579,10 @@
       "_seconds": 1793178496,
       "_nanoseconds": 334000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "ip8uA5oyfkYfNHbFMjgc"
   },
   {
-    "id": "j03iDoAHeWvAr59xW86X",
     "tanggal": "2026-08-06",
     "keterangan": "Pelunasan Hutang: PT  CARMELLA GUSTAVINDO (Faktur E260709172)",
     "kategori": "Hutang Usaha",
@@ -3596,10 +3595,10 @@
     "createdAt": {
       "_seconds": 1786006862,
       "_nanoseconds": 719000000
-    }
+    },
+    "id": "j03iDoAHeWvAr59xW86X"
   },
   {
-    "id": "jFKTc4U5KRGDhJLZbuqx",
     "tanggal": "2026-10-20",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -3615,10 +3614,10 @@
       "_seconds": 1793178545,
       "_nanoseconds": 396000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "jFKTc4U5KRGDhJLZbuqx"
   },
   {
-    "id": "jSdXBstaAxAhaTjgji3n",
     "tanggal": "2026-11-30",
     "keterangan": "Pelunasan Hutang: PT. PENTA VALENT TBK (Faktur 40-0208-26-0008179)",
     "kategori": "Hutang Usaha",
@@ -3633,10 +3632,10 @@
     "createdAt": {
       "_seconds": 1796025978,
       "_nanoseconds": 985000000
-    }
+    },
+    "id": "jSdXBstaAxAhaTjgji3n"
   },
   {
-    "id": "jYDuxxyS9yXfEY3tXNKE",
     "tanggal": "2026-08-06",
     "keterangan": "Pelunasan Hutang: PT KIMIA FARMA (Faktur 01200807)",
     "kategori": "Hutang Usaha",
@@ -3649,10 +3648,10 @@
     "createdAt": {
       "_seconds": 1786006871,
       "_nanoseconds": 399000000
-    }
+    },
+    "id": "jYDuxxyS9yXfEY3tXNKE"
   },
   {
-    "id": "jcvGkWM3hLgOmMvG1l6x",
     "tanggal": "2026-07-30",
     "keterangan": "Pelunasan Hutang: PT KRISMA MULTI DIMENSI (Faktur 25-0726183/PTKMD)",
     "kategori": "Hutang Usaha",
@@ -3665,10 +3664,10 @@
     "createdAt": {
       "_seconds": 1785383568,
       "_nanoseconds": 388000000
-    }
+    },
+    "id": "jcvGkWM3hLgOmMvG1l6x"
   },
   {
-    "id": "jgiJBz9fR8VM4ZNOTTkn",
     "tanggal": "2026-11-25",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -3684,10 +3683,10 @@
       "_seconds": 1796025934,
       "_nanoseconds": 176000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "jgiJBz9fR8VM4ZNOTTkn"
   },
   {
-    "id": "jpNTZcxbDNEN9Fqv5Qr1",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Mia (Periode 1 Okt 2026 s/d 30 Nov 2026)",
@@ -3705,10 +3704,10 @@
     "createdAt": {
       "_seconds": 1796056361,
       "_nanoseconds": 738000000
-    }
+    },
+    "id": "jpNTZcxbDNEN9Fqv5Qr1"
   },
   {
-    "id": "jvYUpPLeNJNZNCDaRUWy",
     "inputOleh": "Admin Utama",
     "kategori": "Hutang Usaha",
     "keterangan": "Pelunasan Faktur: R3MHPIYE",
@@ -3719,10 +3718,10 @@
       "_seconds": 1784688209,
       "_nanoseconds": 670000000
     },
-    "jumlah": 363387
+    "jumlah": 363387,
+    "id": "jvYUpPLeNJNZNCDaRUWy"
   },
   {
-    "id": "kCH2qjYwGn2Ds2bjURIm",
     "tanggal": "2026-10-21",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -3738,10 +3737,10 @@
       "_seconds": 1793178548,
       "_nanoseconds": 109000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "kCH2qjYwGn2Ds2bjURIm"
   },
   {
-    "id": "kOmiNYaDOTyIXb82KI4C",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - dr Ani Masrifah (Periode 1 Okt 2026 s/d 31 Okt 2026)",
@@ -3759,10 +3758,10 @@
     "createdAt": {
       "_seconds": 1793796690,
       "_nanoseconds": 180000000
-    }
+    },
+    "id": "kOmiNYaDOTyIXb82KI4C"
   },
   {
-    "id": "kdI6K2hils2If2fCPwvP",
     "tanggal": "2026-09-21",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -3778,10 +3777,10 @@
       "_seconds": 1790235309,
       "_nanoseconds": 878000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "kdI6K2hils2If2fCPwvP"
   },
   {
-    "id": "khsHQewh2W3bA7OeOUrO",
     "kategori": "gaji",
     "keterangan": "Pembayaran Gaji Karyawan - Andilla (Periode 1 Jul 2026 s/d 31 Jul 2026)",
     "jumlah": 1735767.57675,
@@ -3795,10 +3794,10 @@
     "createdAt": {
       "_seconds": 1785526250,
       "_nanoseconds": 914000000
-    }
+    },
+    "id": "khsHQewh2W3bA7OeOUrO"
   },
   {
-    "id": "knB9TQmCOW7gfqKapcWA",
     "kategori": "gaji",
     "keterangan": "Pembayaran Gaji Karyawan - dr. Sindy (Periode 1 Agu 2026 s/d 4 Agu 2026)",
     "jumlah": 78000,
@@ -3812,10 +3811,10 @@
     "createdAt": {
       "_seconds": 1785809759,
       "_nanoseconds": 643000000
-    }
+    },
+    "id": "knB9TQmCOW7gfqKapcWA"
   },
   {
-    "id": "kplEdO0iOwMQ7SrDngsE",
     "tanggal": "2026-07-09",
     "kategori": "Harian",
     "keterangan": "PT SAPTA SARI TAMA",
@@ -3830,10 +3829,10 @@
       "_seconds": 1783776037,
       "_nanoseconds": 754000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "kplEdO0iOwMQ7SrDngsE"
   },
   {
-    "id": "ktmzCDXcYKay1UhNU7Z3",
     "inputOleh": "Andilla",
     "kategori": "Beban Lain-lain",
     "keterangan": "CV. PURI SATU (Teh Hijau)",
@@ -3849,10 +3848,10 @@
       "_seconds": 1788750964,
       "_nanoseconds": 81000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "ktmzCDXcYKay1UhNU7Z3"
   },
   {
-    "id": "lJKrOb7MhKGsEUtCccT4",
     "kategori": "gaji",
     "keterangan": "Pembayaran Gaji Karyawan - dr Ani Masrifah (Periode 1 Jul 2026 s/d 31 Jul 2026)",
     "jumlah": 4827900,
@@ -3866,10 +3865,10 @@
     "createdAt": {
       "_seconds": 1785526424,
       "_nanoseconds": 12000000
-    }
+    },
+    "id": "lJKrOb7MhKGsEUtCccT4"
   },
   {
-    "id": "lUcyemQm0Be9toqyBFCx",
     "akunDebit": "1-1500",
     "jumlah": 145000,
     "inputOleh": "Andilla",
@@ -3885,10 +3884,10 @@
       "_seconds": 1788750970,
       "_nanoseconds": 521000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "lUcyemQm0Be9toqyBFCx"
   },
   {
-    "id": "lci3VcQEB0xuPZFP9yD9",
     "tanggal": "2026-11-09",
     "keterangan": "Pelunasan Hutang: UD. DUTA AIR MENTARI (Tissue Montiss) (Faktur FT426002439)",
     "kategori": "Hutang Usaha",
@@ -3903,10 +3902,10 @@
     "createdAt": {
       "_seconds": 1794228450,
       "_nanoseconds": 431000000
-    }
+    },
+    "id": "lci3VcQEB0xuPZFP9yD9"
   },
   {
-    "id": "llbLoDWDrJngsSvwEAHU",
     "tanggal": "2026-12-05",
     "kategori": "Beban Operasional",
     "akunDebit": "5-2300",
@@ -3922,10 +3921,10 @@
       "_seconds": 1797158549,
       "_nanoseconds": 106000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "llbLoDWDrJngsSvwEAHU"
   },
   {
-    "id": "lrEQi54bLNaQA4g0KEnJ",
     "tanggal": "2026-08-31",
     "diprosesOleh": "Deplover",
     "karyawanId": "CIASIv4wtoKh5RBQYkYU",
@@ -3940,10 +3939,10 @@
     "createdAt": {
       "_seconds": 1788697596,
       "_nanoseconds": 692000000
-    }
+    },
+    "id": "lrEQi54bLNaQA4g0KEnJ"
   },
   {
-    "id": "lvIEUdZHZQMlk5Jzy6U9",
     "tanggal": "2026-08-14",
     "keterangan": "Pelunasan Hutang: PT MERAPI UTAMA PHARMA (Faktur 260201014431)",
     "kategori": "Hutang Usaha",
@@ -3956,10 +3955,10 @@
     "createdAt": {
       "_seconds": 1786671382,
       "_nanoseconds": 29000000
-    }
+    },
+    "id": "lvIEUdZHZQMlk5Jzy6U9"
   },
   {
-    "id": "m8IzXXsXSTW232TRnUhw",
     "tanggal": "2026-08-12",
     "keterangan": "Pelunasan Hutang: APOTEK NUSANTARA (Faktur TJ260700004)",
     "kategori": "Hutang Usaha",
@@ -3972,10 +3971,10 @@
     "createdAt": {
       "_seconds": 1786469214,
       "_nanoseconds": 568000000
-    }
+    },
+    "id": "m8IzXXsXSTW232TRnUhw"
   },
   {
-    "id": "mboQlKyvw0NqguGqgoZ1",
     "tanggal": "2026-12-16",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -3991,10 +3990,10 @@
       "_seconds": 1798287877,
       "_nanoseconds": 636000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "mboQlKyvw0NqguGqgoZ1"
   },
   {
-    "id": "mg1uehuQAIyYJa3mXqbJ",
     "tanggal": "2026-10-07",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -4010,10 +4009,10 @@
       "_seconds": 1793178498,
       "_nanoseconds": 584000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "mg1uehuQAIyYJa3mXqbJ"
   },
   {
-    "id": "mzxdfTAQLUyXc7cDrB7c",
     "keterangan": "Listrik",
     "tanggal": "2026-09-01",
     "inputOleh": "Andilla",
@@ -4029,10 +4028,10 @@
       "_seconds": 1788750959,
       "_nanoseconds": 182000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "mzxdfTAQLUyXc7cDrB7c"
   },
   {
-    "id": "n0trzVb1Ghu9b5gf0Obs",
     "jumlah": 50838,
     "tipeArusKas": "pelunasan_hutang",
     "inputOleh": "Deplover",
@@ -4046,10 +4045,10 @@
     "createdAt": {
       "_seconds": 1788177767,
       "_nanoseconds": 561000000
-    }
+    },
+    "id": "n0trzVb1Ghu9b5gf0Obs"
   },
   {
-    "id": "nA9hk5h4XYLDnOuW5cNx",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - dr Ani Masrifah (Periode 1 Sep 2026 s/d 30 Sep 2026)",
@@ -4067,10 +4066,10 @@
     "createdAt": {
       "_seconds": 1790819068,
       "_nanoseconds": 355000000
-    }
+    },
+    "id": "nA9hk5h4XYLDnOuW5cNx"
   },
   {
-    "id": "nB3njw9DBaUuXZiZ2CqF",
     "tanggal": "2026-12-31",
     "keterangan": "Pelunasan Hutang: PT. PENTA VALENT TBK (Faktur 40-0208-26-0009826)",
     "kategori": "Hutang Usaha",
@@ -4085,10 +4084,10 @@
     "createdAt": {
       "_seconds": 1798676479,
       "_nanoseconds": 71000000
-    }
+    },
+    "id": "nB3njw9DBaUuXZiZ2CqF"
   },
   {
-    "id": "nVoyC6BIS0bZZy5tTzYS",
     "tanggal": "2026-07-06",
     "kategori": "Harian",
     "keterangan": "PT Viktoria",
@@ -4103,10 +4102,10 @@
       "_seconds": 1783323097,
       "_nanoseconds": 279000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "nVoyC6BIS0bZZy5tTzYS"
   },
   {
-    "id": "oEsMyFCvLauuclNvZAwu",
     "status": "approved",
     "tanggal": "2026-08-31",
     "keterangan": "Pelunasan Hutang: PT BINA SAN PRIMA (Faktur FKCRB/202607/04645)",
@@ -4120,10 +4119,10 @@
     "createdAt": {
       "_seconds": 1788177786,
       "_nanoseconds": 70000000
-    }
+    },
+    "id": "oEsMyFCvLauuclNvZAwu"
   },
   {
-    "id": "oQp4NRGdvXGYO6JChdF3",
     "tanggal": "2026-08-03",
     "kategori": "Peralatan Apotek & Furniture",
     "akunDebit": "1-2200",
@@ -4139,10 +4138,10 @@
       "_seconds": 1786006657,
       "_nanoseconds": 378000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "oQp4NRGdvXGYO6JChdF3"
   },
   {
-    "id": "oWMqTdapomw9id7u9V72",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Sri Mulyati (Periode 1 Okt 2026 s/d 15 Okt 2026)",
@@ -4160,10 +4159,10 @@
     "createdAt": {
       "_seconds": 1792067939,
       "_nanoseconds": 899000000
-    }
+    },
+    "id": "oWMqTdapomw9id7u9V72"
   },
   {
-    "id": "os1HK0X6968glVzUzqsH",
     "tanggal": "2026-08-24",
     "kategori": "Peralatan Apotek & Furniture",
     "akunDebit": "1-2200",
@@ -4179,10 +4178,10 @@
       "_seconds": 1788177461,
       "_nanoseconds": 773000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "os1HK0X6968glVzUzqsH"
   },
   {
-    "id": "p8yVHzm6s7VwtPuWIA51",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 26092003122934)",
     "kategori": "Hutang Usaha",
@@ -4197,10 +4196,10 @@
     "createdAt": {
       "_seconds": 1798287953,
       "_nanoseconds": 139000000
-    }
+    },
+    "id": "p8yVHzm6s7VwtPuWIA51"
   },
   {
-    "id": "pUvLRCtaZFu6BllTUzT9",
     "tanggal": "2026-07-22",
     "inputOleh": "Admin Utama",
     "kategori": "Hutang Usaha",
@@ -4211,10 +4210,10 @@
       "_seconds": 1784688187,
       "_nanoseconds": 446000000
     },
-    "jumlah": 109212
+    "jumlah": 109212,
+    "id": "pUvLRCtaZFu6BllTUzT9"
   },
   {
-    "id": "pWAhxGLGmz48xLrh1COM",
     "tanggal": "2026-08-06",
     "keterangan": "Pelunasan Hutang: PT  CARMELLA GUSTAVINDO (Faktur E260709181)",
     "kategori": "Hutang Usaha",
@@ -4227,10 +4226,10 @@
     "createdAt": {
       "_seconds": 1786006867,
       "_nanoseconds": 959000000
-    }
+    },
+    "id": "pWAhxGLGmz48xLrh1COM"
   },
   {
-    "id": "ps64mXTL4utZrlU26Sey",
     "tanggal": "2026-10-29",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -4246,10 +4245,10 @@
       "_seconds": 1796054962,
       "_nanoseconds": 703000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "ps64mXTL4utZrlU26Sey"
   },
   {
-    "id": "q805X4wews65J3MzEYZG",
     "kategori": "gaji",
     "keterangan": "Pembayaran Gaji Karyawan - dr. Sindy (Periode 5 Agu 2026 s/d 15 Agu 2026)",
     "jumlah": 104000,
@@ -4263,10 +4262,10 @@
     "createdAt": {
       "_seconds": 1786774973,
       "_nanoseconds": 477000000
-    }
+    },
+    "id": "q805X4wews65J3MzEYZG"
   },
   {
-    "id": "qnSFzldN2NgUYDROWR42",
     "tanggal": "2026-08-06",
     "keterangan": "Pelunasan Hutang: PT MARGA NUSANTARA JAYA (Faktur 02254-08961)",
     "kategori": "Hutang Usaha",
@@ -4279,10 +4278,10 @@
     "createdAt": {
       "_seconds": 1786006795,
       "_nanoseconds": 132000000
-    }
+    },
+    "id": "qnSFzldN2NgUYDROWR42"
   },
   {
-    "id": "r0M992DcyzyFox318913",
     "tanggal": "2026-07-15",
     "kategori": "Harian",
     "keterangan": "CV. GALANG ABINAYA (Habustrong konsinyasi)",
@@ -4297,10 +4296,10 @@
       "_seconds": 1784688292,
       "_nanoseconds": 10000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "r0M992DcyzyFox318913"
   },
   {
-    "id": "rEboSmFpZ9CLBaT9ZaR0",
     "tanggal": "2026-12-11",
     "keterangan": "Pelunasan Hutang: PT. TRIYANTO SUKSES MANDIRI (Faktur FT426011615)",
     "kategori": "Hutang Usaha",
@@ -4315,10 +4314,10 @@
     "createdAt": {
       "_seconds": 1796955661,
       "_nanoseconds": 943000000
-    }
+    },
+    "id": "rEboSmFpZ9CLBaT9ZaR0"
   },
   {
-    "id": "rwqfd111Tcd5Yvta85NR",
     "tanggal": "2026-10-01",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -4334,10 +4333,10 @@
       "_seconds": 1793178418,
       "_nanoseconds": 887000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "rwqfd111Tcd5Yvta85NR"
   },
   {
-    "id": "sBU6ZJEGLO1yWsqiq7xl",
     "tanggal": "2026-11-30",
     "keterangan": "Pelunasan Hutang: APOTEK NUSANTARA (Faktur TJ261000062)",
     "kategori": "Hutang Usaha",
@@ -4352,10 +4351,10 @@
     "createdAt": {
       "_seconds": 1796026003,
       "_nanoseconds": 520000000
-    }
+    },
+    "id": "sBU6ZJEGLO1yWsqiq7xl"
   },
   {
-    "id": "sJ5WfvcWUtokNzjxzPO5",
     "keterangan": "Pelunasan Hutang: PT SAPTA SARI TAMA (Faktur 2612061028331)",
     "inputOleh": "Owner PSA",
     "tanggal": "2026-07-25",
@@ -4368,10 +4367,10 @@
     "createdAt": {
       "_seconds": 1784944256,
       "_nanoseconds": 510000000
-    }
+    },
+    "id": "sJ5WfvcWUtokNzjxzPO5"
   },
   {
-    "id": "sUm29QL7lu6JD71jMPsO",
     "sumberKas": "Kas Utama Klinik & Apotek",
     "referenceId": "eyOcJbLcS1lYwnFwn7EH",
     "jumlah": 173743,
@@ -4384,10 +4383,10 @@
     "createdAt": {
       "_seconds": 1784944264,
       "_nanoseconds": 35000000
-    }
+    },
+    "id": "sUm29QL7lu6JD71jMPsO"
   },
   {
-    "id": "sd3HWw6VF8F62VvDMkSb",
     "tanggal": "2026-09-23",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -4403,10 +4402,10 @@
       "_seconds": 1790235322,
       "_nanoseconds": 148000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "sd3HWw6VF8F62VvDMkSb"
   },
   {
-    "id": "t1x8GfqypiggJQcNvO01",
     "tanggal": "2026-07-24",
     "inputOleh": "Andilla",
     "kategori": "Harian",
@@ -4421,10 +4420,10 @@
       "_seconds": 1784955562,
       "_nanoseconds": 487000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "t1x8GfqypiggJQcNvO01"
   },
   {
-    "id": "tBGUX78jB41rsTkfejhs",
     "jumlah": 444000,
     "kategori": "Beban Lain-lain",
     "inputOleh": "Andilla",
@@ -4440,10 +4439,10 @@
       "_seconds": 1788750977,
       "_nanoseconds": 649000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "tBGUX78jB41rsTkfejhs"
   },
   {
-    "id": "tPnvoZDgym2PJEKbqBQS",
     "inputOleh": "Admin Utama",
     "kategori": "Hutang Usaha",
     "keterangan": "Pelunasan Faktur: SE1WCEAI",
@@ -4454,10 +4453,10 @@
       "_seconds": 1784688180,
       "_nanoseconds": 643000000
     },
-    "jumlah": 572980
+    "jumlah": 572980,
+    "id": "tPnvoZDgym2PJEKbqBQS"
   },
   {
-    "id": "tZcW9p9lUlIlDYWLbvPJ",
     "tipeArusKas": "pelunasan_hutang",
     "inputOleh": "Deplover",
     "jumlah": 293040,
@@ -4471,10 +4470,10 @@
     "createdAt": {
       "_seconds": 1788177777,
       "_nanoseconds": 804000000
-    }
+    },
+    "id": "tZcW9p9lUlIlDYWLbvPJ"
   },
   {
-    "id": "tc83BBCUMMBIcuvef3Yy",
     "tanggal": "2026-08-05",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -4490,10 +4489,10 @@
       "_seconds": 1786006644,
       "_nanoseconds": 131000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "tc83BBCUMMBIcuvef3Yy"
   },
   {
-    "id": "tfrtSePEvP4mLUZxKUqd",
     "tanggal": "2026-12-31",
     "kategori": "Perlengkapan & ATK",
     "akunDebit": "1-1500",
@@ -4509,10 +4508,10 @@
       "_seconds": 1798676491,
       "_nanoseconds": 738000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "tfrtSePEvP4mLUZxKUqd"
   },
   {
-    "id": "twS0kkjPRrsSRaHhsyEX",
     "tanggal": "2026-10-30",
     "keterangan": "Pelunasan Hutang: PT. Marga Nusantara Jaya (Faktur 14A028)",
     "kategori": "Hutang Usaha",
@@ -4527,10 +4526,10 @@
     "createdAt": {
       "_seconds": 1793342480,
       "_nanoseconds": 251000000
-    }
+    },
+    "id": "twS0kkjPRrsSRaHhsyEX"
   },
   {
-    "id": "uRoSSPU2kWu6ojxVyrQ1",
     "tipeArusKas": "gaji_payroll",
     "tanggal": "2026-08-31",
     "diprosesOleh": "Deplover",
@@ -4545,10 +4544,10 @@
     "createdAt": {
       "_seconds": 1788176504,
       "_nanoseconds": 413000000
-    }
+    },
+    "id": "uRoSSPU2kWu6ojxVyrQ1"
   },
   {
-    "id": "vG0XxOVQz6fona4YcuVO",
     "tanggal": "2026-10-10",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -4564,10 +4563,10 @@
       "_seconds": 1793178504,
       "_nanoseconds": 908000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "vG0XxOVQz6fona4YcuVO"
   },
   {
-    "id": "vHjcv2pI8kLSr0xx7IRS",
     "tanggal": "2026-07-16",
     "kategori": "Harian",
     "keterangan": "PT. SELARAS KUSUMA (Juni)",
@@ -4582,10 +4581,10 @@
       "_seconds": 1784688303,
       "_nanoseconds": 92000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "vHjcv2pI8kLSr0xx7IRS"
   },
   {
-    "id": "vLd1WCbc91FKMAeGYxwD",
     "tanggal": "2026-08-06",
     "keterangan": "Pelunasan Hutang: PT  CARMELLA GUSTAVINDO (Faktur A260701513)",
     "kategori": "Hutang Usaha",
@@ -4598,10 +4597,10 @@
     "createdAt": {
       "_seconds": 1786006865,
       "_nanoseconds": 455000000
-    }
+    },
+    "id": "vLd1WCbc91FKMAeGYxwD"
   },
   {
-    "id": "vNCVwo11GQI70roqOCAo",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Sri Mulyati (Periode 1 Des 2026 s/d 31 Des 2026)",
@@ -4619,10 +4618,10 @@
     "createdAt": {
       "_seconds": 1798731178,
       "_nanoseconds": 906000000
-    }
+    },
+    "id": "vNCVwo11GQI70roqOCAo"
   },
   {
-    "id": "vRUaCqTyOCk69GYlYbT5",
     "tanggal": "2026-12-12",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -4638,10 +4637,10 @@
       "_seconds": 1797158556,
       "_nanoseconds": 62000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "vRUaCqTyOCk69GYlYbT5"
   },
   {
-    "id": "vl3l2kbYDnoNcsoGNrY5",
     "tanggal": "2026-07-06",
     "kategori": "Harian",
     "keterangan": "Air minum Cleo",
@@ -4656,10 +4655,10 @@
       "_seconds": 1783324686,
       "_nanoseconds": 755000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "vl3l2kbYDnoNcsoGNrY5"
   },
   {
-    "id": "vr9D4ISmuuRCB5OEiTIr",
     "tanggal": "2026-08-04",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -4675,10 +4674,10 @@
       "_seconds": 1786006648,
       "_nanoseconds": 43000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "vr9D4ISmuuRCB5OEiTIr"
   },
   {
-    "id": "xGlW6MtWKwKmPJnrkJaD",
     "tanggal": "2026-10-30",
     "keterangan": "Pelunasan Hutang: PT. APL (Faktur 822215278)",
     "kategori": "Hutang Usaha",
@@ -4693,10 +4692,10 @@
     "createdAt": {
       "_seconds": 1793353501,
       "_nanoseconds": 127000000
-    }
+    },
+    "id": "xGlW6MtWKwKmPJnrkJaD"
   },
   {
-    "id": "xK11ISIdgJjsQh2LEzs8",
     "kategori": "gaji",
     "tipeArusKas": "gaji_payroll",
     "keterangan": "Pembayaran Gaji Karyawan - Mia (Periode 1 Des 2026 s/d 31 Des 2026)",
@@ -4714,10 +4713,24 @@
     "createdAt": {
       "_seconds": 1798731178,
       "_nanoseconds": 906000000
-    }
+    },
+    "id": "xK11ISIdgJjsQh2LEzs8"
   },
   {
-    "id": "xkGtRmGSFv080lrYNa3M",
+    "tanggal": "2027-01-02",
+    "kategori": "Beban Lain-lain",
+    "akunDebit": "5-3000",
+    "keterangan": "Pembayaran Aplikasi E-Clinic",
+    "jumlah": 444000,
+    "status": "pending",
+    "inputOleh": "Andilla",
+    "createdAt": {
+      "_seconds": 1798868796,
+      "_nanoseconds": 98000000
+    },
+    "id": "xbUpV7ObBfwgfMkIDev4"
+  },
+  {
     "kategori": "Bulanan",
     "jumlah": 339000,
     "keterangan": "WIFI",
@@ -4732,10 +4745,10 @@
       "_seconds": 1784886953,
       "_nanoseconds": 847000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "xkGtRmGSFv080lrYNa3M"
   },
   {
-    "id": "yGMHoJtMGjpeKRgbmX4V",
     "tanggal": "2026-07-14",
     "kategori": "Harian",
     "keterangan": "L'amor Parfum (Titip)",
@@ -4750,10 +4763,10 @@
       "_seconds": 1784688320,
       "_nanoseconds": 742000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "yGMHoJtMGjpeKRgbmX4V"
   },
   {
-    "id": "yOpMAgUmr5trdWDPvw9C",
     "tanggal": "2026-09-16",
     "keterangan": "Pelunasan Hutang: APOTEK NUSANTARA (Faktur TJ260800021)",
     "kategori": "Hutang Usaha",
@@ -4767,10 +4780,10 @@
     "createdAt": {
       "_seconds": 1789556366,
       "_nanoseconds": 984000000
-    }
+    },
+    "id": "yOpMAgUmr5trdWDPvw9C"
   },
   {
-    "id": "yQ6ZN4NMTD0rNMSwPchw",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: Apotek Putera Maksum (Faktur 26091603004348)",
     "kategori": "Hutang Usaha",
@@ -4785,10 +4798,10 @@
     "createdAt": {
       "_seconds": 1798287980,
       "_nanoseconds": 615000000
-    }
+    },
+    "id": "yQ6ZN4NMTD0rNMSwPchw"
   },
   {
-    "id": "yhaTy07ymcOdheo7xh72",
     "tanggal": "2026-08-11",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -4804,10 +4817,10 @@
       "_seconds": 1786469259,
       "_nanoseconds": 834000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "yhaTy07ymcOdheo7xh72"
   },
   {
-    "id": "ywllVngNDZrEISGA5xPw",
     "tanggal": "2026-07-30",
     "keterangan": "Pelunasan Hutang: UD. DUTA AIR MENTARI (Faktur FT326001339)",
     "kategori": "Hutang Usaha",
@@ -4820,10 +4833,10 @@
     "createdAt": {
       "_seconds": 1785383596,
       "_nanoseconds": 541000000
-    }
+    },
+    "id": "ywllVngNDZrEISGA5xPw"
   },
   {
-    "id": "z6FTZTFoMhnS3HyEqz1J",
     "tanggal": "2026-10-27",
     "kategori": "Beban Lain-lain",
     "akunDebit": "5-3000",
@@ -4839,10 +4852,10 @@
       "_seconds": 1793178555,
       "_nanoseconds": 547000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "z6FTZTFoMhnS3HyEqz1J"
   },
   {
-    "id": "zNAz5HQZGTIzQnraTk1x",
     "tanggal": "2026-12-26",
     "keterangan": "Pelunasan Hutang: PT MERAPI UTAMA PHARMA (Faktur 260201025197)",
     "kategori": "Hutang Usaha",
@@ -4857,10 +4870,10 @@
     "createdAt": {
       "_seconds": 1798287982,
       "_nanoseconds": 782000000
-    }
+    },
+    "id": "zNAz5HQZGTIzQnraTk1x"
   },
   {
-    "id": "zPzJbEV346W8DyFatDvH",
     "tanggal": "2026-07-06",
     "kategori": "Harian",
     "keterangan": "Gaji Teh Tia",
@@ -4875,6 +4888,7 @@
       "_seconds": 1783324706,
       "_nanoseconds": 606000000
     },
-    "status": "approved"
+    "status": "approved",
+    "id": "zPzJbEV346W8DyFatDvH"
   }
 ]

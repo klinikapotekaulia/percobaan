@@ -1,6 +1,5 @@
 [
   {
-    "id": "0FfYzWVjSHWiNs8HwkVN",
     "noFaktur": "26073103081353",
     "tanggal": "2026-07-31",
     "supplier": "APOTEK PUTERA MAKSUM",
@@ -87,10 +86,10 @@
     "createdAt": {
       "_seconds": 1785492341,
       "_nanoseconds": 110000000
-    }
+    },
+    "id": "0FfYzWVjSHWiNs8HwkVN"
   },
   {
-    "id": "0s9uNkwKhypWhuUKnF7b",
     "noFaktur": "FKCRB/202607/04646",
     "tanggal": "2026-07-13",
     "supplier": "PT BINA SAN PRIMA",
@@ -131,10 +130,10 @@
     "updatedAt": {
       "_seconds": 1788177792,
       "_nanoseconds": 106000000
-    }
+    },
+    "id": "0s9uNkwKhypWhuUKnF7b"
   },
   {
-    "id": "1EbCYCe05DjZiMGQPMKd",
     "noFaktur": "FAK-BF-19102026",
     "tanggal": "2026-10-19",
     "supplier": "APOTEK BARKAH FARMA",
@@ -160,10 +159,10 @@
     "createdAt": {
       "_seconds": 1792401316,
       "_nanoseconds": 15000000
-    }
+    },
+    "id": "1EbCYCe05DjZiMGQPMKd"
   },
   {
-    "id": "1WOhpCYYCXItSMfKvgvg",
     "noFaktur": "25-0726183/PTKMD",
     "tanggal": "2026-07-09",
     "supplier": "PT KRISMA MULTI DIMENSI",
@@ -197,10 +196,10 @@
     "updatedAt": {
       "_seconds": 1785383568,
       "_nanoseconds": 388000000
-    }
+    },
+    "id": "1WOhpCYYCXItSMfKvgvg"
   },
   {
-    "id": "1Wvg2y3veivDZGwC6zho",
     "statusPelunasan": "lunas",
     "tanggal": "2026-09-07",
     "metodePembayaran": "tunai",
@@ -487,10 +486,10 @@
     "createdAt": {
       "_seconds": 1788766311,
       "_nanoseconds": 553000000
-    }
+    },
+    "id": "1Wvg2y3veivDZGwC6zho"
   },
   {
-    "id": "1iJz9MYxxiPXRcdMQgTF",
     "noFaktur": "FAK-H-07112026",
     "tanggal": "2026-11-07",
     "supplier": "Apotek Hilda",
@@ -516,10 +515,10 @@
     "createdAt": {
       "_seconds": 1794073834,
       "_nanoseconds": 564000000
-    }
+    },
+    "id": "1iJz9MYxxiPXRcdMQgTF"
   },
   {
-    "id": "27cuU3aS0UikGC99lCY5",
     "jatuhTempo": "2026-10-03",
     "metodePembayaran": "kredit",
     "totalHarga": 453050,
@@ -572,10 +571,10 @@
     "updatedAt": {
       "_seconds": 1793353497,
       "_nanoseconds": 773000000
-    }
+    },
+    "id": "27cuU3aS0UikGC99lCY5"
   },
   {
-    "id": "2dTs9QO2q4p8wJV3yP64",
     "noFaktur": "KM260003747",
     "tanggal": "2026-10-12",
     "supplier": "PT. PINTU TIGA UTAMA",
@@ -601,10 +600,10 @@
     "createdAt": {
       "_seconds": 1791799728,
       "_nanoseconds": 711000000
-    }
+    },
+    "id": "2dTs9QO2q4p8wJV3yP64"
   },
   {
-    "id": "2m1dhi55qZboMUElr7Nf",
     "noFaktur": "CD260763764",
     "tanggal": "2026-07-03",
     "supplier": "PT MENSA BINASUKSES",
@@ -638,10 +637,10 @@
     "updatedAt": {
       "_seconds": 1785775979,
       "_nanoseconds": 309000000
-    }
+    },
+    "id": "2m1dhi55qZboMUElr7Nf"
   },
   {
-    "id": "2mIeXRiGDr2t4Jq1LjIF",
     "noFaktur": "2612061046839",
     "tanggal": "2026-10-29",
     "supplier": "PT. SAPTA SARI TAMA",
@@ -681,10 +680,10 @@
     "updatedAt": {
       "_seconds": 1796025976,
       "_nanoseconds": 602000000
-    }
+    },
+    "id": "2mIeXRiGDr2t4Jq1LjIF"
   },
   {
-    "id": "2uNUXr7EnwIfatUnJkCz",
     "noFaktur": "FT526010680",
     "tanggal": "2026-12-12",
     "supplier": "CV. Terlaksana Sukses Mandiri",
@@ -721,10 +720,10 @@
     "createdAt": {
       "_seconds": 1797067106,
       "_nanoseconds": 332000000
-    }
+    },
+    "id": "2uNUXr7EnwIfatUnJkCz"
   },
   {
-    "id": "2xakvyu1wdJRXx7ZONV3",
     "noFaktur": "26091603004348",
     "tanggal": "2026-10-03",
     "supplier": "Apotek Putera Maksum",
@@ -973,10 +972,10 @@
     "updatedAt": {
       "_seconds": 1798287944,
       "_nanoseconds": 793000000
-    }
+    },
+    "id": "2xakvyu1wdJRXx7ZONV3"
   },
   {
-    "id": "32LygmBzseQVHo4Uyx9q",
     "noFaktur": "3290233277",
     "tanggal": "2026-10-06",
     "supplier": "PT. PARIT PADANG GLOBAL",
@@ -1060,10 +1059,10 @@
     "updatedAt": {
       "_seconds": 1793353519,
       "_nanoseconds": 16000000
-    }
+    },
+    "id": "32LygmBzseQVHo4Uyx9q"
   },
   {
-    "id": "3b0q0dKz5CUmhvEM4VQg",
     "noFaktur": "FAK-CL-24102026",
     "tanggal": "2026-10-24",
     "supplier": "CLEO",
@@ -1089,10 +1088,35 @@
     "createdAt": {
       "_seconds": 1792837320,
       "_nanoseconds": 440000000
-    }
+    },
+    "id": "3b0q0dKz5CUmhvEM4VQg"
   },
   {
-    "id": "3to8eanu2QgY1TqWIywS",
+    "supplier": "dr. Dodi",
+    "noFaktur": "Juni 2026",
+    "kategori": "Lain-Lain",
+    "metodePembayaran": "kredit",
+    "statusPelunasan": "belum_lunas",
+    "tanggal": "2026-12-31",
+    "jatuhTempo": null,
+    "totalHarga": 35000000,
+    "jumlahDibayar": 0,
+    "nilaiBersih": 35000000,
+    "items": [],
+    "sumberHutang": "saldo_awal",
+    "akunHutang": "2-1400",
+    "akunDebitHutang": null,
+    "catatan": "Saldo utang per 01-01-2027; bukan pembelian baru.",
+    "tanggalEfektifSaldoAwal": "2027-01-01",
+    "inputOleh": "Deplover",
+    "inputRole": "keuangan",
+    "createdAt": {
+      "_seconds": 1798907404,
+      "_nanoseconds": 222000000
+    },
+    "id": "3qfXEdc2W3tS3lUeb2Rj"
+  },
+  {
     "noFaktur": "5280659525",
     "tanggal": "2026-11-07",
     "supplier": "PT. TIGARAKSA SATRIA, Tbk",
@@ -1118,10 +1142,10 @@
     "createdAt": {
       "_seconds": 1794021870,
       "_nanoseconds": 814000000
-    }
+    },
+    "id": "3to8eanu2QgY1TqWIywS"
   },
   {
-    "id": "3vw8dFupY7uUyIDAevit",
     "noFaktur": "E260700149",
     "tanggal": "2026-07-01",
     "supplier": "PT  CARMELIA GUSTAVINDO",
@@ -1146,10 +1170,10 @@
     "tanggalLunas": {
       "_seconds": 1784688150,
       "_nanoseconds": 987000000
-    }
+    },
+    "id": "3vw8dFupY7uUyIDAevit"
   },
   {
-    "id": "44ju3GvE752Aw5sSJabn",
     "noFaktur": "2612061043549",
     "tanggal": "2026-10-07",
     "supplier": "PT. SAPTA SARI TAMA",
@@ -1189,10 +1213,35 @@
     "updatedAt": {
       "_seconds": 1796025974,
       "_nanoseconds": 200000000
-    }
+    },
+    "id": "44ju3GvE752Aw5sSJabn"
   },
   {
-    "id": "50G9DjokvPPERACtl5LZ",
+    "supplier": "Cepi",
+    "noFaktur": "September2026",
+    "kategori": "Lain-Lain",
+    "metodePembayaran": "kredit",
+    "statusPelunasan": "belum_lunas",
+    "tanggal": "2026-12-31",
+    "jatuhTempo": null,
+    "totalHarga": 50000000,
+    "jumlahDibayar": 0,
+    "nilaiBersih": 50000000,
+    "items": [],
+    "sumberHutang": "saldo_awal",
+    "akunDebitHutang": null,
+    "catatan": "Saldo utang per 01-01-2027; bukan pembelian baru.",
+    "tanggalEfektifSaldoAwal": "2027-01-01",
+    "inputOleh": "Deplover",
+    "inputRole": "keuangan",
+    "createdAt": {
+      "_seconds": 1798907464,
+      "_nanoseconds": 765000000
+    },
+    "akunHutang": "2-1400",
+    "id": "4Z6J8Wgz6MzLhGmwexuG"
+  },
+  {
     "noFaktur": "FAK-H-16122026",
     "tanggal": "2026-12-16",
     "supplier": "Apotek Hilda",
@@ -1229,10 +1278,10 @@
     "createdAt": {
       "_seconds": 1797377846,
       "_nanoseconds": 194000000
-    }
+    },
+    "id": "50G9DjokvPPERACtl5LZ"
   },
   {
-    "id": "5cjoWyoXvI0M9VyMKajl",
     "noFaktur": "198271380",
     "tanggal": "2026-10-22",
     "supplier": "PT. WINGS",
@@ -1283,10 +1332,10 @@
     "updatedAt": {
       "_seconds": 1794228453,
       "_nanoseconds": 971000000
-    }
+    },
+    "id": "5cjoWyoXvI0M9VyMKajl"
   },
   {
-    "id": "5gVL224STX0fH78I8YVO",
     "tanggal": "2026-09-02",
     "items": [
       {
@@ -1355,10 +1404,10 @@
     "updatedAt": {
       "_seconds": 1793353494,
       "_nanoseconds": 963000000
-    }
+    },
+    "id": "5gVL224STX0fH78I8YVO"
   },
   {
-    "id": "5pW79LDcNbMW1kwbqZkA",
     "noFaktur": "FAK-H-16112026",
     "tanggal": "2026-11-16",
     "supplier": "Apotek Hilda",
@@ -1395,10 +1444,10 @@
     "createdAt": {
       "_seconds": 1794789616,
       "_nanoseconds": 975000000
-    }
+    },
+    "id": "5pW79LDcNbMW1kwbqZkA"
   },
   {
-    "id": "67xmZkLZZbo3jROoNJm3",
     "noFaktur": "A260701514",
     "tanggal": "2026-07-10",
     "supplier": "PT CARMELLA GUSTAVINDO",
@@ -1432,10 +1481,10 @@
     "updatedAt": {
       "_seconds": 1785980205,
       "_nanoseconds": 785000000
-    }
+    },
+    "id": "67xmZkLZZbo3jROoNJm3"
   },
   {
-    "id": "6L1OVmNUJU6Gsujxgvnn",
     "noFaktur": "FT426009027",
     "tanggal": "2026-10-01",
     "supplier": "PT. Triyanto Sukses Mandiri",
@@ -1480,10 +1529,10 @@
     "updatedAt": {
       "_seconds": 1793353505,
       "_nanoseconds": 813000000
-    }
+    },
+    "id": "6L1OVmNUJU6Gsujxgvnn"
   },
   {
-    "id": "6PGisVB9jwzuaqvC1jVv",
     "noFaktur": "2612061029324",
     "tanggal": "2026-07-14",
     "supplier": "PT SAPTA SARI TAMA",
@@ -1559,10 +1608,10 @@
     "updatedAt": {
       "_seconds": 1786671363,
       "_nanoseconds": 375000000
-    }
+    },
+    "id": "6PGisVB9jwzuaqvC1jVv"
   },
   {
-    "id": "6dZNrsRNNxxZej62piiE",
     "noFaktur": "E260709769",
     "tanggal": "2026-07-10",
     "supplier": "PT  CARMELLA GUSTAVINDO",
@@ -1596,10 +1645,35 @@
     "updatedAt": {
       "_seconds": 1786006805,
       "_nanoseconds": 2000000
-    }
+    },
+    "id": "6dZNrsRNNxxZej62piiE"
   },
   {
-    "id": "7GREQgkt0Rkx8IrF10ts",
+    "supplier": "Haybike",
+    "noFaktur": "Agustus2026-3",
+    "kategori": "Hutang Obat & Alkes",
+    "metodePembayaran": "kredit",
+    "statusPelunasan": "belum_lunas",
+    "tanggal": "2026-12-31",
+    "jatuhTempo": null,
+    "totalHarga": 15000000,
+    "jumlahDibayar": 0,
+    "nilaiBersih": 15000000,
+    "items": [],
+    "sumberHutang": "saldo_awal",
+    "akunHutang": "2-1400",
+    "akunDebitHutang": null,
+    "catatan": "DP Cepi",
+    "tanggalEfektifSaldoAwal": "2027-01-01",
+    "inputOleh": "Deplover",
+    "inputRole": "keuangan",
+    "createdAt": {
+      "_seconds": 1798907831,
+      "_nanoseconds": 469000000
+    },
+    "id": "75hE3MXLymhUlNmbGJHP"
+  },
+  {
     "noFaktur": "FT426002931",
     "tanggal": "2026-12-03",
     "supplier": "UD. DUTA AIR MENTARI",
@@ -1661,10 +1735,10 @@
     "updatedAt": {
       "_seconds": 1798548282,
       "_nanoseconds": 205000000
-    }
+    },
+    "id": "7GREQgkt0Rkx8IrF10ts"
   },
   {
-    "id": "7eaOcvGXtG4RHBeqTaCy",
     "noFaktur": "FAK-OT-24102026",
     "tanggal": "2026-10-24",
     "supplier": "OTTO",
@@ -1745,10 +1819,10 @@
     "createdAt": {
       "_seconds": 1792835553,
       "_nanoseconds": 103000000
-    }
+    },
+    "id": "7eaOcvGXtG4RHBeqTaCy"
   },
   {
-    "id": "7oyPc4i1cfC7FFDVj5Lc",
     "noFaktur": "KM260004374",
     "tanggal": "2026-12-09",
     "supplier": "PT. PINTU TIGA UTAMA",
@@ -1807,10 +1881,10 @@
     "createdAt": {
       "_seconds": 1796813856,
       "_nanoseconds": 41000000
-    }
+    },
+    "id": "7oyPc4i1cfC7FFDVj5Lc"
   },
   {
-    "id": "83aJQ9QR1bOPekN1zwda",
     "noFaktur": "FAK-DI.07072026",
     "tanggal": "2026-07-09",
     "supplier": "APT DEWI INTAN",
@@ -1830,10 +1904,10 @@
     "createdAt": {
       "_seconds": 1783576814,
       "_nanoseconds": 656000000
-    }
+    },
+    "id": "83aJQ9QR1bOPekN1zwda"
   },
   {
-    "id": "8aJjrTLJt37M6BeLZKZ9",
     "jatuhTempo": null,
     "metodePembayaran": "tunai",
     "statusPelunasan": "lunas",
@@ -2184,10 +2258,10 @@
     "createdAt": {
       "_seconds": 1788497437,
       "_nanoseconds": 573000000
-    }
+    },
+    "id": "8aJjrTLJt37M6BeLZKZ9"
   },
   {
-    "id": "8jlnYMKjhBEXQasVCvb8",
     "noFaktur": "2609203122934",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -2249,10 +2323,10 @@
     "updatedAt": {
       "_seconds": 1798287949,
       "_nanoseconds": 106000000
-    }
+    },
+    "id": "8jlnYMKjhBEXQasVCvb8"
   },
   {
-    "id": "8vJ6HmEiQElu6C8vs8lG",
     "noFaktur": "26091203083332",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -2509,10 +2583,10 @@
     "createdAt": {
       "_seconds": 1790931678,
       "_nanoseconds": 971000000
-    }
+    },
+    "id": "8vJ6HmEiQElu6C8vs8lG"
   },
   {
-    "id": "91wjbBoUSVpPzyM0IMBl",
     "noFaktur": "2612061028331",
     "tanggal": "2026-07-07",
     "supplier": "PT SAPTA SARI TAMA",
@@ -2546,10 +2620,10 @@
     "updatedAt": {
       "_seconds": 1784944256,
       "_nanoseconds": 510000000
-    }
+    },
+    "id": "91wjbBoUSVpPzyM0IMBl"
   },
   {
-    "id": "9uHLHlmJMaTpqC1GelLK",
     "noFaktur": "TJ261200032",
     "tanggal": "2026-12-18",
     "supplier": "Apotek Nusantara",
@@ -2630,10 +2704,10 @@
     "createdAt": {
       "_seconds": 1797591289,
       "_nanoseconds": 7000000
-    }
+    },
+    "id": "9uHLHlmJMaTpqC1GelLK"
   },
   {
-    "id": "A06rjApWcxZjIarvuqDD",
     "noFaktur": "INVT0093052606243",
     "tanggal": "2026-08-25",
     "supplier": "PT YAKULT",
@@ -2672,10 +2746,10 @@
     "createdAt": {
       "_seconds": 1787631455,
       "_nanoseconds": 662000000
-    }
+    },
+    "id": "A06rjApWcxZjIarvuqDD"
   },
   {
-    "id": "A38v6ismBvhJS3AyEUtQ",
     "noFaktur": "INVT0093052609201",
     "tanggal": "2026-12-01",
     "supplier": "YAKULT",
@@ -2723,10 +2797,10 @@
     "createdAt": {
       "_seconds": 1796095713,
       "_nanoseconds": 524000000
-    }
+    },
+    "id": "A38v6ismBvhJS3AyEUtQ"
   },
   {
-    "id": "AHHynWd6O8CcYQzjY3Yg",
     "noFaktur": "INVT0093052605839",
     "tanggal": "2026-08-11",
     "supplier": "PT YAKULT",
@@ -2765,10 +2839,10 @@
     "createdAt": {
       "_seconds": 1786420095,
       "_nanoseconds": 932000000
-    }
+    },
+    "id": "AHHynWd6O8CcYQzjY3Yg"
   },
   {
-    "id": "AJhBEPlJPQgSD7TyfXvh",
     "noFaktur": "E260709187",
     "tanggal": "2026-07-10",
     "supplier": "PT  CARMELLA GUSTAVINDO",
@@ -2802,10 +2876,10 @@
     "updatedAt": {
       "_seconds": 1786006859,
       "_nanoseconds": 686000000
-    }
+    },
+    "id": "AJhBEPlJPQgSD7TyfXvh"
   },
   {
-    "id": "B7irgrhTLu91ReXyOK75",
     "noFaktur": "26091203083332",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -3029,10 +3103,10 @@
     "createdAt": {
       "_seconds": 1790928005,
       "_nanoseconds": 293000000
-    }
+    },
+    "id": "B7irgrhTLu91ReXyOK75"
   },
   {
-    "id": "B8gxngAz3r0BHJ47dv5S",
     "noFaktur": "40-0208-26-0008979",
     "tanggal": "2026-11-19",
     "supplier": "PT. PENTA VALENT TBK",
@@ -3083,10 +3157,10 @@
     "updatedAt": {
       "_seconds": 1798287984,
       "_nanoseconds": 947000000
-    }
+    },
+    "id": "B8gxngAz3r0BHJ47dv5S"
   },
   {
-    "id": "BBIfcmFQM3IwTdT6xUJj",
     "noFaktur": "194858551",
     "tanggal": "2026-07-30",
     "supplier": "PT WINGS",
@@ -3139,10 +3213,10 @@
     "updatedAt": {
       "_seconds": 1786469209,
       "_nanoseconds": 708000000
-    }
+    },
+    "id": "BBIfcmFQM3IwTdT6xUJj"
   },
   {
-    "id": "BjLWVj2Y0cgaZjP4Pcuq",
     "noFaktur": "FKCRB/202607/04653",
     "tanggal": "2026-07-13",
     "supplier": "PT BINA SAN PRIMA",
@@ -3183,10 +3257,10 @@
     "updatedAt": {
       "_seconds": 1788177789,
       "_nanoseconds": 848000000
-    }
+    },
+    "id": "BjLWVj2Y0cgaZjP4Pcuq"
   },
   {
-    "id": "C1IjFwFws4ImTXzuWvwV",
     "noFaktur": "260201025197",
     "tanggal": "2026-11-05",
     "supplier": "PT MERAPI UTAMA PHARMA",
@@ -3226,10 +3300,10 @@
     "updatedAt": {
       "_seconds": 1798287982,
       "_nanoseconds": 782000000
-    }
+    },
+    "id": "C1IjFwFws4ImTXzuWvwV"
   },
   {
-    "id": "CPIC3wDbkZKlP1ptuaCX",
     "noFaktur": "2609203122934",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -3434,10 +3508,10 @@
     "updatedAt": {
       "_seconds": 1798287951,
       "_nanoseconds": 241000000
-    }
+    },
+    "id": "CPIC3wDbkZKlP1ptuaCX"
   },
   {
-    "id": "CUM6C20VE2ZckL9QhmKS",
     "jatuhTempo": "2026-10-14",
     "totalPPN": 43538,
     "metodePembayaran": "kredit",
@@ -3490,10 +3564,10 @@
     "updatedAt": {
       "_seconds": 1793353508,
       "_nanoseconds": 699000000
-    }
+    },
+    "id": "CUM6C20VE2ZckL9QhmKS"
   },
   {
-    "id": "CfQp27SlSmgZugCQ0eOP",
     "noFaktur": "SF13121A261107003",
     "tanggal": "2026-11-09",
     "supplier": "PT. ARTABOGA",
@@ -3541,10 +3615,10 @@
     "createdAt": {
       "_seconds": 1794219788,
       "_nanoseconds": 599000000
-    }
+    },
+    "id": "CfQp27SlSmgZugCQ0eOP"
   },
   {
-    "id": "CjE7EntfqbwjuvWLzqE1",
     "noFaktur": "FAK-H-04112026",
     "tanggal": "2026-11-04",
     "supplier": "Apotek Hilda",
@@ -3570,10 +3644,10 @@
     "createdAt": {
       "_seconds": 1793796521,
       "_nanoseconds": 77000000
-    }
+    },
+    "id": "CjE7EntfqbwjuvWLzqE1"
   },
   {
-    "id": "CrTR11xhkmDcYNgtEOPL",
     "noFaktur": "FT426005240",
     "tanggal": "2026-07-10",
     "supplier": "PT TRIYANTO SUKSES MANDIRI",
@@ -3598,10 +3672,10 @@
     "tanggalLunas": {
       "_seconds": 1784615546,
       "_nanoseconds": 890000000
-    }
+    },
+    "id": "CrTR11xhkmDcYNgtEOPL"
   },
   {
-    "id": "DAUmVFNx0eBtysUMT34D",
     "noFaktur": "E260700162",
     "tanggal": "2026-07-01",
     "supplier": "PT  CARMELIA GUSTAVINDO",
@@ -3626,10 +3700,10 @@
     "tanggalLunas": {
       "_seconds": 1784688231,
       "_nanoseconds": 996000000
-    }
+    },
+    "id": "DAUmVFNx0eBtysUMT34D"
   },
   {
-    "id": "DZl4azll70PWyQZEWZhv",
     "noFaktur": "AH-110",
     "tanggal": "2026-07-06",
     "supplier": "Apotek Hilda",
@@ -3649,10 +3723,10 @@
     "createdAt": {
       "_seconds": 1783322894,
       "_nanoseconds": 564000000
-    }
+    },
+    "id": "DZl4azll70PWyQZEWZhv"
   },
   {
-    "id": "Dvm6vt2sur71Go0Hm8Uv",
     "noFaktur": "FKCRB/202607/04645",
     "tanggal": "2026-07-13",
     "supplier": "PT BINA SAN PRIMA",
@@ -3700,10 +3774,10 @@
     "updatedAt": {
       "_seconds": 1788177786,
       "_nanoseconds": 70000000
-    }
+    },
+    "id": "Dvm6vt2sur71Go0Hm8Uv"
   },
   {
-    "id": "DyG1ia7kPJYirUzzquVt",
     "noFaktur": "FAK-H-23092026",
     "tanggal": "2026-09-23",
     "supplier": "Apotek Hilda",
@@ -3726,10 +3800,10 @@
     "createdAt": {
       "_seconds": 1790161068,
       "_nanoseconds": 393000000
-    }
+    },
+    "id": "DyG1ia7kPJYirUzzquVt"
   },
   {
-    "id": "ENe7DNJYZ7dOaOXXVLPX",
     "noFaktur": "FAK-RD-10092026",
     "tanggal": "2026-09-10",
     "nilaiBersih": 1113965,
@@ -3816,10 +3890,10 @@
     "createdAt": {
       "_seconds": 1789030447,
       "_nanoseconds": 497000000
-    }
+    },
+    "id": "ENe7DNJYZ7dOaOXXVLPX"
   },
   {
-    "id": "EQ7Nytu8FVDZufpPL7NZ",
     "noFaktur": "FAK-RD-03102026",
     "tanggal": "2026-10-03",
     "supplier": "Klinik eRDe",
@@ -3845,10 +3919,10 @@
     "createdAt": {
       "_seconds": 1791023744,
       "_nanoseconds": 225000000
-    }
+    },
+    "id": "EQ7Nytu8FVDZufpPL7NZ"
   },
   {
-    "id": "EbQyQo2EABA6ZAy7Ze80",
     "noFaktur": "FAK-H.07072026",
     "tanggal": "2026-07-07",
     "supplier": "APT HILDA",
@@ -3875,10 +3949,10 @@
     "createdAt": {
       "_seconds": 1783576485,
       "_nanoseconds": 578000000
-    }
+    },
+    "id": "EbQyQo2EABA6ZAy7Ze80"
   },
   {
-    "id": "ErhSid9sw1TZGqhzph9T",
     "items": [
       {
         "namaObat": "Lapifed exp",
@@ -3901,10 +3975,10 @@
     "createdAt": {
       "_seconds": 1788947657,
       "_nanoseconds": 925000000
-    }
+    },
+    "id": "ErhSid9sw1TZGqhzph9T"
   },
   {
-    "id": "F9wY7h3dptJp3050yAHj",
     "noFaktur": "26091203083332",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -4139,10 +4213,10 @@
     "createdAt": {
       "_seconds": 1790929271,
       "_nanoseconds": 923000000
-    }
+    },
+    "id": "F9wY7h3dptJp3050yAHj"
   },
   {
-    "id": "G4r8l6DHbMTLEAQvkAO9",
     "noFaktur": "14A0284",
     "tanggal": "2026-10-01",
     "supplier": "PT. Marga Nusantara Jaya",
@@ -4187,10 +4261,10 @@
     "updatedAt": {
       "_seconds": 1793342484,
       "_nanoseconds": 895000000
-    }
+    },
+    "id": "G4r8l6DHbMTLEAQvkAO9"
   },
   {
-    "id": "G5AHjnE6tTbis19KmsD3",
     "noFaktur": "14A028",
     "tanggal": "2026-10-01",
     "supplier": "PT. Marga Nusantara Jaya",
@@ -4230,10 +4304,10 @@
     "updatedAt": {
       "_seconds": 1793342480,
       "_nanoseconds": 251000000
-    }
+    },
+    "id": "G5AHjnE6tTbis19KmsD3"
   },
   {
-    "id": "GGg5jzHPeC3NQMdIdSSM",
     "noFaktur": "FT426001706",
     "tanggal": "2026-07-16",
     "supplier": "UD. DUTA AIR MENTARI",
@@ -4281,10 +4355,10 @@
     "updatedAt": {
       "_seconds": 1786469217,
       "_nanoseconds": 439000000
-    }
+    },
+    "id": "GGg5jzHPeC3NQMdIdSSM"
   },
   {
-    "id": "GGu97MB4l04c1o0xB4iZ",
     "noFaktur": "26081303204942",
     "tanggal": "2026-08-14",
     "supplier": "APOTEK PUTERA MAKSUM",
@@ -4651,10 +4725,10 @@
     "createdAt": {
       "_seconds": 1786700982,
       "_nanoseconds": 399000000
-    }
+    },
+    "id": "GGu97MB4l04c1o0xB4iZ"
   },
   {
-    "id": "GvX3OopLaaY18cWT6LA3",
     "noFaktur": "FAK-CL-02102026",
     "tanggal": "2026-10-02",
     "supplier": "CLEO",
@@ -4680,10 +4754,10 @@
     "createdAt": {
       "_seconds": 1790923339,
       "_nanoseconds": 811000000
-    }
+    },
+    "id": "GvX3OopLaaY18cWT6LA3"
   },
   {
-    "id": "GwLpvvj7H9BR1poCBe5J",
     "noFaktur": "FT42008328",
     "tanggal": "2026-09-18",
     "supplier": "PT. TRIYANTO SUKSES MANDIRI",
@@ -4736,10 +4810,10 @@
     "updatedAt": {
       "_seconds": 1793342527,
       "_nanoseconds": 638000000
-    }
+    },
+    "id": "GwLpvvj7H9BR1poCBe5J"
   },
   {
-    "id": "H7dxAuC9XPV3S2tIP4dE",
     "noFaktur": "FAK-RD-22092026",
     "tanggal": "2026-09-30",
     "supplier": "Klinik eRDe",
@@ -4834,10 +4908,10 @@
     "createdAt": {
       "_seconds": 1790751431,
       "_nanoseconds": 970000000
-    }
+    },
+    "id": "H7dxAuC9XPV3S2tIP4dE"
   },
   {
-    "id": "HWWCRWxqEo4WUHQ7fQxo",
     "noFaktur": "TJ260900046",
     "tanggal": "2026-09-17",
     "supplier": "APOTEK NUSANTARA",
@@ -4946,10 +5020,10 @@
     "updatedAt": {
       "_seconds": 1793353517,
       "_nanoseconds": 263000000
-    }
+    },
+    "id": "HWWCRWxqEo4WUHQ7fQxo"
   },
   {
-    "id": "HkCaSp9NSLv3GYqx8Rus",
     "noFaktur": "FKCRB/202607/04645",
     "tanggal": "2026-07-13",
     "supplier": "PT BINA SAN PRIMA",
@@ -4990,10 +5064,10 @@
     "updatedAt": {
       "_seconds": 1788177781,
       "_nanoseconds": 833000000
-    }
+    },
+    "id": "HkCaSp9NSLv3GYqx8Rus"
   },
   {
-    "id": "IdXkakAWj80P997Jv1N6",
     "noFaktur": "FT326001339",
     "tanggal": "2026-07-16",
     "supplier": "UD. DUTA AIR MENTARI",
@@ -5043,10 +5117,10 @@
     "updatedAt": {
       "_seconds": 1785383596,
       "_nanoseconds": 541000000
-    }
+    },
+    "id": "IdXkakAWj80P997Jv1N6"
   },
   {
-    "id": "JXMCrdT0zTm0RoCTMGUk",
     "noFaktur": "260201014431",
     "tanggal": "2026-07-06",
     "supplier": "PT MERAPI UTAMA PHARMA",
@@ -5080,10 +5154,10 @@
     "updatedAt": {
       "_seconds": 1786671382,
       "_nanoseconds": 29000000
-    }
+    },
+    "id": "JXMCrdT0zTm0RoCTMGUk"
   },
   {
-    "id": "Jb2BOBGryqxq8TG4kDNc",
     "noFaktur": "26092003122934",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -5310,10 +5384,10 @@
     "updatedAt": {
       "_seconds": 1798287953,
       "_nanoseconds": 139000000
-    }
+    },
+    "id": "Jb2BOBGryqxq8TG4kDNc"
   },
   {
-    "id": "JbqwYuBna0EXUkrOLj9J",
     "noFaktur": "CD261179969",
     "tanggal": "2026-10-08",
     "supplier": "MENSA BINASUKSES PT",
@@ -5397,10 +5471,10 @@
     "updatedAt": {
       "_seconds": 1794228457,
       "_nanoseconds": 30000000
-    }
+    },
+    "id": "JbqwYuBna0EXUkrOLj9J"
   },
   {
-    "id": "JnwY7ra3bYAbaFtDS0qs",
     "supplier": "PT. TIGARAKSA SATRIA, Tbk",
     "noFaktur": "S280650468",
     "totalPPN": 2629,
@@ -5423,10 +5497,10 @@
     "createdAt": {
       "_seconds": 1789363963,
       "_nanoseconds": 361000000
-    }
+    },
+    "id": "JnwY7ra3bYAbaFtDS0qs"
   },
   {
-    "id": "K1UCLtIo9dLUqxh0eA5R",
     "noFaktur": "FAK-H-27112026",
     "tanggal": "2026-11-27",
     "supplier": "Apotek Hilda",
@@ -5474,10 +5548,10 @@
     "createdAt": {
       "_seconds": 1795773592,
       "_nanoseconds": 611000000
-    }
+    },
+    "id": "K1UCLtIo9dLUqxh0eA5R"
   },
   {
-    "id": "KB4ruSBw1TQpVnn4u50P",
     "noFaktur": "26092003122934",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -5712,10 +5786,10 @@
     "createdAt": {
       "_seconds": 1790927016,
       "_nanoseconds": 22000000
-    }
+    },
+    "id": "KB4ruSBw1TQpVnn4u50P"
   },
   {
-    "id": "KLZ5Uh5lgmc3FGAKZBzV",
     "noFaktur": "FKCRB/202607/04644",
     "tanggal": "2026-07-13",
     "supplier": "PT BINA SAN PRIMA",
@@ -5756,10 +5830,10 @@
     "updatedAt": {
       "_seconds": 1788177777,
       "_nanoseconds": 804000000
-    }
+    },
+    "id": "KLZ5Uh5lgmc3FGAKZBzV"
   },
   {
-    "id": "KQyvta4EX1aNemM5bx7C",
     "noFaktur": "01200807",
     "tanggal": "2026-07-10",
     "supplier": "PT KIMIA FARMA",
@@ -5793,10 +5867,10 @@
     "updatedAt": {
       "_seconds": 1786006871,
       "_nanoseconds": 399000000
-    }
+    },
+    "id": "KQyvta4EX1aNemM5bx7C"
   },
   {
-    "id": "KcpKkZc1p1KRlWWuM04E",
     "noFaktur": "FT426009605",
     "tanggal": "2026-10-14",
     "supplier": "PT. TRIYANTO SUKSES MANDIRI",
@@ -5858,10 +5932,10 @@
     "updatedAt": {
       "_seconds": 1793353520,
       "_nanoseconds": 704000000
-    }
+    },
+    "id": "KcpKkZc1p1KRlWWuM04E"
   },
   {
-    "id": "KhXojwKLSsHWTKdrWdMy",
     "noFaktur": "FAK-S-16102026",
     "tanggal": "2026-10-16",
     "supplier": "Shopee",
@@ -5887,10 +5961,10 @@
     "createdAt": {
       "_seconds": 1792469621,
       "_nanoseconds": 936000000
-    }
+    },
+    "id": "KhXojwKLSsHWTKdrWdMy"
   },
   {
-    "id": "L4Z5VLp9frkF8aB9L4Jq",
     "noFaktur": "TJ260900051",
     "tanggal": "2026-09-19",
     "supplier": "APOTEK NUSANTARA",
@@ -6025,10 +6099,10 @@
     "createdAt": {
       "_seconds": 1789805623,
       "_nanoseconds": 679000000
-    }
+    },
+    "id": "L4Z5VLp9frkF8aB9L4Jq"
   },
   {
-    "id": "LiEP3j32c5nt8l0CxbYy",
     "noFaktur": "26091203083332",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -6241,10 +6315,10 @@
     "createdAt": {
       "_seconds": 1790930669,
       "_nanoseconds": 716000000
-    }
+    },
+    "id": "LiEP3j32c5nt8l0CxbYy"
   },
   {
-    "id": "MQcn8ChH2rm8uoeG7fgL",
     "noFaktur": "FAK-H-08102026",
     "tanggal": "2026-10-08",
     "supplier": "Apotek Hilda",
@@ -6270,10 +6344,10 @@
     "createdAt": {
       "_seconds": 1791453818,
       "_nanoseconds": 604000000
-    }
+    },
+    "id": "MQcn8ChH2rm8uoeG7fgL"
   },
   {
-    "id": "MStBSjJY0a5pJ4mxi35G",
     "noFaktur": "PM01690936",
     "tanggal": "2026-11-23",
     "supplier": "PARAMA",
@@ -6299,10 +6373,10 @@
     "createdAt": {
       "_seconds": 1795411067,
       "_nanoseconds": 836000000
-    }
+    },
+    "id": "MStBSjJY0a5pJ4mxi35G"
   },
   {
-    "id": "Mdnsgl1IJeAe1oQjtm8G",
     "noFaktur": "FAK-H-07102026",
     "tanggal": "2026-10-07",
     "supplier": "Apotek Hilda",
@@ -6339,10 +6413,10 @@
     "createdAt": {
       "_seconds": 1791369123,
       "_nanoseconds": 192000000
-    }
+    },
+    "id": "Mdnsgl1IJeAe1oQjtm8G"
   },
   {
-    "id": "MtpmRjwZBI8cwtjPPdvG",
     "noFaktur": "FAK-OTTO-13112026",
     "tanggal": "2026-11-13",
     "supplier": "OTTO",
@@ -6434,10 +6508,10 @@
     "createdAt": {
       "_seconds": 1794569710,
       "_nanoseconds": 853000000
-    }
+    },
+    "id": "MtpmRjwZBI8cwtjPPdvG"
   },
   {
-    "id": "N8O9Pp53VB1UyWhS5Ouz",
     "noFaktur": "14A0284",
     "tanggal": "2026-10-15",
     "supplier": "PT. MARGA NUSANTARA JAYA",
@@ -6477,10 +6551,10 @@
     "updatedAt": {
       "_seconds": 1796025981,
       "_nanoseconds": 215000000
-    }
+    },
+    "id": "N8O9Pp53VB1UyWhS5Ouz"
   },
   {
-    "id": "NI3xDEE0bXSsLVqBnMPR",
     "noFaktur": "FAK-H-05122026",
     "tanggal": "2026-12-05",
     "supplier": "Apotek Hilda",
@@ -6528,10 +6602,10 @@
     "createdAt": {
       "_seconds": 1796466091,
       "_nanoseconds": 602000000
-    }
+    },
+    "id": "NI3xDEE0bXSsLVqBnMPR"
   },
   {
-    "id": "NKKlbzi5NrmCFqrs6cwd",
     "noFaktur": "194858548",
     "tanggal": "2026-07-30",
     "supplier": "PT WINGS",
@@ -6600,10 +6674,10 @@
     "updatedAt": {
       "_seconds": 1786469206,
       "_nanoseconds": 768000000
-    }
+    },
+    "id": "NKKlbzi5NrmCFqrs6cwd"
   },
   {
-    "id": "NmU4HUMk5YudmfQEHXVT",
     "noFaktur": "CRB/2612/00261",
     "tanggal": "2026-12-07",
     "supplier": "PT. KENCANA KUSUMA PURINUSA",
@@ -6651,10 +6725,10 @@
     "createdAt": {
       "_seconds": 1796622815,
       "_nanoseconds": 383000000
-    }
+    },
+    "id": "NmU4HUMk5YudmfQEHXVT"
   },
   {
-    "id": "NqKnqoDchCE8HejCasfN",
     "noFaktur": "FAK-H-25092026",
     "tanggal": "2026-09-25",
     "supplier": "Apotek Hilda",
@@ -6677,10 +6751,10 @@
     "createdAt": {
       "_seconds": 1790297722,
       "_nanoseconds": 820000000
-    }
+    },
+    "id": "NqKnqoDchCE8HejCasfN"
   },
   {
-    "id": "Nx7uAp93CGpaakUOhQoZ",
     "noFaktur": "26092003122934",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -6907,10 +6981,10 @@
     "updatedAt": {
       "_seconds": 1798287955,
       "_nanoseconds": 378000000
-    }
+    },
+    "id": "Nx7uAp93CGpaakUOhQoZ"
   },
   {
-    "id": "OeG3zAbXAHs5xueqTc4D",
     "noFaktur": "FT42006312",
     "tanggal": "2026-08-06",
     "supplier": "PT. TRIYANTO SUKSES MANDIRI",
@@ -6971,10 +7045,35 @@
     "updatedAt": {
       "_seconds": 1788177763,
       "_nanoseconds": 973000000
-    }
+    },
+    "id": "OeG3zAbXAHs5xueqTc4D"
   },
   {
-    "id": "OuEshFTQJ9HHtI8cLMco",
+    "supplier": "Haybike",
+    "noFaktur": "Agustus2026",
+    "kategori": "Peralatan Apotek & Furniture",
+    "metodePembayaran": "kredit",
+    "statusPelunasan": "belum_lunas",
+    "tanggal": "2026-12-31",
+    "jatuhTempo": null,
+    "totalHarga": 25000000,
+    "jumlahDibayar": 0,
+    "nilaiBersih": 25000000,
+    "items": [],
+    "sumberHutang": "saldo_awal",
+    "akunDebitHutang": null,
+    "catatan": "dekorasi",
+    "tanggalEfektifSaldoAwal": "2027-01-01",
+    "inputOleh": "Deplover",
+    "inputRole": "keuangan",
+    "createdAt": {
+      "_seconds": 1798907518,
+      "_nanoseconds": 833000000
+    },
+    "akunHutang": "2-1400",
+    "id": "Os5qNY3iOkn7mtYtf7XV"
+  },
+  {
     "noFaktur": "FAK-OTTO-06102026",
     "tanggal": "2026-10-06",
     "supplier": "OTTO",
@@ -7000,10 +7099,10 @@
     "createdAt": {
       "_seconds": 1791280788,
       "_nanoseconds": 356000000
-    }
+    },
+    "id": "OuEshFTQJ9HHtI8cLMco"
   },
   {
-    "id": "PbfDyuoOpHQ1MW0zx72S",
     "noFaktur": "E260700132",
     "tanggal": "2026-07-01",
     "supplier": "PT  CARMELIA GUSTAVINDO",
@@ -7028,10 +7127,10 @@
     "tanggalLunas": {
       "_seconds": 1784688225,
       "_nanoseconds": 192000000
-    }
+    },
+    "id": "PbfDyuoOpHQ1MW0zx72S"
   },
   {
-    "id": "Q5O6P5TDcTsWG0kHaEET",
     "noFaktur": "FAK-H-20112026",
     "tanggal": "2026-11-20",
     "supplier": "Apotek Hilda",
@@ -7057,10 +7156,10 @@
     "createdAt": {
       "_seconds": 1795170134,
       "_nanoseconds": 158000000
-    }
+    },
+    "id": "Q5O6P5TDcTsWG0kHaEET"
   },
   {
-    "id": "QAhml4tLWpFJDGO8a3Yu",
     "noFaktur": "E260700158",
     "tanggal": "2026-07-01",
     "supplier": "PT  CARMELIA GUSTAVINDO",
@@ -7085,10 +7184,10 @@
     "tanggalLunas": {
       "_seconds": 1784688216,
       "_nanoseconds": 996000000
-    }
+    },
+    "id": "QAhml4tLWpFJDGO8a3Yu"
   },
   {
-    "id": "QCdPqaqRR03nMYq75oJe",
     "noFaktur": "FAK-RD-29092026",
     "tanggal": "2026-09-29",
     "supplier": "Klinik eRDe",
@@ -7119,10 +7218,10 @@
     "createdAt": {
       "_seconds": 1790676592,
       "_nanoseconds": 801000000
-    }
+    },
+    "id": "QCdPqaqRR03nMYq75oJe"
   },
   {
-    "id": "QJuhmPFyEdG7YTp3LKLO",
     "statusPelunasan": "lunas",
     "tanggal": "2026-09-14",
     "totalPPN": 13074,
@@ -7169,10 +7268,10 @@
     "createdAt": {
       "_seconds": 1789355114,
       "_nanoseconds": 413000000
-    }
+    },
+    "id": "QJuhmPFyEdG7YTp3LKLO"
   },
   {
-    "id": "QTjqYsdZ5WG54GFQh0YD",
     "noFaktur": "FAK-H-01102026",
     "tanggal": "2026-10-01",
     "supplier": "Apotek Hilda",
@@ -7203,10 +7302,10 @@
     "createdAt": {
       "_seconds": 1790810990,
       "_nanoseconds": 588000000
-    }
+    },
+    "id": "QTjqYsdZ5WG54GFQh0YD"
   },
   {
-    "id": "R3mHpIYel90NUGoFSv6n",
     "noFaktur": "E260700144",
     "tanggal": "2026-07-01",
     "supplier": "PT  CARMELIA GUSTAVINDO",
@@ -7231,10 +7330,10 @@
     "tanggalLunas": {
       "_seconds": 1784688209,
       "_nanoseconds": 670000000
-    }
+    },
+    "id": "R3mHpIYel90NUGoFSv6n"
   },
   {
-    "id": "R69TTLPA2s9rS6HvN2kL",
     "noFaktur": "FAK-H-27102026",
     "tanggal": "2026-10-27",
     "supplier": "Apotek Hilda",
@@ -7260,10 +7359,10 @@
     "createdAt": {
       "_seconds": 1793098204,
       "_nanoseconds": 244000000
-    }
+    },
+    "id": "R69TTLPA2s9rS6HvN2kL"
   },
   {
-    "id": "RJds4ntDB7vz91AxnAwg",
     "noFaktur": "CD260763730",
     "tanggal": "2026-07-03",
     "supplier": "PT MENSA BINASUKSES",
@@ -7297,10 +7396,10 @@
     "updatedAt": {
       "_seconds": 1785775983,
       "_nanoseconds": 38000000
-    }
+    },
+    "id": "RJds4ntDB7vz91AxnAwg"
   },
   {
-    "id": "RU1AgJikX35Cx4umwuCg",
     "noFaktur": "FAK-H.13072026",
     "tanggal": "2026-07-13",
     "supplier": "HILDA",
@@ -7348,10 +7447,10 @@
     "createdAt": {
       "_seconds": 1783933685,
       "_nanoseconds": 475000000
-    }
+    },
+    "id": "RU1AgJikX35Cx4umwuCg"
   },
   {
-    "id": "RnGFHsvDzrUdKrxKjCTC",
     "noFaktur": "SF1312H12607130001",
     "tanggal": "2026-07-14",
     "supplier": "PT ARTA BOGA CEMERLANG",
@@ -7392,10 +7491,10 @@
     "createdAt": {
       "_seconds": 1784007714,
       "_nanoseconds": 530000000
-    }
+    },
+    "id": "RnGFHsvDzrUdKrxKjCTC"
   },
   {
-    "id": "Rwl6QeXl87TD5YpEh8mq",
     "noFaktur": "FKCRB/202607/04680",
     "tanggal": "2026-07-13",
     "supplier": "PT BINA SAN PRIMA",
@@ -7436,10 +7535,10 @@
     "updatedAt": {
       "_seconds": 1788177770,
       "_nanoseconds": 424000000
-    }
+    },
+    "id": "Rwl6QeXl87TD5YpEh8mq"
   },
   {
-    "id": "RyAO71hcYEMEpR6vtUs2",
     "noFaktur": "FAK-H-29092026",
     "tanggal": "2026-09-29",
     "supplier": "Apotek Hilda",
@@ -7462,10 +7561,10 @@
     "createdAt": {
       "_seconds": 1790674028,
       "_nanoseconds": 316000000
-    }
+    },
+    "id": "RyAO71hcYEMEpR6vtUs2"
   },
   {
-    "id": "SQFFxZxUQhBDLPoegXjP",
     "noFaktur": "26121203010846",
     "tanggal": "2026-12-16",
     "supplier": "APOTEK PUTERA MAKSUM",
@@ -7854,10 +7953,10 @@
     "createdAt": {
       "_seconds": 1797472325,
       "_nanoseconds": 923000000
-    }
+    },
+    "id": "SQFFxZxUQhBDLPoegXjP"
   },
   {
-    "id": "SYTKz8N4NuMo3lcV6SR1",
     "noFaktur": "E260709172",
     "tanggal": "2026-07-10",
     "supplier": "PT  CARMELLA GUSTAVINDO",
@@ -7891,10 +7990,10 @@
     "updatedAt": {
       "_seconds": 1786006862,
       "_nanoseconds": 719000000
-    }
+    },
+    "id": "SYTKz8N4NuMo3lcV6SR1"
   },
   {
-    "id": "T2xEkR4d4KGdIyOC4M7Y",
     "noFaktur": "26092003122934",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -8143,10 +8242,10 @@
     "updatedAt": {
       "_seconds": 1798287957,
       "_nanoseconds": 223000000
-    }
+    },
+    "id": "T2xEkR4d4KGdIyOC4M7Y"
   },
   {
-    "id": "T3gBc6ZtxvrSl4ZHwDqx",
     "supplier": "PT YAKULT INDONESIA PERSADA",
     "noFaktur": "INVT0093052605429",
     "items": [
@@ -8173,10 +8272,10 @@
     "createdAt": {
       "_seconds": 1785205368,
       "_nanoseconds": 160000000
-    }
+    },
+    "id": "T3gBc6ZtxvrSl4ZHwDqx"
   },
   {
-    "id": "T6TMA0lu83bWLbmDgJEo",
     "noFaktur": "FKCRB/202607/04682",
     "tanggal": "2026-07-13",
     "supplier": "PT BINA SAN PRIMA",
@@ -8259,10 +8358,10 @@
     "updatedAt": {
       "_seconds": 1788177773,
       "_nanoseconds": 815000000
-    }
+    },
+    "id": "T6TMA0lu83bWLbmDgJEo"
   },
   {
-    "id": "TERqnhb7kiH2BKOOLySU",
     "noFaktur": "FAK-RD-22102026",
     "tanggal": "2026-10-22",
     "supplier": "Klinik eRDe",
@@ -8288,10 +8387,10 @@
     "createdAt": {
       "_seconds": 1792733481,
       "_nanoseconds": 17000000
-    }
+    },
+    "id": "TERqnhb7kiH2BKOOLySU"
   },
   {
-    "id": "TUZ9PVBWw52zM2cD49S7",
     "noFaktur": "A260800795/SL",
     "tanggal": "2026-08-06",
     "supplier": "CV. MEKAR DEWE - TEGAL",
@@ -8338,10 +8437,10 @@
     "createdAt": {
       "_seconds": 1785983968,
       "_nanoseconds": 72000000
-    }
+    },
+    "id": "TUZ9PVBWw52zM2cD49S7"
   },
   {
-    "id": "U1bErxXmefNCJSoe1zfA",
     "jatuhTempo": null,
     "supplier": "Klinik eRDe",
     "totalPPN": 7333,
@@ -8364,10 +8463,10 @@
     "createdAt": {
       "_seconds": 1789179086,
       "_nanoseconds": 675000000
-    }
+    },
+    "id": "U1bErxXmefNCJSoe1zfA"
   },
   {
-    "id": "UFYKjwBzM3IioCsOlzUB",
     "noFaktur": "40-0208-26-0008980",
     "tanggal": "2026-11-19",
     "supplier": "PT. PENTA VALENT TBK",
@@ -8407,10 +8506,10 @@
     "updatedAt": {
       "_seconds": 1798287988,
       "_nanoseconds": 267000000
-    }
+    },
+    "id": "UFYKjwBzM3IioCsOlzUB"
   },
   {
-    "id": "UYyHaz5xLVhJqEsEhJui",
     "noFaktur": "26072903105102",
     "tanggal": "2026-07-30",
     "supplier": "APOTEK PUTERA MAKSUM",
@@ -8745,10 +8844,10 @@
     "createdAt": {
       "_seconds": 1785398005,
       "_nanoseconds": 742000000
-    }
+    },
+    "id": "UYyHaz5xLVhJqEsEhJui"
   },
   {
-    "id": "Uheq2Dse3XU6MUbYJYD9",
     "noFaktur": "FAK-H-111220206",
     "tanggal": "2026-12-11",
     "supplier": "Apotek Hilda",
@@ -8774,10 +8873,10 @@
     "createdAt": {
       "_seconds": 1796948981,
       "_nanoseconds": 502000000
-    }
+    },
+    "id": "Uheq2Dse3XU6MUbYJYD9"
   },
   {
-    "id": "UkOCFK62P5wR9Io1T1FO",
     "noFaktur": "FAK-H.08072026",
     "tanggal": "2026-07-08",
     "supplier": "APT HILDA",
@@ -8797,10 +8896,35 @@
     "createdAt": {
       "_seconds": 1783576705,
       "_nanoseconds": 862000000
-    }
+    },
+    "id": "UkOCFK62P5wR9Io1T1FO"
   },
   {
-    "id": "VXrbYSIQUq9PvWx2sBMx",
+    "supplier": "Haybike",
+    "noFaktur": "Agustus2026-1",
+    "kategori": "Hutang Obat & Alkes",
+    "metodePembayaran": "kredit",
+    "statusPelunasan": "belum_lunas",
+    "tanggal": "2026-12-31",
+    "jatuhTempo": null,
+    "totalHarga": 25000000,
+    "jumlahDibayar": 0,
+    "nilaiBersih": 25000000,
+    "items": [],
+    "sumberHutang": "saldo_awal",
+    "akunHutang": "2-1400",
+    "akunDebitHutang": null,
+    "catatan": "belanja obat",
+    "tanggalEfektifSaldoAwal": "2027-01-01",
+    "inputOleh": "Deplover",
+    "inputRole": "keuangan",
+    "createdAt": {
+      "_seconds": 1798907586,
+      "_nanoseconds": 770000000
+    },
+    "id": "VTSPLR8e1uiPDNs6jp4U"
+  },
+  {
     "noFaktur": "INVT0093052608162",
     "tanggal": "2026-10-27",
     "supplier": "YAKULT",
@@ -8848,10 +8972,10 @@
     "createdAt": {
       "_seconds": 1793071097,
       "_nanoseconds": 247000000
-    }
+    },
+    "id": "VXrbYSIQUq9PvWx2sBMx"
   },
   {
-    "id": "Vd35QESI6nuxlJyhmmCz",
     "noFaktur": "E260700156",
     "tanggal": "2026-07-01",
     "supplier": "PT  CARMELIA GUSTAVINDO",
@@ -8876,10 +9000,10 @@
     "tanggalLunas": {
       "_seconds": 1784688202,
       "_nanoseconds": 574000000
-    }
+    },
+    "id": "Vd35QESI6nuxlJyhmmCz"
   },
   {
-    "id": "Xum1I75C8CJupV7jxvTn",
     "noFaktur": "26091203083332",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -9114,10 +9238,10 @@
     "createdAt": {
       "_seconds": 1790930230,
       "_nanoseconds": 102000000
-    }
+    },
+    "id": "Xum1I75C8CJupV7jxvTn"
   },
   {
-    "id": "YTohNQkgI8IWuIQPcfHC",
     "noFaktur": "14A0284",
     "tanggal": "2026-10-15",
     "supplier": "PT. MARGA NUSANTARA JAYA",
@@ -9168,10 +9292,10 @@
     "updatedAt": {
       "_seconds": 1796025990,
       "_nanoseconds": 422000000
-    }
+    },
+    "id": "YTohNQkgI8IWuIQPcfHC"
   },
   {
-    "id": "YzEV7m2q0QTKYtOohymm",
     "noFaktur": "S280666293",
     "tanggal": "2026-12-19",
     "supplier": "PT. TIGARAKSA SATRI, Tbk",
@@ -9208,10 +9332,10 @@
     "createdAt": {
       "_seconds": 1797679343,
       "_nanoseconds": 390000000
-    }
+    },
+    "id": "YzEV7m2q0QTKYtOohymm"
   },
   {
-    "id": "ZgKqxUVSfthr5ySxav0V",
     "noFaktur": "2612061028270",
     "tanggal": "2026-07-07",
     "supplier": "PT SAPTA SARI TAMA",
@@ -9245,10 +9369,10 @@
     "updatedAt": {
       "_seconds": 1784944227,
       "_nanoseconds": 905000000
-    }
+    },
+    "id": "ZgKqxUVSfthr5ySxav0V"
   },
   {
-    "id": "Zi55Fzg2E73qptxyeDVu",
     "noFaktur": "260912TC3YX17C",
     "tanggal": "2026-09-15",
     "supplier": "Shopee",
@@ -9271,10 +9395,35 @@
     "createdAt": {
       "_seconds": 1789462169,
       "_nanoseconds": 725000000
-    }
+    },
+    "id": "Zi55Fzg2E73qptxyeDVu"
   },
   {
-    "id": "a51YGoTQ14lZKz3eNHWn",
+    "supplier": "Haybike",
+    "noFaktur": "Agustus2026-2",
+    "kategori": "Operasional Klinik",
+    "metodePembayaran": "kredit",
+    "statusPelunasan": "belum_lunas",
+    "tanggal": "2026-12-31",
+    "jatuhTempo": null,
+    "totalHarga": 5000000,
+    "jumlahDibayar": 0,
+    "nilaiBersih": 5000000,
+    "items": [],
+    "sumberHutang": "saldo_awal",
+    "akunHutang": "2-1400",
+    "akunDebitHutang": null,
+    "catatan": "alkes dan peralatan",
+    "tanggalEfektifSaldoAwal": "2027-01-01",
+    "inputOleh": "Deplover",
+    "inputRole": "keuangan",
+    "createdAt": {
+      "_seconds": 1798907675,
+      "_nanoseconds": 999000000
+    },
+    "id": "ZwE4gQASVMOwsXSxDwBA"
+  },
+  {
     "noFaktur": "FAK-H-24112026",
     "tanggal": "2026-11-24",
     "supplier": "Apotek Hilda",
@@ -9300,10 +9449,10 @@
     "createdAt": {
       "_seconds": 1795511295,
       "_nanoseconds": 97000000
-    }
+    },
+    "id": "a51YGoTQ14lZKz3eNHWn"
   },
   {
-    "id": "a7xIPBPjlPlMo0QMSaVD",
     "tanggal": "2026-09-07",
     "items": [
       {
@@ -9340,10 +9489,10 @@
     "updatedAt": {
       "_seconds": 1793353501,
       "_nanoseconds": 127000000
-    }
+    },
+    "id": "a7xIPBPjlPlMo0QMSaVD"
   },
   {
-    "id": "aEPEcwH8ry7bQNE4RAfq",
     "noFaktur": "2609203122934",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -9548,10 +9697,10 @@
     "updatedAt": {
       "_seconds": 1798287959,
       "_nanoseconds": 72000000
-    }
+    },
+    "id": "aEPEcwH8ry7bQNE4RAfq"
   },
   {
-    "id": "aJvMShbwpfUNvRfKUREP",
     "noFaktur": "SF13121A260930014",
     "tanggal": "2026-10-01",
     "supplier": "Artaboga",
@@ -9599,10 +9748,10 @@
     "createdAt": {
       "_seconds": 1790838709,
       "_nanoseconds": 257000000
-    }
+    },
+    "id": "aJvMShbwpfUNvRfKUREP"
   },
   {
-    "id": "ae995FI1zQrII1pcsdK3",
     "noFaktur": "FAK-CL-10102026",
     "tanggal": "2026-10-10",
     "supplier": "CLEO",
@@ -9628,10 +9777,10 @@
     "createdAt": {
       "_seconds": 1791615817,
       "_nanoseconds": 515000000
-    }
+    },
+    "id": "ae995FI1zQrII1pcsdK3"
   },
   {
-    "id": "amoWbHaxleQb7ug8R9JB",
     "noFaktur": "40-0208-26-0008179",
     "tanggal": "2026-10-29",
     "supplier": "PT. PENTA VALENT TBK",
@@ -9671,10 +9820,10 @@
     "updatedAt": {
       "_seconds": 1796025978,
       "_nanoseconds": 985000000
-    }
+    },
+    "id": "amoWbHaxleQb7ug8R9JB"
   },
   {
-    "id": "avtbglRIxaF0uoZH24RQ",
     "noFaktur": "JY183075449",
     "tanggal": "2026-10-08",
     "supplier": "Shopee",
@@ -9700,10 +9849,10 @@
     "createdAt": {
       "_seconds": 1791421556,
       "_nanoseconds": 944000000
-    }
+    },
+    "id": "avtbglRIxaF0uoZH24RQ"
   },
   {
-    "id": "b6NOLbgdwHWQh2RfOyyb",
     "noFaktur": "02255-08961",
     "tanggal": "2026-07-09",
     "supplier": "PT MARGA NUSANTARA JAYA",
@@ -9737,10 +9886,10 @@
     "updatedAt": {
       "_seconds": 1786006800,
       "_nanoseconds": 973000000
-    }
+    },
+    "id": "b6NOLbgdwHWQh2RfOyyb"
   },
   {
-    "id": "bNQgD6j1mlzl6HfPHk8p",
     "noFaktur": "02254-08961",
     "tanggal": "2026-07-09",
     "supplier": "PT MARGA NUSANTARA JAYA",
@@ -9774,10 +9923,10 @@
     "updatedAt": {
       "_seconds": 1786006795,
       "_nanoseconds": 132000000
-    }
+    },
+    "id": "bNQgD6j1mlzl6HfPHk8p"
   },
   {
-    "id": "bXPQ7fNXRBHaAadwOcee",
     "noFaktur": "FT426011615",
     "tanggal": "2026-11-30",
     "supplier": "PT. TRIYANTO SUKSES MANDIRI",
@@ -9839,10 +9988,10 @@
     "updatedAt": {
       "_seconds": 1796955661,
       "_nanoseconds": 943000000
-    }
+    },
+    "id": "bXPQ7fNXRBHaAadwOcee"
   },
   {
-    "id": "ceHxSnbfkh7ASDtbkCgO",
     "noFaktur": "INVT0093052606862",
     "tanggal": "2026-09-15",
     "supplier": "YAKULT",
@@ -9865,10 +10014,10 @@
     "createdAt": {
       "_seconds": 1789456058,
       "_nanoseconds": 406000000
-    }
+    },
+    "id": "ceHxSnbfkh7ASDtbkCgO"
   },
   {
-    "id": "cetdjKIXQ1s4wr2eklDo",
     "noFaktur": "05122026",
     "tanggal": "2026-12-05",
     "supplier": "Shopee",
@@ -9894,10 +10043,10 @@
     "createdAt": {
       "_seconds": 1796462277,
       "_nanoseconds": 967000000
-    }
+    },
+    "id": "cetdjKIXQ1s4wr2eklDo"
   },
   {
-    "id": "cyC8suEaJ7TVa2PsQuDt",
     "noFaktur": "8222213868",
     "tanggal": "2026-12-24",
     "supplier": "PT. ANUGERAH PHARMINDO LESTARI",
@@ -9934,10 +10083,10 @@
     "createdAt": {
       "_seconds": 1798103795,
       "_nanoseconds": 336000000
-    }
+    },
+    "id": "cyC8suEaJ7TVa2PsQuDt"
   },
   {
-    "id": "eXseM1RI62O2E7jW2NXh",
     "noFaktur": "TJ260800021",
     "tanggal": "2026-08-12",
     "supplier": "APOTEK NUSANTARA",
@@ -10054,10 +10203,10 @@
     "updatedAt": {
       "_seconds": 1789556366,
       "_nanoseconds": 984000000
-    }
+    },
+    "id": "eXseM1RI62O2E7jW2NXh"
   },
   {
-    "id": "eepAzyASJBO6NlsLSCLm",
     "noFaktur": "126072969",
     "tanggal": "2026-08-05",
     "supplier": "PT ENSEVAL PUTERA MEGATRADING Tbk.",
@@ -10088,10 +10237,10 @@
     "createdAt": {
       "_seconds": 1785912048,
       "_nanoseconds": 468000000
-    }
+    },
+    "id": "eepAzyASJBO6NlsLSCLm"
   },
   {
-    "id": "eigLXIEEjfV9Fe3GdIPC",
     "noFaktur": "FAK-H-21102026",
     "tanggal": "2026-10-21",
     "supplier": "Apotek Hilda",
@@ -10117,10 +10266,10 @@
     "createdAt": {
       "_seconds": 1792575604,
       "_nanoseconds": 970000000
-    }
+    },
+    "id": "eigLXIEEjfV9Fe3GdIPC"
   },
   {
-    "id": "elPi1I1YqinsTAM67WFP",
     "noFaktur": "FAK-H-19092026",
     "tanggal": "2026-09-19",
     "supplier": "Apotek Hilda",
@@ -10143,10 +10292,10 @@
     "createdAt": {
       "_seconds": 1789815181,
       "_nanoseconds": 10000000
-    }
+    },
+    "id": "elPi1I1YqinsTAM67WFP"
   },
   {
-    "id": "eyOcJbLcS1lYwnFwn7EH",
     "noFaktur": "2612061028330",
     "tanggal": "2026-07-07",
     "supplier": "PT SAPTA SARI TAMA",
@@ -10180,10 +10329,10 @@
     "updatedAt": {
       "_seconds": 1784944264,
       "_nanoseconds": 35000000
-    }
+    },
+    "id": "eyOcJbLcS1lYwnFwn7EH"
   },
   {
-    "id": "fNwlpVZPcevp358s273G",
     "noFaktur": "2609203122934",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -10322,10 +10471,10 @@
     "updatedAt": {
       "_seconds": 1798287960,
       "_nanoseconds": 891000000
-    }
+    },
+    "id": "fNwlpVZPcevp358s273G"
   },
   {
-    "id": "fZL1V5tu2B6Rw6AoUELR",
     "noFaktur": "FAK-H-14112026",
     "tanggal": "2026-11-14",
     "supplier": "Apotek Hilda",
@@ -10351,10 +10500,10 @@
     "createdAt": {
       "_seconds": 1794649701,
       "_nanoseconds": 278000000
-    }
+    },
+    "id": "fZL1V5tu2B6Rw6AoUELR"
   },
   {
-    "id": "fcznxC51qJcpwJyDScYj",
     "noFaktur": "TJ261000062",
     "tanggal": "2026-10-23",
     "supplier": "APOTEK NUSANTARA",
@@ -10515,10 +10664,10 @@
     "updatedAt": {
       "_seconds": 1796026003,
       "_nanoseconds": 520000000
-    }
+    },
+    "id": "fcznxC51qJcpwJyDScYj"
   },
   {
-    "id": "foZY4noVSwYGoq3q4kt2",
     "noFaktur": "FKCRB/202607/04674",
     "tanggal": "2026-07-13",
     "supplier": "PT BINA SAN PRIMA",
@@ -10559,10 +10708,10 @@
     "updatedAt": {
       "_seconds": 1788177767,
       "_nanoseconds": 561000000
-    }
+    },
+    "id": "foZY4noVSwYGoq3q4kt2"
   },
   {
-    "id": "g8r1A5YhrbLVrRb5JLSm",
     "noFaktur": "26091203083332",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -10797,10 +10946,10 @@
     "createdAt": {
       "_seconds": 1790928562,
       "_nanoseconds": 191000000
-    }
+    },
+    "id": "g8r1A5YhrbLVrRb5JLSm"
   },
   {
-    "id": "gfGdHaMjLYQsY1N4MMOw",
     "noFaktur": "CRB2600958",
     "tanggal": "2026-08-15",
     "supplier": "PT. TIGA RAKSA SATRIA, Tbk",
@@ -10831,10 +10980,10 @@
     "createdAt": {
       "_seconds": 1786770590,
       "_nanoseconds": 720000000
-    }
+    },
+    "id": "gfGdHaMjLYQsY1N4MMOw"
   },
   {
-    "id": "gusea1sG0bawV9QEHPKg",
     "noFaktur": "26091203083332",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -11069,10 +11218,10 @@
     "createdAt": {
       "_seconds": 1790929802,
       "_nanoseconds": 537000000
-    }
+    },
+    "id": "gusea1sG0bawV9QEHPKg"
   },
   {
-    "id": "hOY0Fogxar8qqZ3DORXP",
     "noFaktur": "26091203083332",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -11285,10 +11434,10 @@
     "createdAt": {
       "_seconds": 1790927564,
       "_nanoseconds": 971000000
-    }
+    },
+    "id": "hOY0Fogxar8qqZ3DORXP"
   },
   {
-    "id": "hsemZcpiH91ptPg0s4oB",
     "noFaktur": "CRB/2609/00922",
     "tanggal": "2026-09-30",
     "supplier": "PT. Taruna Kusuma Purinusa",
@@ -11319,10 +11468,10 @@
     "createdAt": {
       "_seconds": 1790743628,
       "_nanoseconds": 388000000
-    }
+    },
+    "id": "hsemZcpiH91ptPg0s4oB"
   },
   {
-    "id": "iYQpXpireksiOWPNBWSI",
     "noFaktur": "26091903143019",
     "tanggal": "2026-09-21",
     "supplier": "APOTEK PUTERA MAKSUM",
@@ -11377,10 +11526,10 @@
     "createdAt": {
       "_seconds": 1789946600,
       "_nanoseconds": 16000000
-    }
+    },
+    "id": "iYQpXpireksiOWPNBWSI"
   },
   {
-    "id": "ijnN9tJM3uKz6DuccVX2",
     "noFaktur": "26101303122232",
     "tanggal": "2026-10-13",
     "supplier": "APOTEK PUTERA MAKSUM",
@@ -11593,10 +11742,10 @@
     "createdAt": {
       "_seconds": 1791886556,
       "_nanoseconds": 330000000
-    }
+    },
+    "id": "ijnN9tJM3uKz6DuccVX2"
   },
   {
-    "id": "j6Tlu6QXMGV2pjtmwgnf",
     "noFaktur": "E260700128",
     "tanggal": "2026-07-01",
     "supplier": "PT  CARMELIA GUSTAVINDO",
@@ -11621,10 +11770,10 @@
     "tanggalLunas": {
       "_seconds": 1784688250,
       "_nanoseconds": 261000000
-    }
+    },
+    "id": "j6Tlu6QXMGV2pjtmwgnf"
   },
   {
-    "id": "ja2TvhNYAL0nxLa1Kv0b",
     "noFaktur": "FAK-H-29092026",
     "tanggal": "2026-09-29",
     "supplier": "Apotek Hilda",
@@ -11647,10 +11796,10 @@
     "createdAt": {
       "_seconds": 1790671171,
       "_nanoseconds": 206000000
-    }
+    },
+    "id": "ja2TvhNYAL0nxLa1Kv0b"
   },
   {
-    "id": "kJLKaOhkN4fzGqTf7oMk",
     "noFaktur": "FAK-H-1612202",
     "tanggal": "2026-12-16",
     "supplier": "Apotek Hilda",
@@ -11676,10 +11825,10 @@
     "createdAt": {
       "_seconds": 1797380337,
       "_nanoseconds": 526000000
-    }
+    },
+    "id": "kJLKaOhkN4fzGqTf7oMk"
   },
   {
-    "id": "lBne2sMVKHu3v04xEbzi",
     "noFaktur": "INVT0093052607966",
     "tanggal": "2026-10-20",
     "supplier": "YAKULT",
@@ -11716,10 +11865,10 @@
     "createdAt": {
       "_seconds": 1792465104,
       "_nanoseconds": 322000000
-    }
+    },
+    "id": "lBne2sMVKHu3v04xEbzi"
   },
   {
-    "id": "lIWUGTgJKZYie6Dj2osR",
     "noFaktur": "SF13121A261028011",
     "tanggal": "2026-10-29",
     "supplier": "PT. ARTABOGA",
@@ -11767,10 +11916,10 @@
     "createdAt": {
       "_seconds": 1793269356,
       "_nanoseconds": 914000000
-    }
+    },
+    "id": "lIWUGTgJKZYie6Dj2osR"
   },
   {
-    "id": "lfRjCGJC1NfJhTMFgxj9",
     "noFaktur": "FAK-H-05102026",
     "tanggal": "2026-10-05",
     "supplier": "Apotek Hilda",
@@ -11796,10 +11945,10 @@
     "createdAt": {
       "_seconds": 1791158904,
       "_nanoseconds": 210000000
-    }
+    },
+    "id": "lfRjCGJC1NfJhTMFgxj9"
   },
   {
-    "id": "mMUoZ6bpZZNgUcbvpEJp",
     "noFaktur": "FAK-H-05102026",
     "tanggal": "2026-10-06",
     "supplier": "Apotek Hilda",
@@ -11825,10 +11974,10 @@
     "createdAt": {
       "_seconds": 1791278303,
       "_nanoseconds": 23000000
-    }
+    },
+    "id": "mMUoZ6bpZZNgUcbvpEJp"
   },
   {
-    "id": "mXEGFNAcmYlppvKUujmI",
     "noFaktur": "FAK-CL.18082026",
     "tanggal": "2026-08-18",
     "supplier": "CLEO",
@@ -11851,10 +12000,10 @@
     "createdAt": {
       "_seconds": 1787028947,
       "_nanoseconds": 686000000
-    }
+    },
+    "id": "mXEGFNAcmYlppvKUujmI"
   },
   {
-    "id": "mpsOzW08f9bh03A0rEoL",
     "noFaktur": "FAK-ABF-22092026",
     "tanggal": "2026-09-22",
     "supplier": "APOTEK BARKAH FARMA",
@@ -11893,10 +12042,10 @@
     "createdAt": {
       "_seconds": 1790068789,
       "_nanoseconds": 424000000
-    }
+    },
+    "id": "mpsOzW08f9bh03A0rEoL"
   },
   {
-    "id": "msjXo6HXeWXXg4WEnxKF",
     "noFaktur": "E260700160",
     "tanggal": "2026-07-01",
     "supplier": "PT  CARMELIA GUSTAVINDO",
@@ -11921,10 +12070,10 @@
     "tanggalLunas": {
       "_seconds": 1784688195,
       "_nanoseconds": 606000000
-    }
+    },
+    "id": "msjXo6HXeWXXg4WEnxKF"
   },
   {
-    "id": "neMSxLW8J4cO0rgzqxc4",
     "noFaktur": "02253-08961",
     "tanggal": "2026-07-09",
     "supplier": "PT MARGA NUSANTARA JAYA",
@@ -11958,10 +12107,10 @@
     "updatedAt": {
       "_seconds": 1786006790,
       "_nanoseconds": 338000000
-    }
+    },
+    "id": "neMSxLW8J4cO0rgzqxc4"
   },
   {
-    "id": "nuJZvvmXBksjfxw4JmYG",
     "noFaktur": "SF13121A261205003",
     "tanggal": "2026-12-07",
     "supplier": "PT. ARTA BOGA",
@@ -12020,10 +12169,10 @@
     "createdAt": {
       "_seconds": 1796623014,
       "_nanoseconds": 887000000
-    }
+    },
+    "id": "nuJZvvmXBksjfxw4JmYG"
   },
   {
-    "id": "nuXlPeMHAOwfMSozQZ8J",
     "noFaktur": "S280640011",
     "tanggal": "2026-07-06",
     "supplier": "PT TIGARAKSA SATRIA Tbk",
@@ -12043,10 +12192,10 @@
     "createdAt": {
       "_seconds": 1783312539,
       "_nanoseconds": 99000000
-    }
+    },
+    "id": "nuXlPeMHAOwfMSozQZ8J"
   },
   {
-    "id": "nx85DEUFXc81KZa9OJq8",
     "noFaktur": "TJ261100041",
     "tanggal": "2026-11-20",
     "supplier": "APOTEK NUSANTARA",
@@ -12141,10 +12290,10 @@
     "updatedAt": {
       "_seconds": 1798287997,
       "_nanoseconds": 262000000
-    }
+    },
+    "id": "nx85DEUFXc81KZa9OJq8"
   },
   {
-    "id": "oXlXdfCbhcDavk4ZJsqb",
     "noFaktur": "FAK-RD-28092026",
     "tanggal": "2026-09-28",
     "supplier": "Klinik eRDe",
@@ -12207,10 +12356,10 @@
     "createdAt": {
       "_seconds": 1790590011,
       "_nanoseconds": 361000000
-    }
+    },
+    "id": "oXlXdfCbhcDavk4ZJsqb"
   },
   {
-    "id": "ojEDyPYqAykT0vcX3kdX",
     "noFaktur": "2612061048153",
     "tanggal": "2026-11-05",
     "supplier": "PT. SAPTA SARI TAMA",
@@ -12272,10 +12421,10 @@
     "updatedAt": {
       "_seconds": 1796025984,
       "_nanoseconds": 813000000
-    }
+    },
+    "id": "ojEDyPYqAykT0vcX3kdX"
   },
   {
-    "id": "osnOcyRl0SoD87hoiSWt",
     "noFaktur": "FAK-H-11122026",
     "tanggal": "2026-12-11",
     "supplier": "Apotek Hilda",
@@ -12301,10 +12450,10 @@
     "createdAt": {
       "_seconds": 1796984142,
       "_nanoseconds": 332000000
-    }
+    },
+    "id": "osnOcyRl0SoD87hoiSWt"
   },
   {
-    "id": "pH29kFZ52vESbF2OJrOh",
     "noFaktur": "40-0208-26-000-5994",
     "tanggal": "2026-08-06",
     "supplier": "PT PENTA VALENT",
@@ -12341,10 +12490,10 @@
     "updatedAt": {
       "_seconds": 1789556362,
       "_nanoseconds": 390000000
-    }
+    },
+    "id": "pH29kFZ52vESbF2OJrOh"
   },
   {
-    "id": "ptaN6pECAXybN7ofx3cT",
     "noFaktur": "5902604269",
     "tanggal": "2026-10-03",
     "supplier": "PT. SANTTAS",
@@ -12491,10 +12640,10 @@
     "createdAt": {
       "_seconds": 1791009197,
       "_nanoseconds": 183000000
-    }
+    },
+    "id": "ptaN6pECAXybN7ofx3cT"
   },
   {
-    "id": "qwmi5yGAkjVqqIoq2BiE",
     "noFaktur": "FT326002475",
     "tanggal": "2026-12-03",
     "supplier": "UD. DUTA AIR MENTARI",
@@ -12556,10 +12705,10 @@
     "updatedAt": {
       "_seconds": 1798287991,
       "_nanoseconds": 692000000
-    }
+    },
+    "id": "qwmi5yGAkjVqqIoq2BiE"
   },
   {
-    "id": "rSSooaXYd3CviLhqw8Yk",
     "noFaktur": "26091603004348",
     "tanggal": "2026-10-03",
     "supplier": "Apotek Putera Maksum",
@@ -12753,10 +12902,10 @@
     "updatedAt": {
       "_seconds": 1798287962,
       "_nanoseconds": 823000000
-    }
+    },
+    "id": "rSSooaXYd3CviLhqw8Yk"
   },
   {
-    "id": "rU57I7E5vyvG9htFCo7d",
     "noFaktur": "A260701513",
     "tanggal": "2026-07-10",
     "supplier": "PT  CARMELLA GUSTAVINDO",
@@ -12790,10 +12939,10 @@
     "updatedAt": {
       "_seconds": 1786006865,
       "_nanoseconds": 455000000
-    }
+    },
+    "id": "rU57I7E5vyvG9htFCo7d"
   },
   {
-    "id": "rh5WcSwCnn3UR75WeRx1",
     "noFaktur": "FT426002439",
     "tanggal": "2026-10-09",
     "supplier": "UD. DUTA AIR MENTARI (Tissue Montiss)",
@@ -12855,10 +13004,10 @@
     "updatedAt": {
       "_seconds": 1794228450,
       "_nanoseconds": 431000000
-    }
+    },
+    "id": "rh5WcSwCnn3UR75WeRx1"
   },
   {
-    "id": "rpgDleGr6lnobi4JBb02",
     "noFaktur": "26092003122934",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -13107,10 +13256,10 @@
     "updatedAt": {
       "_seconds": 1798287964,
       "_nanoseconds": 722000000
-    }
+    },
+    "id": "rpgDleGr6lnobi4JBb02"
   },
   {
-    "id": "ryzV2gtCyYRXZOfJ9fNM",
     "noFaktur": "FAK-BF.20072026",
     "tanggal": "2026-08-20",
     "supplier": "APOTEK BARKAH FARMA",
@@ -13133,10 +13282,10 @@
     "createdAt": {
       "_seconds": 1787212170,
       "_nanoseconds": 962000000
-    }
+    },
+    "id": "ryzV2gtCyYRXZOfJ9fNM"
   },
   {
-    "id": "s4pAB6CYtFHUOHRTfxQm",
     "noFaktur": "E260700025",
     "tanggal": "2026-07-01",
     "supplier": "PT  CARMELIA GUSTAVINDO",
@@ -13161,10 +13310,10 @@
     "tanggalLunas": {
       "_seconds": 1784688187,
       "_nanoseconds": 446000000
-    }
+    },
+    "id": "s4pAB6CYtFHUOHRTfxQm"
   },
   {
-    "id": "s9Bl9ecffKt0RBzBh82o",
     "noFaktur": "E260709181",
     "tanggal": "2026-07-10",
     "supplier": "PT  CARMELLA GUSTAVINDO",
@@ -13198,10 +13347,10 @@
     "updatedAt": {
       "_seconds": 1786006867,
       "_nanoseconds": 959000000
-    }
+    },
+    "id": "s9Bl9ecffKt0RBzBh82o"
   },
   {
-    "id": "sENsVHPP73eZIpst2b8w",
     "noFaktur": "8222199936",
     "tanggal": "2026-12-24",
     "supplier": "PT. ANUGERAH PHARMINDO LESTARI",
@@ -13249,10 +13398,10 @@
     "createdAt": {
       "_seconds": 1798103652,
       "_nanoseconds": 760000000
-    }
+    },
+    "id": "sENsVHPP73eZIpst2b8w"
   },
   {
-    "id": "se1WCEaIFcriByseDoSZ",
     "noFaktur": "E260700138",
     "tanggal": "2026-07-01",
     "supplier": "PT  CARMELIA GUSTAVINDO",
@@ -13277,10 +13426,10 @@
     "tanggalLunas": {
       "_seconds": 1784688180,
       "_nanoseconds": 643000000
-    }
+    },
+    "id": "se1WCEaIFcriByseDoSZ"
   },
   {
-    "id": "sit7h5o312cid8UuJatJ",
     "nilaiBersih": 44208,
     "metodePembayaran": "kredit",
     "items": [
@@ -13317,10 +13466,10 @@
     "updatedAt": {
       "_seconds": 1793353503,
       "_nanoseconds": 287000000
-    }
+    },
+    "id": "sit7h5o312cid8UuJatJ"
   },
   {
-    "id": "snE8LvcE43xq4IkHKpXt",
     "tanggal": "2026-09-11",
     "supplier": "PT. BINA SAN PRIMA",
     "totalHarga": 665340,
@@ -13351,10 +13500,10 @@
     "createdAt": {
       "_seconds": 1789090719,
       "_nanoseconds": 362000000
-    }
+    },
+    "id": "snE8LvcE43xq4IkHKpXt"
   },
   {
-    "id": "ssvLdfZbpYWuEqQtGplG",
     "noFaktur": "2612061029331",
     "tanggal": "2026-07-14",
     "supplier": "PT SAPTA SARI TAMA",
@@ -13402,10 +13551,10 @@
     "updatedAt": {
       "_seconds": 1786671370,
       "_nanoseconds": 815000000
-    }
+    },
+    "id": "ssvLdfZbpYWuEqQtGplG"
   },
   {
-    "id": "tdSnNibUzC5djNGJRye5",
     "noFaktur": "SF13121A261121003",
     "tanggal": "2026-11-23",
     "supplier": "PT. ARTABOGA",
@@ -13464,10 +13613,10 @@
     "createdAt": {
       "_seconds": 1795411369,
       "_nanoseconds": 216000000
-    }
+    },
+    "id": "tdSnNibUzC5djNGJRye5"
   },
   {
-    "id": "thdAk4rknDO1Ykbn5URt",
     "noFaktur": "FKCRB/202608/01594",
     "tanggal": "2026-08-06",
     "supplier": "PT BINA SAN PRIMA",
@@ -13500,10 +13649,10 @@
     "tanggalLunas": {
       "_seconds": 1788486893,
       "_nanoseconds": 925000000
-    }
+    },
+    "id": "thdAk4rknDO1Ykbn5URt"
   },
   {
-    "id": "tlDgFB6ZmICiKJsxaHYZ",
     "noFaktur": "26091603004348",
     "tanggal": "2026-10-03",
     "supplier": "Apotek Putera Maksum",
@@ -13741,10 +13890,10 @@
     "updatedAt": {
       "_seconds": 1798287980,
       "_nanoseconds": 615000000
-    }
+    },
+    "id": "tlDgFB6ZmICiKJsxaHYZ"
   },
   {
-    "id": "trNKm3G0gQJx2DXxwmKR",
     "noFaktur": "SF13121A261010010",
     "tanggal": "2026-10-12",
     "supplier": "ARTABOGA",
@@ -13792,10 +13941,10 @@
     "createdAt": {
       "_seconds": 1791884307,
       "_nanoseconds": 895000000
-    }
+    },
+    "id": "trNKm3G0gQJx2DXxwmKR"
   },
   {
-    "id": "uZwwdAmJyHTpJdxQfTvQ",
     "noFaktur": "FAK-H-14112026",
     "tanggal": "2026-11-14",
     "supplier": "Apotek Hilda",
@@ -13821,10 +13970,10 @@
     "createdAt": {
       "_seconds": 1794649297,
       "_nanoseconds": 650000000
-    }
+    },
+    "id": "uZwwdAmJyHTpJdxQfTvQ"
   },
   {
-    "id": "ujPfrIHdPRLbeuClv6WQ",
     "noFaktur": "26091203083332",
     "tanggal": "2026-10-02",
     "supplier": "Apotek Putera Maksum",
@@ -14037,10 +14186,10 @@
     "createdAt": {
       "_seconds": 1790931004,
       "_nanoseconds": 938000000
-    }
+    },
+    "id": "ujPfrIHdPRLbeuClv6WQ"
   },
   {
-    "id": "vNWOQlAQ5t6s0syPyoOD",
     "totalHarga": 33400,
     "totalPPN": 3309,
     "jatuhTempo": null,
@@ -14071,10 +14220,10 @@
     "createdAt": {
       "_seconds": 1788239155,
       "_nanoseconds": 454000000
-    }
+    },
+    "id": "vNWOQlAQ5t6s0syPyoOD"
   },
   {
-    "id": "vzgXJH5DHuBKLbIVwRkE",
     "noFaktur": "FT326001777",
     "totalPPN": 20720,
     "totalHarga": 209079,
@@ -14135,10 +14284,10 @@
     "updatedAt": {
       "_seconds": 1793342493,
       "_nanoseconds": 772000000
-    }
+    },
+    "id": "vzgXJH5DHuBKLbIVwRkE"
   },
   {
-    "id": "wA5ScNzQgDWgP9uTr51O",
     "noFaktur": "26121303165344",
     "tanggal": "2026-12-16",
     "supplier": "APOTEK PUTERA MAKSUM",
@@ -14362,10 +14511,10 @@
     "createdAt": {
       "_seconds": 1797423407,
       "_nanoseconds": 123000000
-    }
+    },
+    "id": "wA5ScNzQgDWgP9uTr51O"
   },
   {
-    "id": "wDUXcq6uwVNDYIHtWK0r",
     "noFaktur": "INVFM190104146",
     "tanggal": "2026-10-19",
     "supplier": "PT. PINTU TIGA UTAMA (FF)",
@@ -14413,10 +14562,10 @@
     "createdAt": {
       "_seconds": 1792386299,
       "_nanoseconds": 961000000
-    }
+    },
+    "id": "wDUXcq6uwVNDYIHtWK0r"
   },
   {
-    "id": "wOamhhLKc3m0mqWA6PAs",
     "noFaktur": "TJ260700004",
     "tanggal": "2026-07-01",
     "supplier": "APOTEK NUSANTARA",
@@ -14450,10 +14599,10 @@
     "updatedAt": {
       "_seconds": 1786469214,
       "_nanoseconds": 568000000
-    }
+    },
+    "id": "wOamhhLKc3m0mqWA6PAs"
   },
   {
-    "id": "wYMGsdLkcWfLZTtE2mVL",
     "noFaktur": "FAK-OTTO-02102029",
     "tanggal": "2026-10-02",
     "supplier": "OTTO",
@@ -14567,10 +14716,10 @@
     "createdAt": {
       "_seconds": 1790925953,
       "_nanoseconds": 665000000
-    }
+    },
+    "id": "wYMGsdLkcWfLZTtE2mVL"
   },
   {
-    "id": "wu3L5bH0ncvKBqQQZ6js",
     "noFaktur": "PM01690935",
     "tanggal": "2026-11-23",
     "supplier": "PARAMA",
@@ -14607,10 +14756,10 @@
     "createdAt": {
       "_seconds": 1795410975,
       "_nanoseconds": 275000000
-    }
+    },
+    "id": "wu3L5bH0ncvKBqQQZ6js"
   },
   {
-    "id": "xu0J6HBujdSnY1qh6Bu7",
     "noFaktur": "FAK-H-22102026",
     "tanggal": "2026-10-22",
     "supplier": "Apotek Hilda",
@@ -14636,10 +14785,10 @@
     "createdAt": {
       "_seconds": 1792624544,
       "_nanoseconds": 352000000
-    }
+    },
+    "id": "xu0J6HBujdSnY1qh6Bu7"
   },
   {
-    "id": "yF1VOIb7WqEadSbQ2Sc1",
     "totalHarga": 3942930,
     "nilaiBersih": 3552189,
     "supplier": "OTTO",
@@ -14750,10 +14899,10 @@
     "createdAt": {
       "_seconds": 1788172236,
       "_nanoseconds": 907000000
-    }
+    },
+    "id": "yF1VOIb7WqEadSbQ2Sc1"
   },
   {
-    "id": "yQzry5qlsEtSFBQGJTVf",
     "noFaktur": "SF13121A261219003",
     "tanggal": "2026-12-21",
     "supplier": "PT. ARTABOGA",
@@ -14823,10 +14972,10 @@
     "createdAt": {
       "_seconds": 1797821151,
       "_nanoseconds": 47000000
-    }
+    },
+    "id": "yQzry5qlsEtSFBQGJTVf"
   },
   {
-    "id": "ysaO3CWsn3K4QIlPZi6Q",
     "noFaktur": "40-0208-26-0009826",
     "tanggal": "2026-12-17",
     "supplier": "PT. PENTA VALENT TBK",
@@ -14866,10 +15015,10 @@
     "updatedAt": {
       "_seconds": 1798676479,
       "_nanoseconds": 71000000
-    }
+    },
+    "id": "ysaO3CWsn3K4QIlPZi6Q"
   },
   {
-    "id": "z8pwDtgkMgW16zZKLD8M",
     "noFaktur": "13111210943033",
     "tanggal": "2026-08-18",
     "supplier": "PT ARTABOGA",
@@ -14900,6 +15049,7 @@
     "createdAt": {
       "_seconds": 1787029100,
       "_nanoseconds": 719000000
-    }
+    },
+    "id": "z8pwDtgkMgW16zZKLD8M"
   }
 ]

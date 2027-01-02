@@ -1,6 +1,5 @@
 [
   {
-    "id": "0oOrw89eNGK3xcpmXTq2",
     "bulan": "2026-08",
     "tanggal": "2026-08-19",
     "tanggalBayar": "2026-08-19",
@@ -31,10 +30,10 @@
     "createdAt": {
       "_seconds": 1787133617,
       "_nanoseconds": 3000000
-    }
+    },
+    "id": "0oOrw89eNGK3xcpmXTq2"
   },
   {
-    "id": "4a26M2AOik4JsauWDkyE",
     "bulan": "2026-11",
     "tanggal": "2026-11-30",
     "tanggalBayar": "2026-11-30",
@@ -69,10 +68,10 @@
     "createdAt": {
       "_seconds": 1796056361,
       "_nanoseconds": 738000000
-    }
+    },
+    "id": "4a26M2AOik4JsauWDkyE"
   },
   {
-    "id": "4jpPnw34XPHXq0trBMFP",
     "bulan": "2026-10",
     "tanggal": "2026-10-29",
     "tanggalBayar": "2026-10-29",
@@ -107,10 +106,10 @@
     "createdAt": {
       "_seconds": 1793238871,
       "_nanoseconds": 892000000
-    }
+    },
+    "id": "4jpPnw34XPHXq0trBMFP"
   },
   {
-    "id": "8G2kXDgRaxYZNLrdKx2R",
     "bulan": "2026-12",
     "tanggal": "2026-12-31",
     "tanggalBayar": "2027-01-01",
@@ -145,10 +144,10 @@
     "createdAt": {
       "_seconds": 1798731178,
       "_nanoseconds": 906000000
-    }
+    },
+    "id": "8G2kXDgRaxYZNLrdKx2R"
   },
   {
-    "id": "9BFqxK8Zs93TTFnEvzGn",
     "bulan": "2026-11",
     "tanggal": "2026-11-30",
     "tanggalBayar": "2026-11-30",
@@ -183,10 +182,10 @@
     "createdAt": {
       "_seconds": 1796056361,
       "_nanoseconds": 738000000
-    }
+    },
+    "id": "9BFqxK8Zs93TTFnEvzGn"
   },
   {
-    "id": "9MAzQkqXrVFdUn7WlVbw",
     "bulan": "2026-07",
     "tanggal": "2026-07-31",
     "tanggalBayar": "2026-08-01",
@@ -217,10 +216,10 @@
     "createdAt": {
       "_seconds": 1785526250,
       "_nanoseconds": 914000000
-    }
+    },
+    "id": "9MAzQkqXrVFdUn7WlVbw"
   },
   {
-    "id": "B8Ce005BNdM3ssX0Aas1",
     "bulan": "2026-12",
     "tanggal": "2026-12-31",
     "tanggalBayar": "2027-01-01",
@@ -255,10 +254,10 @@
     "createdAt": {
       "_seconds": 1798731178,
       "_nanoseconds": 906000000
-    }
+    },
+    "id": "B8Ce005BNdM3ssX0Aas1"
   },
   {
-    "id": "DdJ3VFBnqWMLyUsKBtso",
     "bulan": "2026-07",
     "tanggal": "2026-07-31",
     "tanggalBayar": "2026-08-01",
@@ -289,10 +288,10 @@
     "createdAt": {
       "_seconds": 1785526343,
       "_nanoseconds": 87000000
-    }
+    },
+    "id": "DdJ3VFBnqWMLyUsKBtso"
   },
   {
-    "id": "Dn9c3IBYfC9TVpPewEAF",
     "bulan": "2026-12",
     "tanggal": "2026-12-31",
     "tanggalBayar": "2027-01-01",
@@ -327,10 +326,10 @@
     "createdAt": {
       "_seconds": 1798731178,
       "_nanoseconds": 906000000
-    }
+    },
+    "id": "Dn9c3IBYfC9TVpPewEAF"
   },
   {
-    "id": "EW91k83THnCaFTeqSuI6",
     "bulan": "2026-11",
     "tanggal": "2026-11-30",
     "tanggalBayar": "2026-11-30",
@@ -365,10 +364,10 @@
     "createdAt": {
       "_seconds": 1796056361,
       "_nanoseconds": 738000000
-    }
+    },
+    "id": "EW91k83THnCaFTeqSuI6"
   },
   {
-    "id": "IAXA701UeeYStpWJlEFi",
     "bulan": "2026-08",
     "tanggal": "2026-08-14",
     "tanggalBayar": "2026-08-14",
@@ -399,10 +398,10 @@
     "createdAt": {
       "_seconds": 1786774973,
       "_nanoseconds": 477000000
-    }
+    },
+    "id": "IAXA701UeeYStpWJlEFi"
   },
   {
-    "id": "IMONbmu6x0n8zb9Xrqpd",
     "bulan": "2026-10",
     "tanggal": "2026-10-31",
     "tanggalBayar": "2026-11-04",
@@ -437,10 +436,10 @@
     "createdAt": {
       "_seconds": 1793796690,
       "_nanoseconds": 180000000
-    }
+    },
+    "id": "IMONbmu6x0n8zb9Xrqpd"
   },
   {
-    "id": "IaxkjvE73vjgPJbb5IPq",
     "bulan": "2026-10",
     "tanggal": "2026-10-31",
     "tanggalBayar": "2026-10-31",
@@ -475,10 +474,10 @@
     "createdAt": {
       "_seconds": 1793449829,
       "_nanoseconds": 655000000
-    }
+    },
+    "id": "IaxkjvE73vjgPJbb5IPq"
   },
   {
-    "id": "KGKJNfGteCpw6pk2iXFq",
     "bulan": "2026-12",
     "tanggal": "2026-12-31",
     "tanggalBayar": "2027-01-01",
@@ -513,10 +512,10 @@
     "createdAt": {
       "_seconds": 1798731178,
       "_nanoseconds": 906000000
-    }
+    },
+    "id": "KGKJNfGteCpw6pk2iXFq"
   },
   {
-    "id": "MqPJ1PNqgfTCi45SNFC8",
     "bulan": "2026-11",
     "tanggal": "2026-11-30",
     "tanggalBayar": "2026-11-30",
@@ -551,10 +550,10 @@
     "createdAt": {
       "_seconds": 1796056361,
       "_nanoseconds": 738000000
-    }
+    },
+    "id": "MqPJ1PNqgfTCi45SNFC8"
   },
   {
-    "id": "MsyMcb1Rx8O10zllSgf6",
     "bulan": "2026-11",
     "tanggal": "2026-11-30",
     "tanggalBayar": "2026-11-30",
@@ -589,10 +588,10 @@
     "createdAt": {
       "_seconds": 1796056361,
       "_nanoseconds": 738000000
-    }
+    },
+    "id": "MsyMcb1Rx8O10zllSgf6"
   },
   {
-    "id": "R0b5UUdOOJlCFkOpbPkr",
     "bulan": "2026-09",
     "tanggal": "2026-09-30",
     "tanggalBayar": "2026-10-01",
@@ -627,10 +626,10 @@
     "createdAt": {
       "_seconds": 1790819302,
       "_nanoseconds": 463000000
-    }
+    },
+    "id": "R0b5UUdOOJlCFkOpbPkr"
   },
   {
-    "id": "RIVgWb6LvNVP9aMbzYLA",
     "periodeMulai": "2026-08-01",
     "namaKaryawan": "dr Ani Masrifah",
     "bagTransport": 0,
@@ -661,10 +660,10 @@
     "createdAt": {
       "_seconds": 1788697787,
       "_nanoseconds": 275000000
-    }
+    },
+    "id": "RIVgWb6LvNVP9aMbzYLA"
   },
   {
-    "id": "UK2KIUndMPddJ94epdng",
     "bulan": "2026-08",
     "periodeMulai": "2026-08-01",
     "periodeSampai": "2026-08-01",
@@ -692,10 +691,10 @@
     "createdAt": {
       "_seconds": 1785587391,
       "_nanoseconds": 361000000
-    }
+    },
+    "id": "UK2KIUndMPddJ94epdng"
   },
   {
-    "id": "WIDLHBxQGn769wQdGqWa",
     "bulan": "2026-11",
     "tanggal": "2026-11-30",
     "tanggalBayar": "2026-11-30",
@@ -730,10 +729,10 @@
     "createdAt": {
       "_seconds": 1796056361,
       "_nanoseconds": 738000000
-    }
+    },
+    "id": "WIDLHBxQGn769wQdGqWa"
   },
   {
-    "id": "WghaxD4UdGLLGUPyaKfV",
     "bulan": "2026-09",
     "tanggal": "2026-09-30",
     "tanggalBayar": "2026-10-01",
@@ -768,10 +767,10 @@
     "createdAt": {
       "_seconds": 1790819474,
       "_nanoseconds": 657000000
-    }
+    },
+    "id": "WghaxD4UdGLLGUPyaKfV"
   },
   {
-    "id": "alP7Le2vvoOFt0UNQX26",
     "bulan": "2026-12",
     "tanggal": "2026-12-31",
     "tanggalBayar": "2027-01-01",
@@ -806,10 +805,10 @@
     "createdAt": {
       "_seconds": 1798731178,
       "_nanoseconds": 906000000
-    }
+    },
+    "id": "alP7Le2vvoOFt0UNQX26"
   },
   {
-    "id": "axsDjXFsY6Ioq0lGpfYc",
     "bulan": "2026-07",
     "tanggal": "2026-07-31",
     "tanggalBayar": "2026-08-01",
@@ -840,10 +839,10 @@
     "createdAt": {
       "_seconds": 1785526303,
       "_nanoseconds": 447000000
-    }
+    },
+    "id": "axsDjXFsY6Ioq0lGpfYc"
   },
   {
-    "id": "cdPNG5IGK2ZhW0uGKKBD",
     "bulan": "2026-09",
     "tanggal": "2026-09-28",
     "tanggalBayar": "2026-09-28",
@@ -874,10 +873,10 @@
     "createdAt": {
       "_seconds": 1790594494,
       "_nanoseconds": 379000000
-    }
+    },
+    "id": "cdPNG5IGK2ZhW0uGKKBD"
   },
   {
-    "id": "dTuItop28z9iprv32Xcg",
     "bulan": "2026-10",
     "tanggal": "2026-10-31",
     "tanggalBayar": "2026-11-03",
@@ -912,10 +911,10 @@
     "createdAt": {
       "_seconds": 1793796708,
       "_nanoseconds": 157000000
-    }
+    },
+    "id": "dTuItop28z9iprv32Xcg"
   },
   {
-    "id": "fHnOjSjddLL7PFUdljr9",
     "bulan": "2026-09",
     "tanggal": "2026-09-30",
     "tanggalBayar": "2026-10-01",
@@ -950,10 +949,10 @@
     "createdAt": {
       "_seconds": 1790819068,
       "_nanoseconds": 355000000
-    }
+    },
+    "id": "fHnOjSjddLL7PFUdljr9"
   },
   {
-    "id": "hdoRDmc6Q0JZVU8tH7YK",
     "bagRacik": 14500,
     "departemen": "Apotek",
     "karyawanId": "CIASIv4wtoKh5RBQYkYU",
@@ -984,10 +983,10 @@
     "createdAt": {
       "_seconds": 1788697596,
       "_nanoseconds": 692000000
-    }
+    },
+    "id": "hdoRDmc6Q0JZVU8tH7YK"
   },
   {
-    "id": "hqClqoAgq4A8mJsXK4ta",
     "bulan": "2026-12",
     "tanggal": "2026-12-31",
     "tanggalBayar": "2026-12-31",
@@ -1022,10 +1021,10 @@
     "createdAt": {
       "_seconds": 1798694162,
       "_nanoseconds": 256000000
-    }
+    },
+    "id": "hqClqoAgq4A8mJsXK4ta"
   },
   {
-    "id": "jFopqofduDb71SFNVpOp",
     "diprosesOleh": "Deplover",
     "bagUM": 36854.5,
     "hariKerja": 0,
@@ -1056,10 +1055,10 @@
     "createdAt": {
       "_seconds": 1788697712,
       "_nanoseconds": 676000000
-    }
+    },
+    "id": "jFopqofduDb71SFNVpOp"
   },
   {
-    "id": "ktVp2hM60iMR1geWMw1t",
     "diprosesOleh": "Deplover",
     "tunjanganLain": 0,
     "bagUM": 0,
@@ -1090,10 +1089,10 @@
     "createdAt": {
       "_seconds": 1788697620,
       "_nanoseconds": 970000000
-    }
+    },
+    "id": "ktVp2hM60iMR1geWMw1t"
   },
   {
-    "id": "lzp0Sib7FPFZCG7zoJ56",
     "bulan": "2026-09",
     "tanggal": "2026-09-30",
     "tanggalBayar": "2026-10-01",
@@ -1128,10 +1127,10 @@
     "createdAt": {
       "_seconds": 1790819416,
       "_nanoseconds": 877000000
-    }
+    },
+    "id": "lzp0Sib7FPFZCG7zoJ56"
   },
   {
-    "id": "oyVyCDt7lt9mwlJaDyPG",
     "bulan": "2026-09",
     "tanggal": "2026-09-30",
     "tanggalBayar": "2026-10-01",
@@ -1166,10 +1165,10 @@
     "createdAt": {
       "_seconds": 1790819459,
       "_nanoseconds": 38000000
-    }
+    },
+    "id": "oyVyCDt7lt9mwlJaDyPG"
   },
   {
-    "id": "pTHFEgXPKILFHanUyGsc",
     "bulan": "2026-10",
     "tanggal": "2026-10-31",
     "tanggalBayar": "2026-11-03",
@@ -1204,10 +1203,10 @@
     "createdAt": {
       "_seconds": 1793796728,
       "_nanoseconds": 567000000
-    }
+    },
+    "id": "pTHFEgXPKILFHanUyGsc"
   },
   {
-    "id": "qIf3Yhk6l5m8jq7APtQ4",
     "bulan": "2026-11",
     "tanggal": "2026-11-30",
     "tanggalBayar": "2026-11-30",
@@ -1242,10 +1241,10 @@
     "createdAt": {
       "_seconds": 1796056361,
       "_nanoseconds": 738000000
-    }
+    },
+    "id": "qIf3Yhk6l5m8jq7APtQ4"
   },
   {
-    "id": "qS6SIdpocR4pAEgvqsTt",
     "bulan": "2026-08",
     "tanggal": "2026-08-04",
     "tanggalBayar": "2026-08-04",
@@ -1276,10 +1275,10 @@
     "createdAt": {
       "_seconds": 1785809759,
       "_nanoseconds": 643000000
-    }
+    },
+    "id": "qS6SIdpocR4pAEgvqsTt"
   },
   {
-    "id": "sFg1A7A2mentJwX9mHUx",
     "tanggalBayar": "2026-08-31",
     "bagOmzet": 0,
     "periodeSampai": "2026-08-31",
@@ -1310,10 +1309,10 @@
     "createdAt": {
       "_seconds": 1788176504,
       "_nanoseconds": 413000000
-    }
+    },
+    "id": "sFg1A7A2mentJwX9mHUx"
   },
   {
-    "id": "urhucoyhOKKmFrqOnACi",
     "bulan": "2026-10",
     "tanggal": "2026-10-31",
     "tanggalBayar": "2026-11-03",
@@ -1348,10 +1347,10 @@
     "createdAt": {
       "_seconds": 1793796741,
       "_nanoseconds": 836000000
-    }
+    },
+    "id": "urhucoyhOKKmFrqOnACi"
   },
   {
-    "id": "vLktQO93IRQMqZ5NPpF2",
     "potKasbon": 0,
     "bagRacik": 0,
     "bagUM": 36854.5,
@@ -1382,10 +1381,10 @@
     "createdAt": {
       "_seconds": 1788697742,
       "_nanoseconds": 226000000
-    }
+    },
+    "id": "vLktQO93IRQMqZ5NPpF2"
   },
   {
-    "id": "wKWPCssvVjiAQF1nooz8",
     "bulan": "2026-07",
     "tanggal": "2026-07-31",
     "tanggalBayar": "2026-08-01",
@@ -1416,10 +1415,10 @@
     "createdAt": {
       "_seconds": 1785526323,
       "_nanoseconds": 254000000
-    }
+    },
+    "id": "wKWPCssvVjiAQF1nooz8"
   },
   {
-    "id": "wpHJqr9jLiCnWpsIFOek",
     "bulan": "2026-10",
     "tanggal": "2026-10-15",
     "tanggalBayar": "2026-10-15",
@@ -1454,10 +1453,10 @@
     "createdAt": {
       "_seconds": 1792067931,
       "_nanoseconds": 706000000
-    }
+    },
+    "id": "wpHJqr9jLiCnWpsIFOek"
   },
   {
-    "id": "xeReGqMbZ8NGZVfUFFfM",
     "bulan": "2026-07",
     "tanggal": "2026-07-31",
     "tanggalBayar": "2026-08-01",
@@ -1488,10 +1487,10 @@
     "createdAt": {
       "_seconds": 1785526424,
       "_nanoseconds": 12000000
-    }
+    },
+    "id": "xeReGqMbZ8NGZVfUFFfM"
   },
   {
-    "id": "yfMjdHHpMjMEoIBd7AoL",
     "bulan": "2026-12",
     "tanggal": "2026-12-31",
     "tanggalBayar": "2027-01-01",
@@ -1526,10 +1525,10 @@
     "createdAt": {
       "_seconds": 1798731178,
       "_nanoseconds": 906000000
-    }
+    },
+    "id": "yfMjdHHpMjMEoIBd7AoL"
   },
   {
-    "id": "zARLOTF6FJT15RkQnLOd",
     "bulan": "2026-12",
     "tanggal": "2026-12-31",
     "tanggalBayar": "2027-01-01",
@@ -1564,10 +1563,10 @@
     "createdAt": {
       "_seconds": 1798731178,
       "_nanoseconds": 906000000
-    }
+    },
+    "id": "zARLOTF6FJT15RkQnLOd"
   },
   {
-    "id": "zdEo2YCaIJlrjePicMBE",
     "bulan": "2026-10",
     "tanggal": "2026-10-15",
     "tanggalBayar": "2026-10-15",
@@ -1602,6 +1601,7 @@
     "createdAt": {
       "_seconds": 1792067939,
       "_nanoseconds": 899000000
-    }
+    },
+    "id": "zdEo2YCaIJlrjePicMBE"
   }
 ]

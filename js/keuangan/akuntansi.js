@@ -109,7 +109,12 @@ window.AppKeuanganAkuntansi = {
 
         var pTrx = db.collection('transaksi').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
         var pKasKeluar = db.collection('kasKeluar').where('status', '==', 'approved').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get();
-        var pRetur = db.collection('retur').where('status', '==', 'dikonfirmasi').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function(error) { return {sourceUnavailable:true, error:error}; });
+        // Hindari composite-index requirement (status + rentang tanggal):
+        // query rentang tanggal saja, lalu saring status setelah dokumen terbaca.
+        var pRetur = db.collection('retur').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get().catch(function(error) {
+            console.error('[Akuntansi] Gagal membaca koleksi retur pemasok:', error && error.code, error && error.message);
+            return {sourceUnavailable:true, error:error};
+        });
         // BUG FIX PENTING: modul Pembelian (js/apotek/pembelian.js) menyimpan datanya ke collection
         // 'pembelian', BUKAN 'pembelianStok'. Sebelumnya query ini SELALU kosong sehingga transaksi
         // pembelian obat tidak pernah tercatat di jurnal akuntansi.
@@ -151,7 +156,10 @@ window.AppKeuanganAkuntansi = {
                 ['pembayaran THR', results[8]], ['penyisihan THR', results[9]],
                 ['stock opname', results[11]]
             ].forEach(function(source) {
-                if (source[1] && source[1].sourceUnavailable) self.journalWarnings.push('Sumber ' + source[0] + ' gagal dibaca; cakupan jurnal belum lengkap.');
+                if (source[1] && source[1].sourceUnavailable) {
+                    var sourceErrorCode = source[1].error && source[1].error.code;
+                    self.journalWarnings.push('Sumber ' + source[0] + ' gagal dibaca; cakupan jurnal belum lengkap.' + (sourceErrorCode ? ' Kode: ' + sourceErrorCode + '.' : ''));
+                }
             });
             var openingBook = self.dataSaldoAwal.find(function(row) { return row && row.schemaVersion === 2 && row.jenis === 'pembukaan_buku' && row.status === 'posted'; });
             self.bankCoaById = openingBook && openingBook.rekeningBankCoa ? openingBook.rekeningBankCoa : {};
@@ -222,6 +230,8 @@ window.AppKeuanganAkuntansi = {
             if (results[10] && results[10].forEach) {
                 results[10].forEach(function(doc) {
                     var r = doc.data();
+                    // Hanya retur yang sudah dikonfirmasi yang membentuk jurnal.
+                    if (String(r.status || '').toLowerCase() !== 'dikonfirmasi') return;
                     var ketRetur = 'Retur Supplier - ' + (r.namaObat || r.supplier || '-');
 
                     if (r.jenisRetur === 'uang') {

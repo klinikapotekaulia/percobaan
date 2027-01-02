@@ -51,6 +51,22 @@ assert.equal(oldSale.hpp,110);
 assert.equal(oldSale.outputTax,0);
 assert.equal(oldSale.unit,'apotek');
 assert.equal(oldSale.rounding,0);
+const freeMedicineSale = engine.normalizeSale({
+ tanggal:'2027-01-02',
+ tipe:'obat_bebas',
+ totalAkhir:200,
+ items:[{jumlah:2,hargaJual:100,hargaBeli:60,isPPN:false}],
+ tindakanItems:[]
+});
+assert.equal(freeMedicineSale.unit,'apotek');
+assert.deepEqual(freeMedicineSale.warnings,[]);
+assert.equal(freeMedicineSale.revenueGross,200);
+assert.equal(freeMedicineSale.hpp,120);
+assert.ok(accountingSource.includes("var pRetur = db.collection('retur').where('tanggal', '>=', startDate).where('tanggal', '<=', endDate).get()"));
+const returQueryStart = accountingSource.indexOf('var pRetur =');
+const returQueryEnd = accountingSource.indexOf(';', returQueryStart);
+assert.ok(!accountingSource.slice(returQueryStart, returQueryEnd).includes("where('status'"));
+assert.ok(accountingSource.includes("if (String(r.status || '').toLowerCase() !== 'dikonfirmasi') return;"));
 assert.equal(engine.periodEndDate('2026-02'),'2026-02-28');
 assert.equal(engine.periodEndDate('2024-02'),'2024-02-29');
 assert.equal(engine.periodEndDate('2026-13'),null);
